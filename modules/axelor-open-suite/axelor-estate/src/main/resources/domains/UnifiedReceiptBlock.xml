@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+    <module name="estate" package="com.axelor.apps.estate.db"/>
+
+    <entity name="UnifiedReceiptBlock" logUpdates="true">
+        <many-to-one name="receipt" ref="UnifiedReceipt" required="true" title="Единая квитанция"/>
+        <many-to-one name="supplier" ref="com.axelor.apps.base.db.Partner" required="true" title="Поставщик"/>
+        <string name="blockHtml" large="true" title="HTML блока"/>
+
+        <decimal name="totalAmount" title="Итоговая сумма"/>
+        <decimal name="totalDebt" title="Итоговая задолженность"/>
+        <decimal name="overpayment" title="Переплата"/>
+        <decimal name="penalty" title="Пеня"/>
+        <decimal name="paidAmount" title="Оплачено в периоде"/>
+
+        <decimal name="tariff" title="Тариф"/>
+        <decimal name="forThisPeriodAmount" title="Сумма за период"/>
+        <integer name="countLivings" title="Количество проживающих"/>
+        <string name="blockAccount" title="Счет блока"/>
+        <date name="blockDate" title="Дата блока"/>
+
+        <string name="waterMeterStartReading" title="Вода: нач. показания"/>
+        <string name="waterMeterEndReading" title="Вода: тек. показания"/>
+        <decimal name="waterConsumption" title="Вода: расход (м³)"/>
+        <decimal name="waterTariff" title="Вода: тариф"/>
+        <decimal name="waterCharged" title="Вода: начислено"/>
+        <decimal name="waterRecalculation" title="Вода: перерасчет"/>
+        <decimal name="waterSubtotal" title="Вода: итого"/>
+
+        <!-- Детализация по услуге "Стоки" (Канализация) -->
+        <string name="sewerageMeterStartReading" title="Стоки: нач. показания"/>
+        <string name="sewerageMeterEndReading" title="Стоки: тек. показания"/>
+        <decimal name="sewerageConsumption" title="Стоки: расход (м³)"/>
+        <decimal name="sewerageTariff" title="Стоки: тариф"/>
+        <decimal name="sewerageCharged" title="Стоки: начислено"/>
+        <decimal name="sewerageRecalculation" title="Стоки: перерасчет"/>
+        <decimal name="sewerageSubtotal" title="Стоки: итого"/>
+
+        <decimal name="waterTaxes"/>
+        <decimal name="sewerageTaxes"/>
+    </entity>
+</domain-models>

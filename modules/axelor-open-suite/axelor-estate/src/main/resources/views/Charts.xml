@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+    <chart name="chart.dashboard.estate.monthly.type.amount.bar"
+           title="Estate Balance By Month By Type" stacked="true">
+        <search-fields>
+            <field type="date" name="fromDate" title="From Date" x-required="true"/>
+            <field type="date" name="toDate" title="To Date" x-required="true"/>
+        </search-fields>
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            DATE_TRUNC('month', self.created_on) AS month,
+            SUM(self.estate_balance) AS balance,
+            type.type AS estate_type
+        FROM
+            estate_estate AS self
+        LEFT JOIN
+            estate_estate_type AS type ON type.id = self.estate_type
+        WHERE
+            DATE(self.created_on) BETWEEN DATE(:fromDate) AND DATE(:toDate)
+        GROUP BY
+            DATE_TRUNC('month', self.created_on), type.type
+        ORDER BY
+            DATE_TRUNC('month', self.created_on), type.type
+        ]]>
+        </dataset>
+        <category key="month" type="date" title="Month"/>
+        <series key="balance" groupBy="estate_type" type="bar" title="Balance"/>
+    </chart>
+
+
+    <chart name="chart.dashboard.estate.subscriber.amount.bar" title="Estate By Subscriber">
+        <dataset type="sql">
+            <![CDATA[
+            SELECT
+                SUM(self.estate_balance) AS amount,
+                partner.full_name AS _subscriber
+            FROM
+                estate_estate AS self
+            INNER JOIN
+                base_partner AS partner ON partner.id = self.estate_subscriber
+            GROUP BY
+                partner.full_name
+            ORDER BY
+                partner.full_name
+            ]]>
+        </dataset>
+        <category key="_subscriber" type="text" title="Subscriber"/>
+        <series key="amount" type="bar" title="Total Balance"/>
+    </chart>
+
+    <chart name="chart.estate.balance.by.user.by.type" title="Estate Balance By User By Type"
+           stacked="true">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            SUM(self.estate_balance) AS balance,
+            partner.full_name AS user,
+            type.type AS estate_type
+        FROM
+            estate_estate AS self
+        LEFT JOIN
+            base_partner AS partner ON partner.id = self.estate_subscriber
+        LEFT JOIN
+            estate_estate_type AS type ON type.id = self.estate_type
+        GROUP BY
+            partner.full_name, type.type
+        ORDER BY
+            partner.full_name, type.type
+        ]]>
+        </dataset>
+        <category key="user" type="text" title="User"/>
+        <series key="balance" groupBy="estate_type" type="bar" title="Balance"/>
+    </chart>
+
+    <chart name="chart.dashboard.estate.payment.status"
+           title="Estate Overpayments and Underpayments" stacked="true">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            DATE_TRUNC('month', self.created_on) AS month,
+            CASE
+                WHEN self.estate_balance > 0 THEN 'Overpayment'
+                WHEN self.estate_balance < 0 THEN 'Underpayment'
+                ELSE 'Balanced'
+            END AS payment_type,
+            SUM(self.estate_balance) AS total_balance
+        FROM
+            estate_estate AS self
+        GROUP BY
+            DATE_TRUNC('month', self.created_on),
+            CASE
+                WHEN self.estate_balance > 0 THEN 'Overpayment'
+                WHEN self.estate_balance < 0 THEN 'Underpayment'
+                ELSE 'Balanced'
+            END
+        ORDER BY
+            DATE_TRUNC('month', self.created_on), payment_type
+        ]]>
+        </dataset>
+        <category key="month" type="date" title="Month"/>
+        <series key="total_balance" groupBy="payment_type" type="bar" title="Payment Status"/>
+    </chart>
+
+    <!--ticket charts -->
+
+    <chart name="chart.dashboard.tickets.by.source" title="Tickets by Source">
+        <dataset type="sql">
+            <![CDATA[
+            SELECT
+                COUNT(*) AS ticket_count,
+                source.name AS ticket_source
+            FROM
+                helpdesk_ticket AS self
+            LEFT JOIN
+                helpdesk_ticket_source AS source ON source.id = self.ticket_source
+            GROUP BY
+                source.name
+            ORDER BY
+                source.name
+            ]]>
+        </dataset>
+        <category key="ticket_source" type="text" title="Source"/>
+        <series key="ticket_count" type="bar" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.dashboard.tickets.by.priority" title="Tickets by Priority">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="pie" title="Tickets"/>
+    </chart>
+
+
+    <chart name="chart.dashboard.tickets.by.responsible" title="Tickets by Responsible Partner">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(self.id) AS ticket_count,
+            COALESCE(partner.full_name, 'Unassigned') AS responsible_partner
+        FROM
+            helpdesk_ticket AS self
+        LEFT JOIN
+            base_partner AS partner ON partner.id = self.ticket_responsible_user
+        GROUP BY
+            partner.full_name
+        ORDER BY
+            partner.full_name
+        ]]>
+        </dataset>
+        <category key="responsible_partner" type="text" title="Responsible Partner"/>
+        <series key="ticket_count" type="hbar"/>
+    </chart>
+
+
+    <chart name="chart.dashboard.tickets.status.line" title="Tickets by Priority (Line)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="line" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.dashboard.tickets.status.area" title="Tickets by Priority (Area)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="area" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.dashboard.tickets.status.donut" title="Tickets by Priority (Donut)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="donut" title="Tickets"/>
+    </chart>
+
+
+    <chart name="chart.dashboard.tickets.status.radar" title="Tickets by Priority (Radar)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="radar" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.dashboard.tickets.status.gauge" title="Tickets by Priority (Gauge)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="gauge" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.dashboard.tickets.status.scatter" title="Tickets by Priority (Scatter)">
+        <dataset type="sql">
+            <![CDATA[
+        SELECT
+            COUNT(*) AS ticket_count,
+            CASE
+                WHEN self.ticket_priority = '3' THEN 'Low'
+                WHEN self.ticket_priority = '2' THEN 'Medium'
+                WHEN self.ticket_priority = '1' THEN 'High'
+                ELSE 'Unknown'
+            END AS ticket_priority_label
+        FROM
+            helpdesk_ticket AS self
+        GROUP BY
+            self.ticket_priority
+        ORDER BY
+            self.ticket_priority
+        ]]>
+        </dataset>
+        <category key="ticket_priority_label" type="text" title="Priority"/>
+        <series key="ticket_count" type="scatter" title="Tickets"/>
+    </chart>
+
+    <chart name="chart.estate.billing.vodokanal.pie" title="Объекты Водоканала / только Кадастр">
+        <dataset type="sql"><![CDATA[
+      SELECT
+        CASE WHEN in_billing_vodokanal
+             THEN 'Есть в Водоканале'
+             ELSE 'Только кадастр' END AS _flag,
+        COUNT(*) AS total
+      FROM estate_estate
+      GROUP BY _flag
+  ]]></dataset>
+
+        <category key="_flag" type="text" title="Состояние"/>
+        <series key="total" type="donut" title="Всего"/>
+        <config name="legend.position" value="right"/>
+    </chart>
+
+    <chart name="chart.estate.billing.tazalyk.pie" title="Объекты Тазалыка / только Кадастр">
+        <dataset type="sql"><![CDATA[
+      SELECT
+        CASE WHEN in_billing_tazalyk
+             THEN 'Есть в Тазалык'
+             ELSE 'Только кадастр' END AS _flag,
+        COUNT(*) AS total
+      FROM estate_estate
+      GROUP BY _flag
+  ]]></dataset>
+
+        <category key="_flag" type="text" title="Состояние"/>
+        <series key="total" type="donut" title="Всего"/>
+        <config name="legend.position" value="right"/>
+    </chart>
+
+
+    <custom name="debtor-report-custom" title="Список должников">
+        <field name="estate_account" type="string" title="Лицевой счет"/>
+        <field name="full_name" type="string" title="ФИО"/>
+        <field name="total_charges" type="money" title="Общие начисления"/>
+        <field name="total_payments" type="money" title="Общие платежи"/>
+        <field name="debt" type="money" title="Долг"/>
+
+        <dataset type="sql">
+            <![CDATA[
+            SELECT
+    e.estate_account AS "estate_account",
+    p.full_name AS "full_name",
+    COALESCE(SUM(i.debts), 0) AS "total_charges",
+    COALESCE(SUM(pay.total_payment), 0) AS "total_payments",
+    CASE
+        WHEN COALESCE(SUM(pay.total_payment), 0) >= COALESCE(SUM(i.debts), 0) THEN 0
+        ELSE COALESCE(SUM(i.debts), 0) - COALESCE(SUM(pay.total_payment), 0)
+        END AS "debt"
+FROM
+    estate_estate e
+        LEFT JOIN base_partner p ON p.id = e.estate_subscriber
+        LEFT JOIN account_invoice i ON i.estate_id = e.id
+        LEFT JOIN (
+        SELECT
+            payment_estate,
+            SUM(paid_amount) AS total_payment
+        FROM
+            account_payment_voucher
+        GROUP BY payment_estate
+    ) pay ON pay.payment_estate = e.id
+GROUP BY e.estate_account, p.full_name, e.id
+HAVING
+    COALESCE(SUM(i.debts), 0) > COALESCE(SUM(pay.total_payment), 0)
+ORDER BY "debt" DESC;
+            ]]>
+        </dataset>
+        <template>
+            <![CDATA[
+                <report-table sums='total'/>
+            ]]>
+        </template>
+
+    </custom>
+
+
+</object-views>

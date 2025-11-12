@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+  <module name="project" package="com.axelor.apps.project.db"/>
+
+  <entity name="Project">
+    <string name="cf_1806"/>
+    <datetime name="targetEndDate"/>
+    <datetime name="actualEndDate"/>
+    <string name="targetBudget"/>
+    <string name="projectPriority"/>
+    <string name="progress"/>
+    <string name="projectUrl"/>
+    <boolean name="isConvertedFromOpportunity"/>
+    <string name="opportunityReference"/>
+    <string name="projectType"/>
+    <string name="tags"/>
+    <string name="additionalCompanyInfo"/>
+  </entity>
+
+</domain-models>

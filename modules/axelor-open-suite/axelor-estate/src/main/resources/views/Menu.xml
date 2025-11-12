@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <menuitem name="estate-root" title="НЕРЦ" order="-650" if="__config__.app.isApp('oimo')"
+            icon="fa-sitemap" icon-background="#f4f27e"/>
+
+  <menuitem name="estate-root-role" parent="estate-root" title="Estates"
+            action="estate.root.role" order="110"/>
+
+  <action-view name="estate.root.role" title="Estate"
+               model="com.axelor.apps.estate.db.Estate">
+    <view type="grid" name="estate-grid"/>
+    <view type="form" name="estate-form"/>
+  </action-view>
+
+
+  <menuitem name="meter-root-role" parent="estate-root" title="Meters"
+            action="meter.root.role" order="110"/>
+
+  <action-view name="meter.root.role" title="Meter"
+               model="com.axelor.apps.estate.db.Meter">
+    <view type="grid" name="meter-grid"/>
+    <view type="form" name="meter-form"/>
+  </action-view>
+
+  <menuitem name="reading-root-role" parent="estate-root" title="Readings"
+            action="reading.root.role" order="110"/>
+
+  <action-view name="reading.root.role" title="Reading"
+               model="com.axelor.apps.estate.db.Reading">
+    <view type="grid" name="reading-grid"/>
+    <view type="form" name="reading-form"/>
+  </action-view>
+
+  <menuitem name="product-root-role" parent="estate-root" title="Products"
+            action="product.root.role" order="110"/>
+
+  <action-view name="product.root.role" title="Product"
+               model="com.axelor.apps.base.db.Product">
+    <view type="grid" name="product-grid"/>
+    <view type="form" name="product-form"/>
+  </action-view>
+
+  <menuitem name="contract-root-role" parent="estate-root" title="Contracts"
+            action="contract.root.role" order="110"/>
+
+  <action-view name="contract.root.role" title="Contract"
+               model="com.axelor.apps.contract.db.Contract">
+    <view type="grid" name="contract-estate-grid"/>
+    <view type="form" name="contract-form"/>
+  </action-view>
+
+  <menuitem name="ticket-root-role" parent="estate-root" title="Tickets"
+            action="ticket.root.role" order="110"/>
+
+  <action-view name="ticket.root.role" title="Ticket"
+               model="com.axelor.apps.helpdesk.db.Ticket">
+    <view type="grid" name="ticket-estate-grid"/>
+    <view type="form" name="ticket-estate-form"/>
+    <view type="calendar" name="ticket-estate-calendar"/>
+  </action-view>
+
+  <menuitem name="partner-root-role" parent="estate-root" title="Partners"
+            action="partner.root.role" order="110"/>
+
+  <action-view name="partner.root.role" title="Partner"
+               model="com.axelor.apps.base.db.Company">
+    <view type="grid" name="company-grid"/>
+    <view type="form" name="company-form"/>
+  </action-view>
+
+
+  <menuitem name="customer-root-role" parent="estate-root" title="Customers"
+            action="customer.root.role" order="110"/>
+
+  <action-view name="customer.root.role" title="Customer"
+               model="com.axelor.apps.base.db.Partner">
+    <view type="cards" name="partner-cards"/>
+    <view type="grid" name="estate-partner-customer-grid"/>
+    <view type="form" name="estate-partner-customer-form"/>
+    <domain>self.isCustomer = true AND self.isSupplier = false</domain>
+  </action-view>
+
+  <menuitem name="payment-root-role" parent="estate-root" title="Payments"
+            action="payment.root.role" order="110"/>
+
+  <action-view name="payment.root.role" title="Payment"
+               model="com.axelor.apps.account.db.PaymentVoucher">
+    <view type="grid" name="payment-voucher-oimo-grid"/>
+    <view type="form" name="payment-voucher-oimo-form"/>
+  </action-view>
+
+  <!-- <menuitem name="payment-voucher-root-role" parent="estate-root" title="Payment voucher" -->
+  <!-- action="payment.voucher.root.role" order="110"/> -->
+
+  <!-- <action-view name="payment.voucher.root.role" title="Payment" -->
+  <!-- model="com.axelor.apps.account.db.PaymentVoucher"> -->
+  <!-- <view type="grid" name="payment-voucher-grid"/> -->
+  <!-- <view type="form" name="payment-voucher-form"/> -->
+  <!-- </action-view> -->
+
+  <menuitem name="invoice-root-role" parent="estate-root" title="Invoices"
+            action="invoice.root.role" order="110"/>
+
+  <action-view name="invoice.root.role" title="Invoice"
+               model="com.axelor.apps.account.db.Invoice">
+    <view type="grid" name="invoice-oimo-grid"/>
+    <view type="form" name="invoice-oimo-form"/>
+    <domain>self.operationTypeSelect = 3</domain>
+    <context name="_operationTypeSelect" expr="eval:3"/>
+  </action-view>
+
+  <menuitem name="unified-receipt-root-role" parent="estate-root" title="Unified Receipts"
+            action="unified.receipt.root.role" order="110"/>
+
+  <action-view name="unified.receipt.root.role" title="Unified Receipt"
+               model="com.axelor.apps.estate.db.UnifiedReceipt">
+    <view type="grid" name="unified-receipt-grid"/>
+    <view type="form" name="unified-receipt-form"/>
+  </action-view>
+
+  <!-- ESTATE CONFIGURATION -->
+
+  <menuitem name="estate-root-conf" parent="estate-root" title="Configuration" order="1200"
+            icon="fa-cog"/>
+
+  <menuitem name="estate-root-type" parent="estate-root-conf" title="Estate Types"
+            action="estate.root.type" order="100"/>
+
+  <action-view name="estate.root.type" title="Estate Type"
+               model="com.axelor.apps.estate.db.EstateType">
+    <view type="grid" name="estate-type-grid"/>
+    <view type="form" name="estate-type-form"/>
+  </action-view>
+
+  <menuitem name="meter-root-estate" parent="estate-root-conf" title="Meter Types"
+            action="meter.root.estate" order="100"/>
+
+  <action-view name="meter.root.estate" title="Meter Type"
+               model="com.axelor.apps.estate.db.MeterType">
+    <view type="grid" name="meter-type-grid"/>
+    <view type="form" name="meter-type-form"/>
+  </action-view>
+
+  <menuitem name="placement-root-meter" parent="estate-root-conf" title="Placements"
+            action="placement.root.meter" order="100"/>
+
+  <action-view name="placement.root.meter" title="Placement"
+               model="com.axelor.apps.estate.db.MeterPlacement">
+    <view type="grid" name="meter-placement-grid"/>
+    <view type="form" name="meter-placement-form"/>
+  </action-view>
+
+  <menuitem name="reading-source-root" parent="estate-root-conf" title="Reading Sources"
+            action="reading.source.root" order="100"/>
+
+  <action-view name="reading.source.root" title="Source"
+               model="com.axelor.apps.estate.db.ReadingSource">
+    <view type="grid" name="reading-source-grid"/>
+    <view type="form" name="reading-source-form"/>
+  </action-view>
+
+  <menuitem name="ticket-source-root" parent="estate-root-conf" title="Ticket Sources"
+            action="ticket.source.root" order="100"/>
+
+  <action-view name="ticket.source.root" title="Source"
+               model="com.axelor.apps.helpdesk.db.TicketSource">
+    <view type="grid" name="ticket-source-grid"/>
+    <view type="form" name="ticket-source-form"/>
+  </action-view>
+
+  <menuitem name="api-oimo-root" parent="estate-root-conf" title="Integrations"
+            action="api.oimo.root" order="100"/>
+
+  <action-view name="api.oimo.root" title="Integrations"
+               model="com.axelor.apps.estate.db.Integration">
+    <view type="grid" name="api-grid"/>
+    <view type="form" name="api-form"/>
+  </action-view>
+
+  <menuitem name="account-conf-payment-payment-source-oimo" parent="estate-root-conf"
+            title="Payment Sources" action="account.conf.payment.payment.source" order="100"/>
+
+  <action-view name="account.conf.payment.payment.source" title="Payment Sources"
+               model="com.axelor.apps.account.db.PaymentMode">
+    <view type="grid" name="payment-mode-grid"/>
+    <view type="form" name="payment-mode-form"/>
+    <view-param name="search-filters" value="payment-mode-filters"/>
+  </action-view>
+
+  <menuitem name="partner-test" parent="estate-root-conf" title="Partners"
+            action="partner.test" order="100"/>
+
+  <action-view name="partner.test" title="Partner"
+               model="com.axelor.apps.base.db.Partner">
+    <view type="grid" name="partner-grid"/>
+    <view type="form" name="partner-form"/>
+  </action-view>
+
+  <menuitem name="supply-root-type" parent="estate-root-conf" title="Supply Types"
+            action="supply.root.type" order="100"/>
+
+  <action-view name="supply.root.type" title="Supply Type"
+               model="com.axelor.apps.estate.db.SupplyType">
+    <view type="grid" name="supply-type-grid"/>
+    <view type="form" name="supply-type-form"/>
+  </action-view>
+
+  <menuitem name="file-contract-root-type" parent="estate-root-conf" title="File Types"
+            action="file.contract.root.type" order="100"/>
+
+  <action-view name="file.contract.root.type" title="File Type"
+               model="com.axelor.apps.base.db.FileType">
+    <view type="grid" name="file-type-grid"/>
+    <view type="form" name="file-type-form"/>
+  </action-view>
+
+  <menuitem name="menu-address-darek" parent="estate-root-conf" title="Address" order="100"/>
+
+  <menuitem name="menu-address-darek-region" parent="menu-address-darek" title="Regions"
+            action="estate.address.darek.region" order="100"/>
+
+  <action-view name="estate.address.darek.region" title="Regions"
+               model="com.axelor.apps.estate.db.DarekRegion">
+    <view type="grid" name="darek-grid"/>
+    <view type="form" name="darek-form"/>
+  </action-view>
+
+  <menuitem name="estate-conf-darek-locality-oimo" parent="menu-address-darek"
+            title="Localities" action="estate.conf.darek.locality" order="100"/>
+
+  <action-view name="estate.conf.darek.locality" title="Localities"
+               model="com.axelor.apps.estate.db.DarekLocality">
+    <view type="grid" name="darek-locality-grid"/>
+    <view type="form" name="darek-locality-form"/>
+  </action-view>
+
+  <menuitem name="estate-conf-darek-district-oimo" parent="menu-address-darek"
+            title="Districts" action="estate.conf.darek.district" order="100"/>
+
+  <action-view name="estate.conf.darek.district" title="Districts"
+               model="com.axelor.apps.estate.db.DarekDistrict">
+    <view type="grid" name="darek-district-grid"/>
+    <view type="form" name="darek-district-form"/>
+  </action-view>
+
+  <menuitem name="estate-conf-darek-street-oimo" parent="menu-address-darek"
+            title="Streets" action="estate.conf.darek.street" order="100"/>
+
+  <action-view name="estate.conf.darek.street" title="Streets"
+               model="com.axelor.apps.estate.db.DarekStreet">
+    <view type="grid" name="darek-street-grid"/>
+    <view type="form" name="darek-street-form"/>
+  </action-view>
+
+  <menuitem name="estate-root-zone" parent="menu-address-darek" title="Zones"
+            action="estate.root.zone" order="100"/>
+
+  <action-view name="estate.root.zone" title="Zone"
+               model="com.axelor.apps.estate.db.EstateZone">
+    <view type="grid" name="estate-zone-grid"/>
+    <view type="form" name="estate-zone-form"/>
+  </action-view>
+
+  <menuitem name="estate-root-report" parent="estate-root" title="Reportings" order="1100"
+            icon="fa-bar-chart"/>
+
+  <menuitem name="menu-estate-opportunities-dashboard-1" parent="estate-root-report"
+            title="Report" action="estate.opportunities.dashboard.1.view" order="100"/>
+
+  <menuitem name="menu-estate-opportunities-dashboard-2" parent="estate-root-report"
+            title="Ticket" action="estate.opportunities.dashboard.2.view" order="100"/>
+
+  <action-view name="estate.opportunities.dashboard.1.view" title="Report">
+    <view type="dashboard" name="estate.dashboard"/>
+  </action-view>
+
+  <action-view name="estate.opportunities.dashboard.2.view" title="Ticket">
+    <view type="dashboard" name="tickets.dashboard"/>
+  </action-view>
+
+</object-views>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+
+  <entity name="LeadScf">
+    <many-to-one name="leadId" ref="com.axelor.apps.crm.db.Lead"/>
+    <string name="vkUrl" default="" title="VK URL"/>
+    <string name="twUrl" default="" title="Twitter URL"/>
+
+    <string name="cf_1109" title="Custom field 1109"/>
+    <string name="cf_1111"/>
+    <string name="cf_1117"/>
+    <string name="cf_1169"/>
+    <string name="cf_1183"/>
+    <integer name="cf_1260"/>
+    <string name="cf_1262"/>
+    <integer name="cf_1264"/>
+    <string name="cf_1326" title="Custom field 1326"/>
+    <integer name="cf_1354"/>
+    <integer name="cf_1358"/>
+    <integer name="cf_1360"/>
+    <string name="cf_1392"/>
+    <date name="cf_1406"/>
+    <string name="cf_1412"/>
+    <string name="cf_1530"/>
+    <string name="cf_1616"/>
+    <string name="cf_1751"/>
+    <string name="cf_1753"/>
+  </entity>
+
+</domain-models>

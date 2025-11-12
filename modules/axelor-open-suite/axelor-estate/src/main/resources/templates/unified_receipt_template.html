@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Единая квитанция об оплате</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1cm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', 'DejaVu Sans', sans-serif;
+            font-size: 8pt;
+            line-height: 1.2;
+            color: #000;
+            background: #fff;
+            -fs-font-subset: complete;
+        }
+
+        .receipt-container {
+            width: 100%;
+            padding: 4px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 3px;
+        }
+
+        .header h1 {
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .receipt-info {
+            width: 100%;
+            margin-bottom: 6px;
+            margin-top: 3px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 6px;
+        }
+
+        .receipt-info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .receipt-info-table td {
+            vertical-align: center;
+            border: none;
+            padding: 0;
+        }
+
+        .city-hall {
+            width: 33%;
+        }
+
+        .city-hall h2 {
+            font-size: 8pt;
+            margin-left: 8px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .city-logo {
+            width: 32px;
+            height: 32px;
+            float: left;
+        }
+
+        .client-info-header {
+            width: 34%;
+            padding: 0 12px;
+            text-align: right;
+        }
+
+        .client-info-header p {
+            font-size: 7pt;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .client-info-header .account-line {
+            font-size: 7.5pt;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .period-info {
+            width: 33%;
+            text-align: center;
+            font-size: 7pt;
+        }
+
+        .period-row {
+            margin-bottom: 1px;
+        }
+
+        .supplier-block {
+            margin-bottom: 8px;
+            border: 1px solid #000;
+            padding: 4px;
+            page-break-inside: avoid;
+        }
+
+        .supplier-header {
+            text-align: center;
+            margin-bottom: 4px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 3px;
+        }
+
+        .supplier-header h3 {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .supplier-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;
+        }
+
+        .supplier-info-table td {
+            vertical-align: middle;
+            border: none;
+            padding: 0 4px;
+        }
+
+        .supplier-client-info {
+            width: 50%;
+            text-align: left;
+            font-size: 6.5pt;
+        }
+
+        .supplier-address-info {
+            width: 50%;
+            text-align: right;
+            padding-left: 12px;
+            font-size: 6.5pt;
+        }
+
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 6px;
+        }
+
+        .services-table th, .services-table td {
+            border: 1px solid #000;
+            padding: 2px 3px;
+            text-align: left;
+            font-size: 6pt;
+        }
+
+        .services-table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .services-table .center {
+            text-align: center;
+        }
+
+        .services-table .amount {
+            text-align: right;
+            font-family: monospace;
+        }
+
+        .supplier-totals {
+            border-top: 1px solid #000;
+            padding-top: 3px;
+            overflow: hidden;
+        }
+
+        .supplier-totals-table {
+            width: 50%;
+            float: right;
+            font-size: 7.5pt;
+            border-collapse: collapse;
+        }
+
+        .supplier-totals-table td {
+            padding: 1px 0;
+            font-weight: normal;
+        }
+
+        .supplier-totals-table td.amount {
+            text-align: right;
+            padding-left: 8px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .supplier-totals-table .final-total-row td {
+            padding-top: 2px;
+            border-top: 1px solid black;
+            font-weight: bold;
+        }
+
+        /* QR блок */
+        .qr-info-section {
+            padding: 0;
+            margin: 8px 0;
+            page-break-inside: avoid;
+        }
+
+        .qr-main-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .qr-column-app {
+            width: 35%;
+            text-align: center;
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        .qr-column-payment {
+            width: 65%;
+            padding: 10px;
+            vertical-align: middle;
+        }
+
+        .qr-placeholder-small {
+            width: 65px;
+            height: 65px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .qr-placeholder-large {
+            width: 90px;
+            height: 90px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .payment-details-table {
+            width: 100%;
+            font-size: 6.5pt;
+            border-collapse: collapse;
+        }
+
+        .payment-details-table td {
+            padding: 2px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .amount-cell {
+            text-align: right;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .empty-charges-block .empty-charges-message {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 16px;
+        }
+
+        .store-logo-img {
+            height: 18px;
+            margin: 0 2px;
+        }
+
+        /* Дополнительные стили для QR секции */
+        .qr-column-app h4 {
+            font-size: 8.5pt;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .qr-scan-text {
+            font-size: 6pt;
+            color: #333;
+            margin-top: 4px;
+        }
+
+        .store-logos {
+            margin-top: 8px;
+        }
+
+        .payment-layout-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .payment-details {
+            vertical-align: middle;
+            padding-right: 13px;
+        }
+
+        .payment-details h4 {
+            font-size: 7.5pt;
+            margin-bottom: 4px;
+        }
+
+        .payment-details-total-row td {
+            font-size: 8pt;
+            font-weight: bold;
+            border-top:2px solid #000;
+            border-bottom: none;
+            padding-top: 4px;
+        }
+
+        .payment-qr-area {
+            width: 100px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .elqr-simple {
+            margin-bottom: 1px;
+            text-align: center;
+            line-height: 16px;
+        }
+
+        .qr-elqr-logo-clean {
+            height: 14px;
+            vertical-align: middle;
+            display: inline-block;
+        }
+
+        .elqr-text-clean {
+            font-size: 8pt;
+            font-weight: bold;
+            color: #2c3e50;
+            vertical-align: middle;
+            margin-left: 2px;
+            display: inline-block;
+        }
+
+        /* Стили для пустого блока */
+        .empty-charges-block {
+            margin-bottom: 12px;
+            border: 1px solid #000;
+            padding: 4px;
+        }
+
+        .empty-charges-row td {
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            padding: 16px;
+        }
+
+        .empty-charges-text {
+            font-size: 10pt;
+            line-height: 1.4;
+        }
+
+        .empty-charges-text-kg {
+            font-size: 8pt;
+            color: #888;
+        }
+
+        .empty-charges-footer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #ccc;
+        }
+
+        .empty-charges-note {
+            font-size: 6pt;
+            color: #666;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+<body>
+<div class="receipt-container">
+    <div class="header">
+        <h1>ЕДИНАЯ КВИТАНЦИЯ НЕРЦ / УБЭБ БИРДИКТҮҮ КВИТАНЦИЯСЫ</h1>
+    </div>
+
+    <div class="receipt-info">
+        <table class="receipt-info-table">
+            <tr>
+                <td class="city-hall">
+                    <img src="{{TOKMAK_LOGO}}" alt="Логотип Мэрии" class="city-logo" />
+                    <h2>Мэрия г. Токмок / Токмок ш.</h2>
+                </td>
+
+                <td class="period-info">
+                    <div class="period-row">
+                        <span>Мөөнөтү / Период счета: {{PERIOD}}</span>
+                    </div>
+                    <div class="period-row">
+                        <span>Эсеп жазылды / Счёт выписан: {{GENERATION_DATE}}</span>
+                    </div>
+                    <div class="period-row">
+                        <span>Эсеп басылган / Счет распечатан: {{PRINT_DATE}}</span>
+                    </div>
+                </td>
+
+                <td class="client-info-header">
+                    <p class="account-line">Бирдиктүү жеке эсеп / Единый лицевой счет: {{ACCOUNT_NUMBER}}</p>
+                    <p><strong>Аты жөнү / ФИО:</strong> {{CLIENT_NAME}}</p>
+                    <p><strong>Дареги / Адрес:</strong> {{ADDRESS}}</p>
+                    <p><strong>Жашагандар / Проживающих:</strong> {{LIVING_QUANTITY}}</p>
+                    <p><strong>Аянты / Площадь:</strong> {{AREA}}</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    {{SUPPLIER_BLOCKS}}
+
+    <div class="qr-info-section">
+        <table class="qr-main-table">
+            <tbody>
+            <tr>
+                <td class="qr-column-app">
+                    <h4>WhatsApp ботун колдонуңуз /<br/>Используйте WhatsApp бота<br/>"НЕРЦ"</h4>
+                    <img class="qr-placeholder-small" src="{{QR_CODE}}" alt="QR-код для WhatsApp бота" />
+                    <div class="qr-scan-text">WhatsApp'ка өтүп, QR кодду сканерлеңиз /<br/>Перейдите в WhatsApp и отсканируйте QR-код</div>
+<!--                    <div class="store-logos">-->
+<!--                        <img class="store-logo-img" src="{{WHATSAPP_LOGO}}" alt="WhatsApp" />-->
+<!--                    </div>-->
+                </td>
+
+
+                {{QR_PAYMENT_SECTION}}
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

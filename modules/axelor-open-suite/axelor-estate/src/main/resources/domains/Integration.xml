@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+  <entity name="Integration">
+    <string name="name" namecolumn="true"/>
+    <string name="link"/>
+    <string name="userAccount"/>
+    <string name="token"/>
+    <boolean name="isChosen"/>
+
+    <one-to-many name="apiIntegration" ref="Meter" mappedBy="integrationApi"/>
+
+    <track>
+      <field name="name"/>
+      <field name="link"/>
+      <field name="userAccount"/>
+      <field name="token"/>
+      <field name="isChosen"/>
+      <message if="true" on="CREATE">API created</message>
+    </track>
+  </entity>
+</domain-models>

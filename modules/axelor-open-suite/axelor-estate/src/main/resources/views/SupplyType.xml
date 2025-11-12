@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="supply-type-grid" title="Supply Type"
+    model="com.axelor.apps.estate.db.SupplyType">
+    <field name="type"/>
+    <field name="description"/>
+  </grid>
+
+  <form name="supply-type-form" title="Supply Type"
+    model="com.axelor.apps.estate.db.SupplyType" width="large">
+    <panel name="mainPanel" title="Estate Type">
+      <field name="type" placeholder="House" colSpan="4" requiredIf="!id"/>
+      <field name="description"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+</object-views>

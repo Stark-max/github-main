@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="base" package="com.axelor.apps.base.db"/>
+
+  <entity name="Product">
+
+    <datetime name="startDateTime" title="Tariff launch Date"/>
+    <datetime name="endDateTime" title="Tariff pulled off market Date"/>
+    <!-- <many-to-many name="productEstate" ref="com.axelor.apps.estate.db.Estate"/> -->
+
+    <!-- <string name="tariffStatus" title="Status" selection="stock.product.tariff.status.select" -->
+    <!-- massUpdate="true"/> -->
+
+    <!-- <many-to-many name="taxLine" ref="com.axelor.apps.account.db.TaxLine" title="Tax"/> -->
+
+    <string name="productTypeSelect" title="Type"
+      selection="stock.product.product.type.select" initParam="true" massUpdate="true"/>
+
+
+    <decimal name="avgPrice" readonly="true" precision="20" scale="2" title="Average Price"/>
+    <many-to-one name="trackingNumberConfiguration"
+      ref="com.axelor.apps.stock.db.TrackingNumberConfiguration" title="Tracking Nbr. Config."
+      massUpdate="true"/>
+    <many-to-one name="customsCodeNomenclature"
+      ref="com.axelor.apps.stock.db.CustomsCodeNomenclature" title="Customs code" massUpdate="true"/>
+    <boolean name="controlOnReceipt" title="Control on Receipt" massUpdate="true"/>
+    <boolean name="usedInDEB" title="Used in DEB/DES" massUpdate="true"/>
+    <many-to-one name="countryOfOrigin" ref="com.axelor.apps.base.db.Country"
+      title="Country of origin" massUpdate="true"/>
+    <boolean name="stockManaged" default="true" massUpdate="true"/>
+
+    <extra-code>
+      <![CDATA[
+				// PRODUCT TYPE SELECT
+				public static final String PRODUCT_TYPE_1 = "By the number of residents";
+				public static final String PRODUCT_TYPE_2 = "By volume";
+				public static final String PRODUCT_TYPE_3 = "By area";
+				public static final String PRODUCT_TYPE_4 = "Другое";
+
+                // STATUS SELECT
+                public static final int STATUS_ACTIVE = 1;
+                public static final int STATUS_PLANNED = 2;
+                public static final int STATUS_CANCELED = 3;
+	   		]]>
+    </extra-code>
+
+    <track on="UPDATE">
+      <field name="trackingNumberConfiguration"/>
+    </track>
+  </entity>
+
+</domain-models>

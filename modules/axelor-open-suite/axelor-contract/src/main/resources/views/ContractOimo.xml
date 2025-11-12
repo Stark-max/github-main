@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+              http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="contract-estate-grid" title="Contracts"
+    model="com.axelor.apps.contract.db.Contract" orderBy="-contractNumber" edit-icon="false">
+    <button name="edit" onClick="action-contract-action-view-set" icon="fa fa-pen"
+      title="Edit"/>
+    <field name="contractNumber" width="120"/>
+    <field name="contractSubscriber"/>
+    <field name="contractPartner"/>
+    <field name="supposedActivationDate"/>
+    <field name="supposedEndDate"/>
+    <field name="contractEstate"/>
+    <field name="createdOn"/>
+    <field name="contractUser"/>
+    <field name="createdBy"/>
+  </grid>
+
+  <form name="contract-form" id="contact-estate-form" title="Contract"
+    model="com.axelor.apps.contract.db.Contract" width="large" extension="true">
+    <extend target="/">
+      <attribute name="onNew" value="action-contract-estate-group-on-new"/>
+      <attribute name="onLoad" value="action-contract-estate-group-on-load"/>
+      <attribute name="onSave" value="action-contract-estate-group-on-save"/>
+    </extend>
+    <extend target="//panel[@name='mainPanel']">
+      <insert position="before">
+        <panel colSpan="9" name="generalInfoPanel" if="__config__.app.isApp('oimo')">
+          <field name="$viewerTags" showTitle="false" readonly="true" colSpan="6">
+            <viewer depends="contractNumber"><![CDATA[
+                    <>
+						<Box as="h4" d="flex" justifyContent="flex-start" gap="4" alignItems="center">
+							<Box as="span" me={2}><span>{_t('Contract')}</span> {contractNumber && <span> - {contractNumber} </span>} </Box>
+							</Box>
+					</>
+]]></viewer>
+          </field>
+          <spacer colSpan="6"/>
+          <field name="contractEstate" edit-window="self"
+            onChange="action-estate-change-on-partner" colSpan="6" canEdit="false" requiredIf="!id"/>
+          <field name="contractSubscriber" canEdit="false" form-view="partner-form"
+            colSpan="4"/>
+          <field name="contractPartner" canEdit="false" form-view="company-form" colSpan="4"/>
+          <field name="contractUser" colSpan="4"/>
+          <panel name="currentVersionPanel" title="Current version" colSpan="12">
+            <panel colSpan="6">
+              <panel colSpan="12">
+                <field name="supposedActivationDate"/>
+                <field name="supposedEndDate"/>
+              </panel>
+            </panel>
+          </panel>
+        </panel>
+
+
+        <panel-related name="contractFileListPanel" field="contractFileList"
+          showTitle="false" grid-view="contract-file-grid" form-view="contract-file-form"
+          colSpan="12"/>
+        <panel sidebar="true" name="contractDatesPanel" title="Additional Info" hidden="true"
+          showIf="id" colSpan="12">
+          <field name="createdBy" canEdit="false" colSpan="6"/>
+          <field name="createdOn" canEdit="false" colSpan="6"/>
+
+        </panel>
+
+      </insert>
+    </extend>
+
+    <extend target="//panel-tabs[@name='mainPanelTab']">
+      <replace/>
+    </extend>
+    <extend target="//panel[@name='mainPanel']">
+      <replace/>
+    </extend>
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='contentPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='invoicingPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='terminationPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='configPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='commercialConditionPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+    <!-- <extend target="//panel-tabs[@name='mainPanelTab']/panel[@name='versionHistoryPanel']"> -->
+    <!-- <replace/> -->
+    <!-- </extend> -->
+
+  </form>
+
+  <action-group name="action-contract-estate-group-on-new">
+    <action name="action-default-contract-estate-value"/>
+  </action-group>
+
+  <action-group name="action-contract-estate-group-on-load">
+    <action name=""/>
+  </action-group>
+
+
+  <action-record name="action-estate-change-on-partner"
+    model="com.axelor.apps.contract.db.Contract">
+    <field name="contractSubscriber" expr="eval:contractEstate.estateSubscriber"
+      if="contractSubscriber == null &amp;&amp; contractEstate !=null"/>
+  </action-record>
+
+  <action-record name="action-default-contract-estate-value"
+    model="com.axelor.apps.contract.db.Contract">
+    <field name="contractUser" expr="eval:__user__"/>
+    <field name="contractPartner" expr="eval:__user__.activeCompany"/>
+    <field name="supposedActivationDate" expr="eval:__date__"/>
+    <field name="contractEstate" expr="eval:__parent__"
+      if="__parent__?._model == 'com.axelor.apps.estate.db.Estate'"/>
+    <field name="contractEstate" expr="eval:_contractEstate" if="_contractEstate != null"/>
+    <field name="contractSubscriber" expr="eval:__parent__"
+      if="__parent__?._model == 'com.axelor.apps.base.db.Partner'"/>
+    <field name="contractSubscriber" expr="eval:_contractSubscriber"
+      if="_contractSubscriber != null"/>
+  </action-record>
+
+  <action-method name="action-contract-action-view-set">
+    <call class="com.axelor.apps.contract.web.ContractController" method="contractView"/>
+  </action-method>
+
+</object-views>

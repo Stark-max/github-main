@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="api-grid" title="Integration" model="com.axelor.apps.estate.db.Integration">
+    <field name="name"/>
+    <field name="link"/>
+    <field name="userAccount"/>
+    <field name="token"/>
+    <field name="isChosen"/>
+  </grid>
+
+  <form name="api-form" title="Integration" model="com.axelor.apps.estate.db.Integration"
+    width="large" onNew="action-api-on-new" onSave="action-api-on-save">
+    <panel name="mainPanel" title="Integration">
+      <field name="name" colSpan="3" placeholder="Avangard City" requiredIf="!id"/>
+      <field name="isChosen" widget="boolean-switch" colSpan="2"/>
+      <spacer colSpan="7"/>
+      <field name="link" colSpan="3" placeholder="https://example.com/api/v1/resource"
+        requiredIf="!id"/>
+      <field name="userAccount" colSpan="3" placeholder="example@gmail.com" requiredIf="!id"/>
+      <field name="token" colSpan="3" placeholder="your_api_access_token_here"
+        requiredIf="!id"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+
+  <action-group name="action-api-on-new">
+    <action name=""/>
+  </action-group>
+
+  <action-group name="action-api-on-save">
+    <action name="save"/>
+    <action name="action-api-record-set" if="isChosen"/>
+  </action-group>
+
+  <action-method name="action-api-record-set">
+    <call class="com.axelor.apps.estate.service.ApiService" method="setDefaultValue(name)"/>
+  </action-method>
+
+  <!-- <action-record name="action-api-record-set" model="com.axelor.apps.estate.db.Integration"> -->
+  <!-- <field name="isChosen" expr="eval: false" if="__repo__(Integration).all().filter('self.isChosen
+    = true')."/> -->
+  <!-- </action-record> -->
+</object-views>

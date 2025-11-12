@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <grid name="contact-scf-grid" title="ContactScfs" model="com.axelor.apps.chat.db.ContactScf">
+    <field name="cf_1109"/>
+    <field name="cf_1111"/>
+    <field name="cf_1157"/>
+    <field name="cf_1225"/>
+    <field name="cf_1278"/>
+    <field name="cf_1320"/>
+    <field name="cf_1322"/>
+    <field name="cf_1324"/>
+    <field name="cf_1362"/>
+    <field name="cf_1364"/>
+  </grid>
+
+
+  <form name="contact-scf-form" title="ContactScf" model="com.axelor.apps.chat.db.ContactScf">
+    <panel name="mainPanel">
+      <field name="cf_1109"/>
+      <field name="cf_1111"/>
+      <field name="cf_1157"/>
+      <field name="cf_1225"/>
+      <field name="cf_1278"/>
+      <field name="cf_1320"/>
+      <field name="cf_1322"/>
+      <field name="cf_1324"/>
+      <field name="cf_1362"/>
+      <field name="cf_1364"/>
+    </panel>
+  </form>
+
+</object-views>

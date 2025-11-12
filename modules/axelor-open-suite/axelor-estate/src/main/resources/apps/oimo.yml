@@ -1,0 +1,17 @@
+---
+name: НЕРЦ
+code: oimo
+typeSelect: standard
+installOrder: 2230
+description: |
+
+image: app-oimo.png
+modules:
+  axelor-estate
+dependsOn:
+  - account
+  - base
+  - contract
+  - helpdesk
+  - invoice
+sequence: 2

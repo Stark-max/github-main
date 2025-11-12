@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="darek-locality-grid" title="Localities"
+    model="com.axelor.apps.estate.db.DarekLocality" orderBy="darekRegionLocalityId,nameRu,type">
+    <menubar>
+      <menu title="Tools" icon="fa-wrench">
+        <item title="Custom generation" name="darekGenerationCustom"
+          action="action-popup-locality-from-api-custom"/>
+        <item title="Massive generation" name="darekGenerationMassive"
+          action="action-get-locality-value-from-api"/>
+      </menu>
+    </menubar>
+    <field name="darekRegionLocalityId"/>
+    <field name="nameRu"/>
+    <field name="typeKgShort"/>
+  </grid>
+
+  <form name="darek-locality-form" title="Locality"
+    model="com.axelor.apps.estate.db.DarekLocality">
+    <panel>
+      <field name="darekRegionLocalityId" requiredIf="!id"/>
+      <field name="darekId" requiredIf="!id"/>
+      <field name="nameRu"/>
+      <field name="nameEn"/>
+      <field name="nameKg"/>
+      <field name="ikaoA3"/>
+      <field name="type"/>
+      <field name="typeKg"/>
+      <field name="typeKgShort"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <form title="Custom locality" name="darek-custom-locality-from"
+    model="com.axelor.apps.estate.db.DarekLocality">
+    <panel>
+      <field name="darekRegionLocalityId"/>
+    </panel>
+    <panel sidebar="true" hidden="true" showIf="generate">
+      <button name="generate" title="Generate" onClick="action-get-locality-value-from-api"/>
+    </panel>
+  </form>
+
+
+  <action-method name="action-popup-locality-from-api-custom">
+    <call class="com.axelor.apps.estate.web.DarekController" method="showPopupForLocality"/>
+  </action-method>
+
+  <action-method name="action-get-locality-value-from-api">
+    <call class="com.axelor.apps.estate.web.DarekController" method="generateDarekLocality"/>
+  </action-method>
+
+
+</object-views>

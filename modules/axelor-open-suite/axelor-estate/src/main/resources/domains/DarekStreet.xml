@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+
+  <sequence name="darek.id.street.seq" initial="1" increment="1" padding="4"/>
+
+  <entity name="DarekStreet">
+    <string name="darekId" unique="true" sequence="darek.id.street.seq"/>
+    <string name="nameRu"/>
+    <string name="nameKg"/>
+    <string name="typeId"/>
+    <string name="typeRu"/>
+    <string name="typeKg"/>
+    <string name="typeShortRu"/>
+    <string name="typeShortKg"/>
+
+    <many-to-one name="darekLocalityStreetId" ref="DarekLocality" title="Locality"/>
+    <many-to-one name="darekDistrictStreetId" ref="DarekDistrict" title="District"/>
+
+    <boolean name="generate" default="false"/>
+
+    <string name="fullStreet" search='nameRu,typeShortRu' namecolumn="true">
+      <![CDATA[
+        return (nameRu != null && !nameRu.isEmpty()
+                && typeShortRu != null && !typeShortRu.isEmpty())
+               ? nameRu + " " + typeShortRu
+               : nameRu;
+      ]]>
+    </string>
+
+
+    <track>
+      <field name="darekId"/>
+      <field name="nameRu"/>
+      <field name="nameKg"/>
+      <field name="typeId"/>
+      <field name="typeRu"/>
+      <field name="typeKg"/>
+      <field name="typeShortRu"/>
+      <field name="typeShortKg"/>
+    </track>
+  </entity>
+</domain-models>

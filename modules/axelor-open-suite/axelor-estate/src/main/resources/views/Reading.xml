@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="reading-grid" title="Readings" model="com.axelor.apps.estate.db.Reading"
+    edit-icon="false">
+    <menubar>
+      <menu name="estateToolsMenu" title="Tools" icon="fa-wrench">
+        <item name="checkDuplicateItem" title="Auto reading"
+          action="action-reading-auto-button"/>
+      </menu>
+    </menubar>
+    <button name="edit" onClick="action-reading-action-view-set" icon="fa fa-pen"
+      title="Edit"/>
+    <field name="readingMeter" title="Meter"/>
+    <field name="reading" title="Reading"/>
+    <field name="createdOn"/>
+    <field name="readingDate" title="Reading date"/>
+  </grid>
+
+  <form name="reading-form" title="Reading" model="com.axelor.apps.estate.db.Reading"
+    onNew="action-group-reading-on-new">
+    <!--Reading part -->
+    <panel name="readingPanel">
+      <field name="$viewerTags" showTitle="false" readonly="true" colSpan="12">
+        <viewer><![CDATA[
+                    <>
+						<Box as="h4" d="flex" justifyContent="flex-start" gap="4" alignItems="center">
+							<Box as="span" me={2}><span>{_t('Reading')}</span> </Box>
+							</Box>
+					</>
+]]></viewer>
+      </field>
+      <!-- <field name="readingEstate"/> -->
+      <static name="multipleMetersInfo" hidden="true"
+        showIf="__repo__(Meter).all().filter('self.meterEstate.id = ?', _estateId).count() > 1"
+        colSpan="12">
+        <![CDATA[<span class="label label-warning">Multiple meters are associated with this estate. Please select one manually.</span>]]>
+      </static>
+      <field name="readingMeter" placeholder="1001192201" title="Meter" colSpan="3"
+        requiredIf="!id" domain="self.meterEstate.id = :_estateId"/>
+      <spacer colSpan="6"/>
+      <field name="readingSource" colSpan="4" placeholder="Source link" requiredIf="!id"/>
+      <field name="reading" colSpan="3" title="Reading"/>
+      <field name="readingDate" canNew="false" canEdit="false" canView="false" colSpan="3"
+        requiredIf="!id"/>
+    </panel>
+    <!--Addition part -->
+    <panel sidebar="true" name="uploadSidePanel" title="Additional Info" colSpan="12"
+      hidden="true" showIf="id">
+      <field name="createdBy" colSpan="6"/>
+      <field name="createdOn" canNew="false" canEdit="false" canView="false" colSpan="6"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+
+  <action-group name="action-group-reading-on-new">
+    <action name="action-reading-default-record-new"/>
+    <!-- <action name="action-reading-attrs-domain-logic"/> -->
+  </action-group>
+
+  <action-record name="action-reading-default-record-new"
+    model="com.axelor.apps.estate.db.Reading">
+    <field name="readingDate" expr="eval:__datetime__" if="readingDate == null"/>
+    <!-- <field name="readingMeter" expr="eval:__parent__" -->
+    <!-- if="__parent__?._model == 'com.axelor.apps.estate.db.Meter'"/> -->
+    <!-- <field name="readingMeter" expr="eval:_readingMeter" if="_readingMeter != null"/> -->
+    <field name="readingMeter"
+      expr="eval: __repo__(Meter).all().filter('self.meterEstate.id = ?', _estateId).fetchOne()"
+      if="__repo__(Meter).all().filter('self.meterEstate.id = ?', _estateId).count() == 1"/>
+  </action-record>
+
+  <!-- <action-attrs name="action-reading-attrs-domain-logic"> -->
+  <!-- <attribute for="readingMeter" name="domain" -->
+  <!-- expr="eval:&quot;self.meterEstate = '${readingEstate}'&quot;"/> -->
+  <!-- </action-attrs> -->
+
+  <!-- <action-attrs name="action-attrs-lead-set-source-type-reading"> -->
+  <!-- <attribute name="domain" expr="eval:&quot;self.sourceType = 'READING'&quot;" -->
+  <!-- for="readingSource"/> -->
+  <!-- </action-attrs> -->
+
+  <action-method name="action-reading-action-view-set">
+    <call class="com.axelor.apps.estate.web.ReadingController" method="readingView"/>
+  </action-method>
+
+  <action-method name="action-reading-auto-button">
+    <call class="com.axelor.apps.estate.web.ReadingController" method="generateReading"/>
+  </action-method>
+
+</object-views>

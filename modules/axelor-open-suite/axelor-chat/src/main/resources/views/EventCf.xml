@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <grid name="event-cf-grid" title="EventCf" model="com.axelor.apps.chat.db.EventCf">
+    <field name="cf_1209"/>
+    <field name="cf_1238"/>
+    <field name="cf_1240"/>
+    <field name="cf_1242"/>
+    <field name="cf_1290"/>
+    <field name="cf_1414"/>
+    <field name="cf_1536"/>
+    <field name="cf_1560"/>
+    <field name="cf_1634"/>
+  </grid>
+
+
+  <form name="event-cf-form" title="EventCf" model="com.axelor.apps.chat.db.EventCf">
+    <panel name="mainPanel">
+      <field name="cf_1209"/>
+      <field name="cf_1238"/>
+      <field name="cf_1240"/>
+      <field name="cf_1242"/>
+      <field name="cf_1290"/>
+      <field name="cf_1414"/>
+      <field name="cf_1536"/>
+      <field name="cf_1560"/>
+      <field name="cf_1634"/>
+    </panel>
+  </form>
+
+</object-views>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+  <sequence name="crm.entity.uniq.num.seq" increment="1" initial="1" padding="6"/>
+
+  <entity name="CrmEntity">
+    <string name="crmEntitySeq" sequence="crm.entity.uniq.num.seq" title="Crm Entity №"/>
+    <integer name="smOwnerId" required="true" title="Owner ID"/>
+
+    <string name="setype" required="true" title="Setype"/>
+    <string name="description" default="Chat2Desk" title="Description"/>
+
+    <integer name="presence" default="1" title="Presence"/>
+    <integer name="deleted" default="0" title="Deleted"/>
+
+    <integer name="smGroupId" default="0" title="Group ID"/>
+    <string name="source" title="Source"/>
+    <string name="label" default="" title="Label"/>
+    <string name="status"/>
+    <datetime name="viewedTime"/>
+  </entity>
+
+</domain-models>

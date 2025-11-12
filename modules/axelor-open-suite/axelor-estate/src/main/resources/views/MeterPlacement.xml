@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="meter-placement-grid" title="Placements"
+    model="com.axelor.apps.estate.db.MeterPlacement">
+    <field name="placement"/>
+    <field name="description"/>
+  </grid>
+
+  <form name="meter-placement-form" title="Placement"
+    model="com.axelor.apps.estate.db.MeterPlacement" width="large">
+    <panel name="mainPanel" title="Well">
+      <field name="placement" placeholder="К1" colSpan="3"
+        x-bind="{{placement|unaccent|uppercase}}" requiredIf="!id"/>
+      <field name="description"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+</object-views>

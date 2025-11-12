@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+    <grid name="unified-receipt-grid" title="Единые квитанции" model="com.axelor.apps.estate.db.UnifiedReceipt">
+        <toolbar>
+            <button name="importDataBtn" title="Загрузить счета от поставщика"
+                    onClick="action-unified-receipt-import-data"/>
+            <button name="generatePdfSelectedBtn" title="Создать PDF для выбранных"
+                    onClick="action-unified-receipt-generate-pdf-selected"/>
+        </toolbar>
+        <field name="numberReceipt" title="Номер квитанции"/>
+        <field name="estate" title="Объект недвижимости"/>
+        <field name="period" title="Период"/>
+        <field name="generationDate" title="Дата генерации"/>
+        <field name="totalAmount" title="Итоговая сумма"/>
+        <field name="pdfFile" title="PDF" widget="boolean-icon"/>
+    </grid>
+
+    <form name="unified-receipt-form" title="Единая квитанция" model="com.axelor.apps.estate.db.UnifiedReceipt"
+          width="large">
+        <toolbar>
+            <button name="printSimpleReceiptBtn"
+                    title="Печать PDF"
+                    icon="fa-print"
+                    onClick="generate-receipt-pdf"/>
+        </toolbar>
+        <panel name="mainPanel" title="Основная информация">
+            <field name="numberReceipt" colSpan="4" readonly="true"/>
+            <field name="estate" colSpan="4" readonly="true"/>
+            <field name="period" colSpan="4" readonly="true"/>
+            <field name="generationDate" colSpan="4" readonly="true"/>
+            <field name="totalAmount" colSpan="4" readonly="true"/>
+            <field name="totalPenalty" colSpan="4" readonly="true"/>
+
+            <panel name="pdfPanel" title="PDF файл" colSpan="12">
+                <field name="pdfFile" colSpan="8" title="PDF Файл" widget="binary-link"
+                       x-accept=".pdf" readonly="true" help="Скачать PDF квитанцию"/>
+            </panel>
+        </panel>
+        <panel-tabs name="blocksTabsPanel" title="Счета от поставщиков">
+            <panel-related field="blocks" grid-view="unified-receipt-block-grid"
+                           form-view="unified-receipt-block-form"/>
+        </panel-tabs>
+        <panel-mail>
+            <mail-messages/>
+        </panel-mail>
+    </form>
+
+    <form name="data-import-popup" title="Загрузка счетов от поставщика"
+          model="com.axelor.apps.estate.db.DataImportWizard" width="large">
+        <panel name="importPanel" title="Параметры импорта">
+            <field name="supplier" title="Поставщик" colSpan="12" required="true" domain="self.isSupplier = true"/>
+            <field name="month" title="Месяц" colSpan="6" required="true" widget="ImageSelect"
+                   selection="month.selection"/>
+            <field name="year" title="Год" colSpan="6" required="true" widget="ImageSelect"
+                   selection="year.selection"/>
+            <field name="importFile" title="Выберите файл" widget="binary-link" colSpan="12" required="true"
+                   x-accept=".xlsx,.xls"
+                   x-upload-accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                   help="Поддерживаются файлы формата .xlsx и .xls"/>
+
+            <field name="importStatusInfo" title="Статус импорта" colSpan="12" readonly="true" widget="html"
+                   showIf="importStatusInfo"/>
+        </panel>
+        <panel>
+            <button name="importBtn" title="Импортировать" onClick="action-unified-receipt-process-upload"
+                    css="btn-primary"/>
+            <button name="cancelBtn" title="Отмена" onClick="close" css="btn-default"/>
+        </panel>
+    </form>
+
+    <action-view name="action-unified-receipt-import-data" title="Загрузка счетов от поставщика"
+                 model="com.axelor.apps.estate.db.DataImportWizard">
+        <view type="form" name="data-import-popup"/>
+        <view-param name="popup" value="true"/>
+        <view-param name="show-toolbar" value="false"/>
+        <view-param name="show-confirm" value="false"/>
+        <view-param name="popup-save" value="false"/>
+    </action-view>
+
+    <action-method name="action-unified-receipt-generate-pdf-selected">
+        <call class="com.axelor.apps.estate.web.UnifiedReceiptController" method="generatePdfForSelected"/>
+    </action-method>
+
+    <action-method name="action-unified-receipt-process-upload">
+        <call class="com.axelor.apps.estate.web.UnifiedReceiptController" method="processUpload"/>
+    </action-method>
+
+    <action-method name="generate-receipt-pdf">
+       <call class="com.axelor.apps.estate.web.UnifiedReceiptController" method="generatePdf"/>
+    </action-method>
+
+    <selection name="month.selection">
+        <option value="1">Январь</option>
+        <option value="2">Февраль</option>
+        <option value="3">Март</option>
+        <option value="4">Апрель</option>
+        <option value="5">Май</option>
+        <option value="6">Июнь</option>
+        <option value="7">Июль</option>
+        <option value="8">Август</option>
+        <option value="9">Сентябрь</option>
+        <option value="10">Октябрь</option>
+        <option value="11">Ноябрь</option>
+        <option value="12">Декабрь</option>
+    </selection>
+
+    <selection name="year.selection">
+        <option value="2020">2020</option>
+        <option value="2021">2021</option>
+        <option value="2022">2022</option>
+        <option value="2023">2023</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+        <option value="2029">2029</option>
+    </selection>
+
+</object-views>

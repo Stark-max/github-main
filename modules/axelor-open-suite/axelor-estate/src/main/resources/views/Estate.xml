@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+              http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+    <grid title="Estates" name="estate-grid" model="com.axelor.apps.estate.db.Estate"
+          orderBy="updatedOn">
+        <menubar>
+            <menu name="estateToolsMenu" title="Tools" icon="fa-wrench">
+                <item name="generateItem" title="Generate Estate"
+                      action="action-method-generate-estate-item"/>
+                <item name="assignToMeItem" title="Assign to me"
+                      action="action-estate-method-assign-to-me-multiple"/>
+                <item name="checkDuplicateItem" title="Check duplicate"
+                      action="action-general-check-estate-duplicate-records"/>
+                <item name="printEstate" title="Print" action="action-print-select-estate-records"/>
+<!--                <item title="generatePdf" action="action-generate-pdf"/>-->
+            </menu>
+        </menubar>
+        <!-- <field name="estateStateCode"/> -->
+        <field name="estateDarekLocality" title="Locality"/>
+        <field name="estateDarekStreet" width="200" title="Street"/>
+        <field name="estateNum"/>
+        <field name="estateSubNum"/>
+        <field name="estateBalance"/>
+        <field name="estateSubscriber" form-view="partner-contact-form" width="250"/>
+        <field name="estateAccount"/>
+        <field name="estateUser" title="Assigned To"/>
+        <field name="actualResidents"/>
+        <field name="needsManualReview" title="Needs manual review" widget="boolean-switch"/>
+    </grid>
+
+    <form title="Estate" name="estate-form" model="com.axelor.apps.estate.db.Estate"
+          onLoad="action-estate-group-on-load" width="large" onSave="action-group-estate-on-save"
+          onNew="action-group-estate-on-new">
+        <panel colSpan="12" name="estateInfo">
+            <field name="$viewerTags" showTitle="false" readonly="true" colSpan="9">
+                <viewer><![CDATA[
+                    <>
+						<Box as="h4" d="flex" justifyContent="flex-start" gap="4" alignItems="center">
+							<Box as="span" me={2}><span>{_t('Estate')}</span> </Box>
+							</Box>
+					</>
+                            ]]></viewer>
+            </field>
+            <button name="$balanceEstate" title="Balance" colSpan="3" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id"/>
+            <field name="$estateBalance" hidden="true"/>
+            <spacer colSpan="12"/>
+            <!-- Estate -->
+            <static name="duplicateAccountNumberCheck" hidden="true" colSpan="12">
+                <![CDATA[<span class='label label-warning'>There is already an account with this number.</span>]]></static>
+            <static name="incorrectAccountNumberCheck" hidden="true" colSpan="12">
+                <![CDATA[<span class='label label-warning'>The misspelled account value.</span>]]></static>
+            <field name="estateAccount" colSpan="4" placeholder="12345678"
+                   requiredIf="'$estateAccount' &gt; 0  &amp;&amp;  accountGenerate != true"
+                   onChange="action-duplicate-estate-account-number-check"/>
+
+            <field name="estateStatus" widget="boolean-switch" colSpan="2"/>
+            <field name="inBillingVodokanal" title="Billing vodokanal" widget="boolean-switch"
+                   colSpan="2"/>
+            <field name="inBillingTazalyk" title="Billing tazalyk" widget="boolean-switch"
+                   colSpan="2"/>
+            <field name="accountGenerate" widget="boolean-switch" colSpan="2"
+                   showIf="id==null &amp;&amp; generate == true"/>
+
+            <field name="estateNum" placeholder="123..." colSpan="2"
+                   requiredIf="estateNum != null &amp;&amp; estateNum == 0"/>
+            <field name="estateAddLiter" placeholder="a...1" showIf="estateNum != null" colSpan="2"/>
+            <field name="estateType" colSpan="3" placeholder="House" canView="false"
+                   requiredIf="estateNum != ''"/>
+            <field name="estateSubNum"
+                   requiredIf="estateType.type != 'House' &amp;&amp; estateType != null" placeholder="123..."
+                   colSpan="2" showIf="estateType.type != 'House' &amp;&amp; estateType != null"/>
+            <field name="floor" colSpan="2" hidden="true"
+                   showIf="estateType.type != 'House' &amp;&amp; estateType != null"/>
+            <field name="estateStateCode" placeholder="101150057016701001" colSpan="6"/>
+            <field name="estateDetails" title="Landmark" placeholder="Landmark" colSpan="2"/>
+            <spacer colSpan="4"/>
+            <field name="supplyType" colSpan="4"/>
+            <field name="estateArea" colSpan="2"/>
+            <spacer colSpan="6"/>
+            <field name="isWater" colSpan="3" title="Водопровод" widget="inline-checkbox"/>
+            <field name="isHeating" colSpan="3" title="Газификация" widget="inline-checkbox"/>
+            <field name="isSewerage" colSpan="3" title="Канализация" widget="inline-checkbox"/>
+            <field name="taxationArea" colSpan="3" title="Облагаемая площадь"
+                   widget="inline-checkbox"/>
+        </panel>
+        <!-- Address -->
+        <panel itemSpan="12" name="estateAddress" title="Address">
+            <field name="estateDarekRegion" title="Region" placeholder="Chuy" colSpan="4"
+                   canView="false"
+                   onChange="action-attrs-lead-set-address-locality,set-value-null-on-change-region"
+                   requiredIf="!id"/>
+            <field name="estateDarekLocality" title="Locality" colSpan="4" placeholder="Bishkek"
+                   canView="false" canEdit="false" requiredIf="!id"
+                   onChange="action-attrs-lead-set-address-district,set-value-null-on-change-locality"/>
+            <field name="estateDarekDistrict" title="District" placeholder="Leninskiy" colSpan="4"
+                   canView="false"
+                   onChange="action-attrs-lead-set-address-street,set-value-null-on-change-district"
+                   requiredIf="estateDarekStreet == null &amp;&amp; !id"/>
+            <field name="estateDarekStreet" title="Street" placeholder="Manasa" colSpan="4"
+                   canView="false" onChange="set-value-null-on-change-street" requiredIf="!id"/>
+            <field name="estateZone" title="Zone" placeholder="Zone 1" colSpan="4" canView="false"
+                   canNew="true"/>
+            <spacer colSpan="6"/>
+            <field name="$fullAddress" readonly="true" title="Full address" showTitle="true"
+                   colSpan="12" hidden="true" showIf="id">
+                <viewer
+                        depends="estateType,estateDarekLocality,estateDarekDistrict,estateDarekStreet,estateZone,estateNum,estateSubNum,estateAddLiter,actualResidents">
+                    <![CDATA[
+            <span ng-show="record.estateType == 'House' && !record.estateDarekDistrict && !record.estateZone && !record.estateSubNum">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+            <span ng-show="record.estateType == 'House' && !record.estateDarekDistrict && record.estateZone && !record.estateSubNum">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateZone.zone}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+            <span ng-show="record.estateType == 'House' && record.estateDarekDistrict && !record.estateZone && !record.estateSubNum">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateDarekDistrict.nameRu}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+            <span ng-show="record.estateType != 'House' && !record.estateDarekDistrict && !record.estateZone">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span><span ng-if="record.estateSubNum"> {{record.estateSubNum}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+            <span ng-show="record.estateType != 'House' && !record.estateDarekDistrict && record.estateZone">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateZone.zone}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span><span ng-if="record.estateSubNum"> {{record.estateSubNum}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+            <span ng-show="record.estateType != 'House' && record.estateDarekDistrict && !record.estateZone">
+              {{record.estateDarekLocality.nameRu}}, {{record.estateDarekDistrict.nameRu}}, {{record.estateDarekStreet.fullStreet}}, {{_t('д')}} {{record.estateNum}}<span ng-if="record.estateAddLiter">{{record.estateAddLiter}}</span><span ng-if="record.estateSubNum"> {{record.estateSubNum}}</span> <span>({{record.actualResidents}})</span>
+            </span>
+          ]]>
+                </viewer>
+            </field>
+
+            <field name="needsManualReview" title="Needs manual review" widget="boolean-switch"
+                   colSpan="2"/>
+            <field name="importComment" title="Import comment" colSpan="10"/>
+
+        </panel>
+        <!-- Resident info -->
+
+        <panel itemSpan="12" name="livingInfo" title="Resident Info">
+            <field name="estateSubscriber" placeholder="Adam Smith" canNew="false" canEdit="false"
+                   canView="true" colSpan="6" requiredIf="!id"/>
+            <field name="estateLivingQuant" placeholder="123..." colSpan="2"
+                   requiredIf="!id || estateSubscriber != null"/>
+            <field name="actualResidents" colSpan="2"/>
+            <field name="beneficiary" placeholder="123..." colSpan="1" hidden="true"
+                   showIf="estateLivingQuant >= 1"/>
+        </panel>
+
+        <!-- </panel> -->
+        <!--Tabs part -->
+        <panel-tabs colSpan="12" hidden="true" showIf="id">
+            <panel title="Meters" colSpan="12">
+                <panel name="meterCreateBtn" colSpan="12">
+                    <button name="meterBtn" title="Create a meter" icon="fa-plus"
+                            onClick="save,action-meter-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateMeterPanel" action="action-easter-meter-dashlet"
+                                   colSpan="12" title="Meters"/>
+                </panel>
+            </panel>
+
+            <panel title="Readings">
+                <panel name="readingCreateBtn" colSpan="12">
+                    <button name="readingBtn" title="Create a reading" icon="fa-plus"
+                            onClick="save,action-reading-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateReadingPanel" colSpan="12"
+                                   action="action-easter-reading-dashlet" title="Readings"/>
+                </panel>
+            </panel>
+
+            <panel title="Invoices">
+                <panel name="invoiceCreateBtn" colSpan="12">
+                    <button name="invoiceBtn" title="Create an invoice" icon="fa-plus"
+                            onClick="save,action-invoice-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateAccount" colSpan="12"
+                                   action="action-easter-invoice-dashlet" title="Invoices"/>
+                </panel>
+            </panel>
+
+            <panel title="Payments">
+                <panel name="paymentCreateBtn" colSpan="12">
+                    <button name="contractBtn" title="Create a payment" icon="fa-plus"
+                            onClick="save,action-payment-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateContractPanel" colSpan="12"
+                                   action="action-easter-payment-dashlet" title="Payments"/>
+                </panel>
+
+            </panel>
+
+            <panel title="Contracts">
+                <panel name="contractCreateBtn" colSpan="12">
+                    <button name="contractBtn" title="Create a contract" icon="fa-plus"
+                            onClick="save,action-contract-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateContractPanel" colSpan="12"
+                                   action="action-easter-contract-dashlet" title="Contracts"/>
+                </panel>
+
+            </panel>
+
+            <panel title="Tickets">
+                <panel name="ticketCreateBtn" colSpan="12">
+                    <button name="ticketBtn" title="Create a ticket" icon="fa-plus"
+                            onClick="save,action-ticket-view-event" colSpan="4"/>
+                </panel>
+                <panel colSpan="12">
+                    <panel-dashlet name="estateTicketPanel" colSpan="12"
+                                   action="action-easter-ticket-dashlet" title="Tickets"/>
+                </panel>
+
+            </panel>
+
+            <panel title="Tariffs">
+                <panel colSpan="12">
+                    <panel-related field="tariff" colSpan="12" name="estateTariffs"
+                                   title="Tariffs" canSelect="true" canNew="false" orderBy="name"
+                                   grid-view="stock-product-tariff-grid" form-view="product-form"/>
+                </panel>
+            </panel>
+
+            <panel title="Tariffs' History" hidden="true" showIf="id">
+                <panel-dashlet name="estateTariffsHistoryPanel" colSpan="12"
+                               action="action-view-estate-tariffs-history" title="Tariffs History" canSelect="true"/>
+            </panel>
+
+            <panel title="Unified receipts" showIf="id">
+                <panel-dashlet action="action-easter-unified-receipts-dashlet" name="Unified receipts" colSpan="12"/>
+            </panel>
+
+            <panel-include view="mail-message"/>
+
+
+        </panel-tabs>
+
+        <!-- Side panel -->
+        <panel sidebar="true" name="estateGenerateSidePanel" showTitle="false" colSpan="12"
+               hidden="true" showIf="estateType != null &amp;&amp; id == null &amp;&amp; generate == true">
+            <button name="generateItem" title="Generate"
+                    onClick="save,action-group-estate-generate-apartment"/>
+        </panel>
+
+        <panel sidebar="true" name="waterSupplyPanel" title="Водоканал">
+            <field name="waterResident" colSpan="6"/>
+            <field name="waterAccount" title="Account" colSpan="6"/>
+            <button name="$waterBalance" title="Balance" colSpan="12" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id" hidden="true"/>
+            <field name="$estateWaterBalance" hidden="true"/>
+
+        </panel>
+
+        <panel sidebar="true" name="heatingSupplyPanel" title="Тазалык">
+            <field name="heatingResident" colSpan="6"/>
+            <field name="heatingAccount" title="Account" colSpan="6"/>
+            <button name="$heatingBalance" title="Balance" colSpan="12" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id" hidden="true"/>
+            <field name="$estateHeatingBalance" hidden="true"/>
+        </panel>
+
+        <panel sidebar="true" name="sewerageSupplyPanel" title="Теплосеть">
+            <field name="sewerageResident" colSpan="6"/>
+            <field name="sewerageAccount" title="Account" colSpan="6"/>
+            <button name="$sewerageBalance" title="Balance" colSpan="12" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id" hidden="true"/>
+            <field name="$estateSewerageBalance" hidden="true"/>
+        </panel>
+
+        <panel sidebar="true" name="electricitySupplyPanel" title="Электричество">
+            <field name="electricityResident" colSpan="6"/>
+            <field name="electricityAccount" title="Account" colSpan="6"/>
+            <button name="$electricityBalance" title="Balance" colSpan="12" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id" hidden="true"/>
+            <field name="$estateElectricityBalance" hidden="true"/>
+        </panel>
+
+        <panel sidebar="true" name="gasSupplyPanel" title="Газ">
+            <field name="gasResident" colSpan="6"/>
+            <field name="gasAccount" title="Account" colSpan="6"/>
+            <button name="$gasBalance" title="Balance" colSpan="12" icon="fa-coin"
+                    onClick="action-estate-view-show-move-lines" widget="info-button" showIf="id" hidden="true"/>
+            <field name="$estateGasBalance" hidden="true"/>
+        </panel>
+
+        <panel sidebar="true" name="assignedPanel" title="Assigned to" colSpan="12">
+            <field name="estateUser" canNew="false" canEdit="false" canView="false"
+                   form-view="user-form" grid-view="user-grid" colSpan="6" title="Controller"/>
+        </panel>
+
+        <panel sidebar="true" name="estateSidePanel" title="Additional Info" colSpan="12"
+               hidden="true" showIf="id">
+            <field name="createdBy" colSpan="6"/>
+            <field name="createdOn" colSpan="6"/>
+        </panel>
+
+        <panel-mail>
+            <mail-messages/>
+        </panel-mail>
+    </form>
+
+    <form name="wizard-period-form" title="Выбор периода" model="com.axelor.apps.estate.db.DataImportWizard">
+        <panel>
+            <field name="month" title="Месяц" type="Integer" selection="month.selection"
+                   required="true" colSpan="6"/>
+            <field name="year" title="Год" type="Integer" selection="year.selection"
+                   required="true" colSpan="6"/>
+            <spacer colSpan="12"/>
+            <button name="generateBtn" title="Генерировать PDF"
+                    onClick="action-estate-do-generate-pdf"
+                    colSpan="6" css="btn-primary"/>
+            <button name="cancelBtn" title="Отмена" onClick="close" colSpan="6"/>
+        </panel>
+    </form>
+
+    <selection name="month.selection">
+        <option value="1">Январь</option>
+        <option value="2">Февраль</option>
+        <option value="3">Март</option>
+        <option value="4">Апрель</option>
+        <option value="5">Май</option>
+        <option value="6">Июнь</option>
+        <option value="7">Июль</option>
+        <option value="8">Август</option>
+        <option value="9">Сентябрь</option>
+        <option value="10">Октябрь</option>
+        <option value="11">Ноябрь</option>
+        <option value="12">Декабрь</option>
+    </selection>
+
+    <selection name="year.selection">
+        <option value="2023">2023</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+    </selection>
+
+    <action-method name="action-generate-pdf">
+        <call class="com.axelor.apps.estate.web.EstateController" method="generatePdfWithPrompt"/>
+    </action-method>
+
+    <action-method name="action-estate-do-generate-pdf">
+        <call class="com.axelor.apps.estate.web.EstateController" method="doGeneratePdf"/>
+    </action-method>
+
+    <action-group name="action-estate-group-on-save">
+        <action name="action-estate-record-tariff"/>
+    </action-group>
+
+    <action-record name="action-estate-record-tariff"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="tariff" expr="eval: __this__?.tariff" if="tariff != null"/>
+    </action-record>
+
+    <action-group name="action-group-estate-on-new">
+        <action name="action-estate-default-record-new"/>
+    </action-group>
+
+    <action-group name="action-group-estate-generate-apartment">
+        <action name="action-estate-apartment-generate"/>
+    </action-group>
+
+    <action-method name="action-estate-apartment-generate">
+        <call class="com.axelor.apps.estate.web.EstateController" method="generate"/>
+    </action-method>
+
+    <action-view name="action-easter-meter-dashlet" title="Meters"
+                 model="com.axelor.apps.estate.db.Meter">
+        <view type="grid" name="meter-grid"/>
+        <view type="form" name="meter-form"/>
+        <domain>self.meterEstate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-easter-ticket-dashlet" title="Tickets"
+                 model="com.axelor.apps.helpdesk.db.Ticket">
+        <view type="grid" name="ticket-estate-grid"/>
+        <view type="form" name="ticket-estate-form"/>
+        <domain>self.ticketEstate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-easter-reading-dashlet" title="Readings"
+                 model="com.axelor.apps.estate.db.Reading">
+        <view type="grid" name="reading-grid"/>
+        <view type="form" name="reading-form"/>
+        <domain>self.readingMeter.meterEstate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-easter-invoice-dashlet" title="Invoices"
+                 model="com.axelor.apps.account.db.Invoice">
+        <view type="grid" name="invoice-oimo-grid"/>
+        <view type="form" name="invoice-oimo-form"/>
+        <domain>self.estateId.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-easter-contract-dashlet" title="Contracts"
+                 model="com.axelor.apps.contract.db.Contract">
+        <view type="grid" name="contract-estate-grid"/>
+        <view type="form" name="contract-form"/>
+        <domain>self.contractEstate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-easter-payment-dashlet" title="Payments"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+        <view type="grid" name="payment-voucher-oimo-grid"/>
+        <view type="form" name="payment-voucher-oimo-form"/>
+        <domain>self.paymentEstate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <action-view name="action-view-estate-tariffs-history"
+                 title="Filtered Tariffs History" model="com.axelor.apps.base.db.TariffsHistory">
+        <view type="grid" name="tariffs-history-grid"/>
+        <view type="form" name="tariffs-history-form"/>
+        <!-- <domain>self.title IN (SELECT p.name FROM Estate e JOIN e.tariff p WHERE e.id = :estateId)</domain> -->
+        <context name="tariffId" expr="eval: __self__.tariff"/>
+        <!-- <domain>self.tariffId =: tariffEstate</domain> -->
+        <!-- <context name="tariffEstate" expr="eval: __self__.tariff"/> -->
+    </action-view>
+
+    <action-view name="action-easter-unified-receipts-dashlet" title="Unified Receipts"
+                 model="com.axelor.apps.estate.db.UnifiedReceipt">
+        <view type="grid" name="unified-receipt-grid"/>
+        <view type="form" name="unified-receipt-form"/>
+        <domain>self.estate.id = :_id</domain>
+        <context name="_id" expr="eval: id"/>
+    </action-view>
+
+    <!-- address value -->
+
+    <action-attrs name="set-value-null-on-change-region">
+        <attribute for="estateDarekLocality" name="value" expr="eval: null"/>
+        <attribute for="estateDarekDistrict" name="value" expr="eval: null"/>
+        <attribute for="estateDarekStreet" name="value" expr="eval: null"/>
+        <attribute for="estateZone" name="value" expr="eval: null"/>
+    </action-attrs>
+
+    <action-attrs name="set-value-null-on-change-locality">
+        <attribute for="estateDarekDistrict" name="value" expr="eval: null"/>
+        <attribute for="estateDarekStreet" name="value" expr="eval: null"/>
+        <attribute for="estateZone" name="value" expr="eval: null"/>
+    </action-attrs>
+
+    <action-attrs name="set-value-null-on-change-district">
+        <attribute for="estateDarekStreet" name="value" expr="eval: null"/>
+        <attribute for="estateZone" name="value" expr="eval: null"/>
+    </action-attrs>
+
+    <action-attrs name="set-value-null-on-change-street">
+        <attribute for="estateZone" name="value" expr="eval: null"/>
+    </action-attrs>
+
+
+    <!-- Street domain -->
+
+    <action-attrs name="action-attrs-lead-set-address-locality">
+        <attribute name="domain"
+                   expr="eval:&quot;self.darekRegionLocalityId.darekId = '${estateDarekRegion.darekId}'&quot;"
+                   for="estateDarekLocality" if="estateDarekRegion != null"/>
+    </action-attrs>
+
+    <action-attrs name="action-attrs-lead-set-address-district">
+        <attribute name="domain"
+                   expr="eval:&quot;self.darekLocalityDistrictId.darekId = '${estateDarekLocality.darekId}'&quot;"
+                   for="estateDarekDistrict" if="estateDarekLocality != null"/>
+        <attribute name="domain"
+                   expr="eval:&quot;self.darekLocalityStreetId.darekId = '${estateDarekLocality.darekId}' and self.darekDistrictStreetId.darekId = null&quot;"
+                   for="estateDarekStreet" if="estateDarekLocality != null &amp; estateDarekDistrict == null"/>
+    </action-attrs>
+
+    <action-attrs name="action-attrs-lead-set-address-street">
+        <attribute name="domain" for="estateDarekStreet"
+                   if="estateDarekLocality != null &amp;&amp; estateDarekDistrict != null"
+                   expr="eval:&quot;self.darekLocalityStreetId.darekId = '${estateDarekLocality.darekId}' AND self.darekDistrictStreetId.darekId = '${estateDarekDistrict.darekId}'&quot;"/>
+        <attribute name="domain" for="estateDarekStreet"
+                   if="estateDarekLocality != null &amp;&amp; estateDarekDistrict == null"
+                   expr="eval:&quot;self.darekLocalityStreetId.darekId = '${estateDarekLocality.darekId}'&quot;"/>
+    </action-attrs>
+
+
+    <action-view name="action-meter-view-event" title="Meter"
+                 model="com.axelor.apps.estate.db.Meter">
+        <view type="form" name="meter-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <context name="_meterEstate" expr="eval: __this__"/>
+    </action-view>
+
+    <action-view name="action-reading-view-event" title="Reading"
+                 model="com.axelor.apps.estate.db.Reading">
+        <view type="form" name="reading-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <context name="_estateId" expr="eval: __this__.id"/>
+        <!-- <context name="_readingMeter" -->
+        <!-- expr="eval: __repo__(Meter).all().filter('self.meterEstate = ?', __this__).fetchOne()"/> -->
+        <!-- <context name="readingMeter" expr="__this__"/> -->
+        <!-- <context name="_readingMeter" -->
+        <!-- expr="eval: __repo__(Meter).all().filter('self.meterEstate = ?', __this__).fetchOne()" -->
+        <!-- if="1 >= __repo__(Meter).all().filter('self.meterEstate = ?', __this__).count()"/> -->
+    </action-view>
+
+    <action-view name="action-invoice-view-event" title="Invoice"
+                 model="com.axelor.apps.account.db.Invoice">
+        <view type="form" name="invoice-oimo-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <context name="estateId" expr="eval: __self__"/>
+        <!-- <context name="_todayDate" expr="eval:__date__"/> -->
+        <context name="operationTypeSelect" expr="eval:3"/>
+        <!-- <context name="_partner" expr="eval:__self__?.estateSubscriber"/> -->
+    </action-view>
+
+    <action-view name="action-payment-view-event" title="Payment (${ paymentEstate })"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+        <view type="form" name="payment-voucher-oimo-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <view-param name="show-confirm" value="false"/>
+        <view-param name="show-save" value="false"/>
+        <context name="_operationTypeSelect" expr="2"/>
+        <context name="paymentEstate" expr="eval: __this__"/>
+        <!-- <context name="partner" expr="eval: __self__.estateSubscriber"/> -->
+    </action-view>
+
+    <action-view name="action-ticket-view-event" title="Ticket"
+                 model="com.axelor.apps.helpdesk.db.Ticket">
+        <view type="form" name="ticket-estate-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <context name="_ticketEstate" expr="eval: __this__"/>
+        <context name="_customerPartner" expr="eval: __this__.estateSubscriber"/>
+    </action-view>
+
+    <action-view name="action-contract-view-event" title="Contract"
+                 model="com.axelor.apps.contract.db.Contract">
+        <view type="form" name="contract-form"/>
+        <view-param name="popup" value="reload"/>
+        <view-param name="show-toolbar" value="false"/>
+        <context name="_contractEstate" expr="eval: __this__"/>
+        <context name="_contractSubscriber" expr="eval: __this__?.estateSubscriber"/>
+        <!-- <context name="_contractSubscriber" expr="eval: __config__.app.getApp('estate')?.getestateSubscriber()"/> -->
+    </action-view>
+
+    <action-group name="action-estate-group-on-load">
+        <action name="action-estate-attrs-name-balance"/>
+        <action name="action-estate-attrs-name-water-balance"/>
+        <action name="action-estate-attrs-name-heating-system-balance"/>
+        <action name="action-estate-attrs-name-sewerage-balance"/>
+        <action name="action-estate-attrs-name-electricity-balance"/>
+        <action name="action-estate-attrs-name-gas-balance"/>
+        <action name="action-estate-record-set-positive-balance"/>
+        <action name="action-estate-record-set-positive-water-balance"/>
+        <action name="action-estate-record-set-positive-heating-balance"/>
+        <action name="action-estate-record-set-positive-sewerage-balance"/>
+        <action name="action-estate-record-set-positive-electricity-balance"/>
+        <action name="action-estate-record-set-positive-gas-balance"/>
+        <action name="action-duplicate-estate-account-number-check"/>
+        <action name="action-set-supply-title-value"/>
+        <!-- <action name="action-water-set-value-tokmok"/> -->
+        <!-- <action name="save"/> -->
+        <!-- <action name="action-readonly-mood-set"/> -->
+    </action-group>
+
+    <action-group name="action-group-estate-on-save">
+        <action name="save"/>
+        <action name="action-water-set-value-tokmok"/>
+    </action-group>
+
+    <action-method name="action-water-set-value-tokmok">
+        <call class="com.axelor.apps.estate.web.EstateController" method="waterBilling"/>
+    </action-method>
+
+    <!-- <action-attrs name="action-readonly-mood-set"> -->
+    <!-- <attribute for="estateAccount" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateNum" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateSubNum" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateType" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateAddLiter" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateDarekRegion" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateDarekLocality" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateDarekDistrict" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateDarekStreet" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- <attribute for="estateZone" name="readonly" expr="eval: true" if="id"/> -->
+    <!-- </action-attrs> -->
+
+    <action-attrs name="action-set-supply-title-value">
+        <attribute for="waterSupplyPanel" name="title"
+                   expr="eval: estateDarekLocality.nameRu + ' Водоканал'"/>
+        <attribute for="heatingSupplyPanel" name="title"
+                   expr="eval: estateDarekLocality.nameRu + ' Тазалык'"/>
+        <attribute for="sewerageSupplyPanel" name="title"
+                   expr="eval: estateDarekLocality.nameRu + ' Теплосеть'"/>
+        <attribute for="electricitySupplyPanel" name="title"
+                   expr="eval: estateDarekLocality.nameRu + ' Электричество'"/>
+        <attribute for="gasSupplyPanel" name="title"
+                   expr="eval: estateDarekLocality.nameRu + ' Газ'"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-water-balance">
+        <attribute name="title" for="$waterBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateWaterBalance &gt; 0"/>
+        <attribute name="title" for="$waterBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateWaterBalance &lt; 0"/>
+        <attribute name="title" for="$waterBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateWaterBalance == 0"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-heating-system-balance">
+        <attribute name="title" for="$heatingBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateHeatingBalance &gt; 0"/>
+        <attribute name="title" for="$heatingBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateHeatingBalance &lt; 0"/>
+        <attribute name="title" for="$heatingBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateHeatingBalance == 0"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-sewerage-balance">
+        <attribute name="title" for="$sewerageBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateSewerageBalance &gt; 0"/>
+        <attribute name="title" for="$sewerageBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateSewerageBalance &lt; 0"/>
+        <attribute name="title" for="$sewerageBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateSewerageBalance == 0"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-electricity-balance">
+        <attribute name="title" for="$electricityBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateElectricityBalance &gt; 0"/>
+        <attribute name="title" for="$electricityBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateElectricityBalance &lt; 0"/>
+        <attribute name="title" for="$electricityBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateElectricityBalance == 0"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-gas-balance">
+        <attribute name="title" for="$gasBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateGasBalance &gt; 0"/>
+        <attribute name="title" for="$gasBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateGasBalance &lt; 0"/>
+        <attribute name="title" for="$gasBalance"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateGasBalance == 0"/>
+    </action-attrs>
+
+    <action-attrs name="action-estate-attrs-name-balance">
+        <attribute name="title" for="$balanceEstate"
+                   expr="eval: com.axelor.i18n.I18n.get('Overpayment')" if="estateBalance &gt; 0"/>
+        <attribute name="title" for="$balanceEstate"
+                   expr="eval: com.axelor.i18n.I18n.get('Credit Balance')" if="estateBalance &lt; 0"/>
+        <attribute name="title" for="$balanceEstate"
+                   expr="eval: com.axelor.i18n.I18n.get('Balance')" if="estateBalance == 0"/>
+    </action-attrs>
+
+    <action-record name="action-estate-record-set-positive-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$balanceEstate"
+               expr="eval: estateBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateBalance * -1)"
+               if="estateBalance != null"/>
+        <field name="$balanceEstate" expr="eval: 0" if="estateBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-water-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$waterBalance"
+               expr="eval: estateWaterBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateWaterBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateWaterBalance * -1)"
+               if="estateWaterBalance != null"/>
+        <field name="$waterBalance" expr="eval: 0" if="estateWaterBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-heating-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$heatingBalance"
+               expr="eval: estateHeatingBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateHeatingBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateHeatingBalance * -1)"
+               if="estateHeatingBalance != null"/>
+        <field name="$heatingBalance" expr="eval: 0" if="estateHeatingBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-water-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$waterBalance"
+               expr="eval: estateWaterBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateWaterBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateWaterBalance * -1)"
+               if="estateWaterBalance != null"/>
+        <field name="$waterBalance" expr="eval: 0" if="estateWaterBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-sewerage-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$sewerageBalance"
+               expr="eval: estateSewerageBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateSewerageBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateSewerageBalance * -1)"
+               if="estateSewerageBalance != null"/>
+        <field name="$sewerageBalance" expr="eval: 0" if="estateSewerageBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-electricity-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$electricityBalance"
+               expr="eval: estateElectricityBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateElectricityBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateElectricityBalance * -1)"
+               if="estateElectricityBalance != null"/>
+        <field name="$electricityBalance" expr="eval: 0" if="estateElectricityBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-record-set-positive-gas-balance"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="$gasBalance"
+               expr="eval: estateGasBalance &lt; 0 ?
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateGasBalance * -1) :
+		java.text.NumberFormat.getInstance(new Locale(__user__.language)).format(estateGasBalance * -1)"
+               if="estateGasBalance != null"/>
+        <field name="$gasBalance" expr="eval: 0" if="estateGasBalance == null"/>
+    </action-record>
+
+    <action-record name="action-estate-default-record-new"
+                   model="com.axelor.apps.estate.db.Estate">
+        <field name="estateType" expr="eval:__repo__(EstateType).find(1)"/>
+    </action-record>
+
+    <action-method name="action-duplicate-estate-account-number-check">
+        <call class="com.axelor.apps.estate.web.EstateController" method="duplicateAccountCheck"/>
+    </action-method>
+
+    <action-method name="action-method-generate-estate-item">
+        <call class="com.axelor.apps.estate.web.EstateController" method="popupDisplayGenerate"/>
+    </action-method>
+
+    <action-group name="action-print-select-estate-records">
+        <action name="save"/>
+        <action name="action-method_estate-print"/>
+    </action-group>
+
+    <action-method name="action-method_estate-print">
+        <call class="com.axelor.apps.estate.web.EstateController" method="showEstate"/>
+    </action-method>
+
+</object-views>

@@ -1,0 +1,23 @@
+plugins {
+	id 'com.axelor.app'
+}
+
+apply from: "../libs.gradle"
+apply from: "../version.gradle"
+
+apply {
+	version = openSuiteVersion
+}
+
+axelor {
+	title "Axelor Helpdesk"
+	description "Axelor Helpdesk Module"
+}
+
+dependencies {
+	api project(":modules:axelor-base")
+	api project(":modules:axelor-estate")
+
+	implementation libs.jsoup
+	implementation libs.swagger_jaxrs
+}

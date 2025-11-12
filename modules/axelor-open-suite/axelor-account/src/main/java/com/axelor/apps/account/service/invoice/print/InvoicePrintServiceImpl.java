@@ -1,0 +1,572 @@
+/*
+ * Axelor Business Solutions
+ *
+ * Copyright (C) 2005-2024 Axelor (<http://axelor.com>).
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.axelor.apps.account.service.invoice.print;
+
+import com.axelor.apps.account.db.AccountConfig;
+import com.axelor.apps.account.db.Invoice;
+import com.axelor.apps.account.db.repo.AccountConfigRepository;
+import com.axelor.apps.account.db.repo.InvoiceRepository;
+import com.axelor.apps.account.exception.AccountExceptionMessage;
+import com.axelor.apps.account.service.config.AccountConfigService;
+import com.axelor.apps.account.service.invoice.InvoiceToolService;
+import com.axelor.apps.base.AxelorException;
+import com.axelor.apps.base.db.BirtTemplate;
+import com.axelor.apps.base.db.Localization;
+import com.axelor.apps.base.db.repo.TraceBackRepository;
+import com.axelor.apps.base.exceptions.BaseExceptionMessage;
+import com.axelor.apps.base.service.app.AppBaseService;
+import com.axelor.apps.base.service.birt.template.BirtTemplateService;
+import com.axelor.apps.base.service.exception.TraceBackService;
+import com.axelor.apps.base.utils.PdfHelper;
+import com.axelor.apps.report.engine.ReportSettings;
+import com.axelor.auth.AuthUtils;
+import com.axelor.auth.db.User;
+import com.axelor.db.EntityHelper;
+import com.axelor.i18n.I18n;
+import com.axelor.inject.Beans;
+import com.axelor.meta.MetaFiles;
+import com.axelor.meta.db.MetaFile;
+import com.axelor.utils.ThrowConsumer;
+import com.axelor.utils.helpers.ModelHelper;
+import com.google.common.base.Strings;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
+import com.google.inject.persist.Transactional;
+import java.io.File;
+import java.io.IOException;
+import java.lang.invoke.MethodHandles;
+import java.nio.file.Path;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
+import org.apache.commons.collections4.map.HashedMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/** Implementation of the service printing invoices. */
+@Singleton
+public class InvoicePrintServiceImpl implements InvoicePrintService {
+  private final Logger LOG = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  protected InvoiceRepository invoiceRepo;
+  protected AccountConfigRepository accountConfigRepo;
+  protected AppBaseService appBaseService;
+  protected AccountConfigService accountConfigService;
+  protected BirtTemplateService birtTemplateService;
+
+  @Inject
+  public InvoicePrintServiceImpl(
+      InvoiceRepository invoiceRepo,
+      AccountConfigRepository accountConfigRepo,
+      AccountConfigService accountConfigService,
+      AppBaseService appBaseService,
+      BirtTemplateService birtTemplateService) {
+    this.invoiceRepo = invoiceRepo;
+    this.accountConfigRepo = accountConfigRepo;
+    this.appBaseService = appBaseService;
+    this.accountConfigService = accountConfigService;
+    this.birtTemplateService = birtTemplateService;
+  }
+
+  @Override
+  public String printInvoice(
+      Invoice invoice, boolean forceRefresh, String format, Integer reportType, String locale)
+      throws AxelorException, IOException {
+    String fileName =
+        I18n.get(InvoiceToolService.isRefund(invoice) ? "Credit note" : "Invoice").replace(" ", "")
+            + "-"
+            + invoice.getInvoiceId()
+            + "."
+            + format;
+    return PdfHelper.getFileLinkFromPdfFile(
+        printCopiesToFile(invoice, forceRefresh, reportType, format, locale), fileName);
+  }
+
+  @Override
+  public File printCopiesToFile(
+      Invoice invoice, boolean forceRefresh, Integer reportType, String format, String locale)
+      throws AxelorException, IOException {
+    File file = getPrintedInvoice(invoice, forceRefresh, reportType, format, locale);
+    int copyNumber = invoice.getInvoicesCopySelect();
+    copyNumber = copyNumber == 0 ? 1 : copyNumber;
+    return format.equals(ReportSettings.FORMAT_PDF)
+        ? PdfHelper.printCopiesToFile(file, copyNumber)
+        : file;
+  }
+
+  @Override
+  @Transactional(rollbackOn = {Exception.class})
+  public File getPrintedInvoice(
+      Invoice invoice, boolean forceRefresh, Integer reportType, String format, String locale)
+      throws AxelorException {
+
+    // if invoice is ventilated (or just validated for advance payment invoices)
+    if (invoice.getStatusSelect() == InvoiceRepository.STATUS_VENTILATED
+        || (invoice.getOperationSubTypeSelect() == InvoiceRepository.OPERATION_SUB_TYPE_ADVANCE
+            && invoice.getStatusSelect() == InvoiceRepository.STATUS_VALIDATED)) {
+
+      // return a previously generated printing if possible
+      if (!forceRefresh
+          && invoice.getPrintedPDF() != null
+          && reportType != null
+          && reportType != InvoiceRepository.REPORT_TYPE_INVOICE_WITH_PAYMENTS_DETAILS) {
+
+        Path path = MetaFiles.getPath(invoice.getPrintedPDF().getFilePath());
+        return path.toFile();
+      } else {
+
+        // generate a new printing
+        return reportType != null
+                && reportType == InvoiceRepository.REPORT_TYPE_INVOICE_WITH_PAYMENTS_DETAILS
+            ? print(invoice, reportType, format, locale)
+            : printAndSave(invoice, reportType, format, locale);
+      }
+    } else {
+      // invoice is not ventilated (or validated for advance payment invoices) --> generate and
+      // don't save
+      return print(invoice, reportType, format, locale);
+    }
+  }
+
+  public File print(Invoice invoice, Integer reportType, String format, String locale)
+      throws AxelorException {
+    ReportSettings reportSettings = prepareReportSettings(invoice, reportType, format, locale);
+    return reportSettings.generate().getFile();
+  }
+
+  public File printAndSave(Invoice invoice, Integer reportType, String format, String locale)
+      throws AxelorException {
+
+    ReportSettings reportSettings = prepareReportSettings(invoice, reportType, format, locale);
+    MetaFile metaFile;
+
+    reportSettings.toAttach(invoice);
+    File file = reportSettings.generate().getFile();
+
+    try {
+      MetaFiles metaFiles = Beans.get(MetaFiles.class);
+      metaFile = metaFiles.upload(file);
+      metaFile.setFileName(String.format("%s.%s", reportSettings.getOutputName(), format));
+      invoice.setPrintedPDF(metaFile);
+      return MetaFiles.getPath(metaFile).toFile();
+    } catch (IOException e) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(AccountExceptionMessage.INVOICE_PRINTING_IO_ERROR)
+              + " "
+              + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
+  public String printInvoices(List<Long> ids) throws IOException, AxelorException {
+    List<File> printedInvoices = new ArrayList<>();
+    List<String> invalidPrintSettingsInvoiceIds = checkInvalidPrintSettingsInvoices(ids);
+
+    if (invalidPrintSettingsInvoiceIds.size() > 0) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_MISSING_FIELD,
+          I18n.get(AccountExceptionMessage.INVOICES_MISSING_PRINTING_SETTINGS),
+          invalidPrintSettingsInvoiceIds.toString());
+    }
+
+    int errorCount =
+        ModelHelper.apply(
+            Invoice.class,
+            ids,
+            new ThrowConsumer<Invoice, Exception>() {
+              @Override
+              public void accept(Invoice invoice) throws Exception {
+                try {
+                  printedInvoices.add(
+                      printCopiesToFile(invoice, false, null, ReportSettings.FORMAT_PDF, null));
+                } catch (Exception e) {
+                  TraceBackService.trace(e);
+                  throw e;
+                }
+              }
+            });
+    if (errorCount > 0) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(BaseExceptionMessage.FILE_COULD_NOT_BE_GENERATED));
+    }
+
+    String fileName =
+        I18n.get("Invoices")
+            + " - "
+            + appBaseService
+                .getTodayDate(
+                    Optional.ofNullable(AuthUtils.getUser())
+                        .map(User::getActiveCompany)
+                        .orElse(null))
+                .format(DateTimeFormatter.BASIC_ISO_DATE)
+            + ".pdf";
+    return PdfHelper.mergePdfToFileLink(printedInvoices, fileName);
+  }
+
+  public List<String> checkInvalidPrintSettingsInvoices(List<Long> ids) {
+
+    List<String> invalidPrintSettingsInvoiceIds = new ArrayList<>();
+
+    for (Long id : ids) {
+      Invoice invoice = invoiceRepo.find(id);
+      if (invoice.getPrintingSettings() == null) {
+        invalidPrintSettingsInvoiceIds.add(invoice.getInvoiceId());
+      }
+    }
+    return invalidPrintSettingsInvoiceIds;
+  }
+
+  @Override
+  public ReportSettings prepareReportSettings(
+      Invoice invoice, Integer reportType, String format, String locale) throws AxelorException {
+    if (invoice.getPrintingSettings() == null) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_MISSING_FIELD,
+          String.format(
+              I18n.get(AccountExceptionMessage.INVOICE_MISSING_PRINTING_SETTINGS),
+              invoice.getInvoiceId()),
+          invoice);
+    }
+    BirtTemplate invoiceBirtTemplate =
+        accountConfigService.getAccountConfig(invoice.getCompany()).getInvoiceBirtTemplate();
+    if (invoiceBirtTemplate == null) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(BaseExceptionMessage.BIRT_TEMPLATE_CONFIG_NOT_FOUND));
+    }
+
+    String title =
+        I18n.get(InvoiceToolService.isRefund(invoice) ? "Credit note" : "Invoice").replace(" ", "");
+    if (invoice.getInvoiceId() != null) {
+      title += " " + invoice.getInvoiceId();
+    }
+
+    AccountConfig accountConfig = accountConfigRepo.findByCompany(invoice.getCompany());
+    if (Strings.isNullOrEmpty(locale)) {
+      String userLocalizationCode =
+          Optional.ofNullable(AuthUtils.getUser())
+              .map(User::getLocalization)
+              .map(Localization::getCode)
+              .orElse(null);
+      String companyLocalizationCode =
+          invoice.getCompany().getLocalization() != null
+              ? invoice.getCompany().getLocalization().getCode()
+              : userLocalizationCode;
+      String partnerLocalizationCode =
+          invoice.getPartner().getLocalization() != null
+              ? invoice.getPartner().getLocalization().getCode()
+              : userLocalizationCode;
+      locale =
+          accountConfig.getIsPrintInvoicesInCompanyLanguage()
+              ? companyLocalizationCode
+              : partnerLocalizationCode;
+    }
+    String watermark = null;
+    MetaFile invoiceWatermark = accountConfig.getInvoiceWatermark();
+    if (invoiceWatermark != null) {
+      watermark = MetaFiles.getPath(invoiceWatermark).toString();
+    }
+    Map<String, Object> paramMap = new HashedMap<>();
+    paramMap.put("ReportType", reportType == null ? 0 : reportType);
+    paramMap.put("locale", locale);
+    paramMap.put("Watermark", watermark);
+    LOG.info(
+        "Report type {} local {} watermark {} invoice birt template {} PrintingSettings {} addressPositionSelect {}",
+        reportType,
+        locale,
+        watermark,
+        invoiceBirtTemplate,
+        invoice.getPrintingSettings(),
+        invoice.getPrintingSettings().getAddressPositionSelect());
+    LOG.info(
+        "template {}",
+        birtTemplateService.generate(
+            invoiceBirtTemplate,
+            EntityHelper.getEntity(invoice),
+            paramMap,
+            title + " - ${date}",
+            false,
+            format));
+    return birtTemplateService.generate(
+        invoiceBirtTemplate,
+        EntityHelper.getEntity(invoice),
+        paramMap,
+        title + " - ${date}",
+        false,
+        format);
+  }
+
+  @Override
+  public void printAndSaveInvoice(Long id) throws AxelorException, IOException {
+    Invoice invoice = invoiceRepo.find(id);
+
+    if (invoice == null) {
+      LOG.debug("Invoice is null");
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(BaseExceptionMessage.FILE_COULD_NOT_BE_GENERATED));
+    }
+
+    if (invoice.getPrintingSettings() == null) {
+      LOG.debug("Invoice printing settings is null");
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_MISSING_FIELD,
+          I18n.get(AccountExceptionMessage.INVOICES_MISSING_PRINTING_SETTINGS),
+          Beans.get(InvoiceRepository.class).find(id).toString());
+    }
+    ReportSettings reportSettings =
+        prepareReportSettings(
+            invoice,
+            InvoiceRepository.REPORT_TYPE_ORIGINAL_INVOICE,
+            ReportSettings.FORMAT_PDF,
+            null);
+
+    reportSettings.toAttach(invoice);
+    try {
+      File printedFile = printCopiesToFile(invoice, false, null, ReportSettings.FORMAT_PDF, null);
+      MetaFiles metaFiles = Beans.get(MetaFiles.class);
+      MetaFile metaFile = metaFiles.upload(printedFile);
+      metaFile.setFileName(String.format("%s.%s", printedFile.getName(), "pdf"));
+      invoice.setPrintedPDF(metaFile);
+      LOG.info("Link to file: {}", MetaFiles.getPath(metaFile).toFile());
+    } catch (IOException e) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(AccountExceptionMessage.INVOICE_PRINTING_IO_ERROR)
+              + " "
+              + e.getLocalizedMessage());
+    }
+  }
+
+  @Override
+  public String printInvoicesTest(List<Long> ids) throws IOException, AxelorException {
+    List<File> printedInvoices = new ArrayList<>();
+
+    List<String> invalidPrintSettingsInvoiceIds = checkInvalidPrintSettingsInvoices(ids);
+
+    if (!invalidPrintSettingsInvoiceIds.isEmpty()) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_MISSING_FIELD,
+          I18n.get(AccountExceptionMessage.INVOICES_MISSING_PRINTING_SETTINGS),
+          invalidPrintSettingsInvoiceIds.toString());
+    }
+
+    try {
+      printedInvoices = printCopiesToFileTest(ids, false, null, ReportSettings.FORMAT_PDF, null);
+    } catch (Exception e) {
+      TraceBackService.trace(e);
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+          I18n.get(BaseExceptionMessage.FILE_COULD_NOT_BE_GENERATED),
+          e);
+    }
+
+    String fileName =
+        I18n.get("Invoices")
+            + " - "
+            + appBaseService
+                .getTodayDate(
+                    Optional.ofNullable(AuthUtils.getUser())
+                        .map(User::getActiveCompany)
+                        .orElse(null))
+                .format(DateTimeFormatter.BASIC_ISO_DATE)
+            + ".pdf";
+
+    return PdfHelper.mergePdfToFileLink(printedInvoices, fileName);
+  }
+
+  private List<File> printCopiesToFileTest(
+      List<Long> invoiceIds, boolean forceRefresh, Integer reportType, String format, String locale)
+      throws AxelorException, IOException {
+
+    List<File> printedInvoices = new ArrayList<>();
+    List<Invoice> invoiceList = new ArrayList<>();
+
+    for (Long invoiceId : invoiceIds) {
+      Invoice invoice = Beans.get(InvoiceRepository.class).find(invoiceId);
+      if (invoice == null) {
+        throw new AxelorException(
+            TraceBackRepository.CATEGORY_MISSING_FIELD,
+            String.format(I18n.get("Invoice with ID %s not found"), invoiceId));
+      }
+      invoiceList.add(invoice);
+    }
+
+    printedInvoices = getPrintedInvoicesTest(invoiceList, forceRefresh, reportType, format, locale);
+
+    return printedInvoices;
+  }
+
+  @Override
+  @Transactional(rollbackOn = {Exception.class})
+  public List<File> getPrintedInvoicesTest(
+      List<Invoice> invoices,
+      boolean forceRefresh,
+      Integer reportType,
+      String format,
+      String locale)
+      throws AxelorException {
+
+    List<File> printedFiles = new ArrayList<>();
+
+    for (Invoice invoice : invoices) {
+      File printedFile;
+
+      if (invoice.getStatusSelect() == InvoiceRepository.STATUS_VENTILATED
+          || (invoice.getOperationSubTypeSelect() == InvoiceRepository.OPERATION_SUB_TYPE_ADVANCE
+              && invoice.getStatusSelect() == InvoiceRepository.STATUS_VALIDATED)) {
+
+        if (!forceRefresh
+            && invoice.getPrintedPDF() != null
+            && reportType != null
+            && reportType != InvoiceRepository.REPORT_TYPE_INVOICE_WITH_PAYMENTS_DETAILS) {
+          Path path = MetaFiles.getPath(invoice.getPrintedPDF().getFilePath());
+          printedFile = path.toFile();
+        } else {
+          printedFile =
+              printTest(Collections.singletonList(invoice.getId()), reportType, format, locale)
+                  .get(0);
+        }
+      } else {
+        printedFile = printAndSave(invoice, reportType, format, locale);
+      }
+
+      printedFiles.add(printedFile);
+    }
+
+    return printedFiles;
+  }
+
+  @Override
+  public List<File> printTest(
+      List<Long> invoiceIds, Integer reportType, String format, String locale)
+      throws AxelorException {
+
+    List<File> printedFiles = new ArrayList<>();
+    List<Invoice> invoiceList = new ArrayList<>();
+
+    for (Long invoiceId : invoiceIds) {
+      Invoice invoice = Beans.get(InvoiceRepository.class).find(invoiceId);
+      if (invoice == null) {
+        throw new AxelorException(
+            TraceBackRepository.CATEGORY_MISSING_FIELD,
+            String.format(I18n.get("Invoice with ID %s not found"), invoiceId));
+      }
+      invoiceList.add(invoice);
+    }
+
+    List<ReportSettings> reportSettingsList =
+        prepareReportSettingsTest(invoiceList, reportType, format, locale);
+
+    for (ReportSettings reportSettings : reportSettingsList) {
+      printedFiles.add(reportSettings.generate().getFile());
+    }
+
+    return printedFiles;
+  }
+
+  @Override
+  public List<ReportSettings> prepareReportSettingsTest(
+      List<Invoice> invoices, Integer reportType, String format, String locale)
+      throws AxelorException {
+
+    if (invoices.isEmpty()) {
+      throw new AxelorException(
+          TraceBackRepository.CATEGORY_MISSING_FIELD,
+          I18n.get("No invoices provided for report generation."));
+    }
+
+    List<ReportSettings> reportSettingsList = new ArrayList<>();
+
+    // Loop through each invoice and generate the report settings
+    for (Invoice invoice : invoices) {
+      if (invoice.getPrintingSettings() == null) {
+        throw new AxelorException(
+            TraceBackRepository.CATEGORY_MISSING_FIELD,
+            String.format(
+                I18n.get(AccountExceptionMessage.INVOICE_MISSING_PRINTING_SETTINGS),
+                invoice.getInvoiceId()),
+            invoice);
+      }
+
+      BirtTemplate invoiceBirtTemplate =
+          accountConfigService.getAccountConfig(invoice.getCompany()).getInvoiceBirtTemplate();
+      if (invoiceBirtTemplate == null) {
+        throw new AxelorException(
+            TraceBackRepository.CATEGORY_CONFIGURATION_ERROR,
+            I18n.get(BaseExceptionMessage.BIRT_TEMPLATE_CONFIG_NOT_FOUND));
+      }
+
+      String title =
+          I18n.get(InvoiceToolService.isRefund(invoice) ? "Credit note" : "Invoice")
+              .replace(" ", "");
+      if (invoice.getInvoiceId() != null) {
+        title += " " + invoice.getInvoiceId();
+      }
+
+      AccountConfig accountConfig = accountConfigRepo.findByCompany(invoice.getCompany());
+
+      if (Strings.isNullOrEmpty(locale)) {
+        String userLocalizationCode =
+            Optional.ofNullable(AuthUtils.getUser())
+                .map(User::getLocalization)
+                .map(Localization::getCode)
+                .orElse(null);
+        String companyLocalizationCode =
+            invoice.getCompany().getLocalization() != null
+                ? invoice.getCompany().getLocalization().getCode()
+                : userLocalizationCode;
+        String partnerLocalizationCode =
+            invoice.getPartner().getLocalization() != null
+                ? invoice.getPartner().getLocalization().getCode()
+                : userLocalizationCode;
+
+        locale =
+            accountConfig.getIsPrintInvoicesInCompanyLanguage()
+                ? companyLocalizationCode
+                : partnerLocalizationCode;
+      }
+
+      String watermark = null;
+      MetaFile invoiceWatermark = accountConfig.getInvoiceWatermark();
+      if (invoiceWatermark != null) {
+        watermark = MetaFiles.getPath(invoiceWatermark).toString();
+      }
+
+      Map<String, Object> paramMap = new HashedMap<>();
+      paramMap.put("ReportType", reportType == null ? 0 : reportType);
+      paramMap.put("locale", locale);
+      paramMap.put("Watermark", watermark);
+
+      ReportSettings reportSettings =
+          birtTemplateService.generate(
+              invoiceBirtTemplate,
+              EntityHelper.getEntity(invoice), // Generate for the individual invoice
+              paramMap,
+              title + " - ${date}",
+              false,
+              format);
+
+      reportSettingsList.add(reportSettings);
+    }
+
+    return reportSettingsList;
+  }
+}

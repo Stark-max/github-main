@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <selection name="telephony.call.status">
+    <option color="green" value="1">Answered</option>
+    <option color="orange" value="2">Busy</option>
+    <option color="red" value="3">Failed</option>
+    <option color="blue" value="4">No Answer</option>
+  </selection>
+
+</object-views>

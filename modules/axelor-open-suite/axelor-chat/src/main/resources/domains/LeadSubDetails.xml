@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+
+  <entity name="LeadSubDetails">
+    <many-to-one name="leadSubScriptionId" ref="com.axelor.apps.crm.db.Lead"/>
+    <string name="webSite"/>
+    <integer name="callOrNot"/>
+    <integer name="readOrNot"/>
+    <integer name="empct"/>
+  </entity>
+
+</domain-models>

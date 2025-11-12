@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <grid name="crm-entity-grid" title="CrmEntity" model="com.axelor.apps.chat.db.CrmEntity">
+    <field name="crmEntitySeq"/>
+    <field name="smOwnerId"/>
+    <field name="setype"/>
+    <field name="description"/>
+    <field name="presence"/>
+    <field name="deleted"/>
+    <field name="smGroupId"/>
+    <field name="source"/>
+    <field name="label"/>
+  </grid>
+
+
+  <form name="crm-entity-form" title="CrmEntity" model="com.axelor.apps.chat.db.CrmEntity">
+    <panel name="mainPanel">
+      <field name="crmEntitySeq"/>
+      <field name="smOwnerId"/>
+      <field name="setype"/>
+      <field name="description"/>
+      <field name="presence"/>
+      <field name="deleted"/>
+      <field name="smGroupId"/>
+      <field name="source"/>
+      <field name="label"/>
+    </panel>
+  </form>
+
+</object-views>

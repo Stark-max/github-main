@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+    <!--two -->
+    <!-- <dashboard title="Dashboard" name="crm.opportunities.dashboard.1.estate"> -->
+    <!-- <dashlet action="dashlet.opportunities.by.source" height="350" canSearch="true" -->
+    <!-- colSpan="12"/> -->
+    <!-- <dashlet action="dashlet.opportunities.by.saletage" height="350" canSearch="true" -->
+    <!-- colSpan="12"/> -->
+    <!-- </dashboard> -->
+
+    <!-- one -->
+    <dashboard title="Estate Dashboard" name="estate.dashboard">
+        <!-- <dashlet action="dashlet.estate.by.zone" height="350" canSearch="true" colSpan="6"/> -->
+        <!-- <dashlet action="dashlet.estate.by.type" height="350" canSearch="true" colSpan="12"/> -->
+        <!-- <dashlet action="dashlet.estate.balance.by.user.by.type" height="350" canSearch="true" -->
+        <!-- colSpan="12"/> -->
+        <!-- <dashlet action="dashlet.dashboard.estate.payment.status" height="350" canSearch="true" -->
+        <!-- colSpan="6"/> -->
+        <dashlet action="dashlet.estate.billing.vodokanal.pie" height="350" colSpan="6"/>
+        <dashlet action="dashlet.estate.billing.tazalyk.pie" height="350" colSpan="6"/>
+        <dashlet action="dashlet.estate.debtors.simple" height="400" canSearch="true" colSpan="12"/>
+    </dashboard>
+
+    <!-- test -->
+    <!-- <action-view name="dashlet.estate.by.zone" title="Estate By Zone"> -->
+    <!-- <view type="chart" name="chart.dashboard.estate.monthly.type.amount.bar"/> -->
+    <!-- </action-view> -->
+
+    <!-- <action-view name="dashlet.estate.by.type" title="Estate By Type"> -->
+    <!-- <view type="chart" name="chart.dashboard.estate.subscriber.amount.bar"/> -->
+    <!-- </action-view> -->
+
+    <!-- <action-view name="dashlet.estate.balance.by.user.by.type" title="Chart"> -->
+    <!-- <view type="chart" name="chart.estate.balance.by.user.by.type"/> -->
+    <!-- </action-view> -->
+
+    <!-- <action-view name="dashlet.dashboard.estate.payment.status" -->
+    <!-- title="Estate Overpayments and Underpayments"> -->
+    <!-- <view type="chart" name="chart.dashboard.estate.payment.status"/> -->
+    <!-- </action-view> -->
+
+    <action-view name="dashlet.estate.billing.vodokanal.pie"
+                 title="Estate • Водоканал vs Кадастр">
+        <view type="chart" name="chart.estate.billing.vodokanal.pie"/>
+    </action-view>
+
+    <action-view name="dashlet.estate.billing.tazalyk.pie"
+                 title="Estate • Тазалык vs Кадастр">
+        <view type="chart" name="chart.estate.billing.tazalyk.pie"/>
+    </action-view>
+
+    <action-view name="dashlet.estate.debtors.simple" title="Список должников">
+        <view type="custom" name="debtor-report-custom"/>
+    </action-view>
+
+    <!-- ticket dashboard -->
+    <dashboard title="Tickets Dashboard" name="tickets.dashboard">
+        <dashlet action="dashlet.dashboard.tickets.by.source" height="350" canSearch="true"
+                 colSpan="6"/>
+        <dashlet action="dashlet.dashboard.tickets.by.priority" height="350" canSearch="true"
+                 colSpan="6"/>
+        <dashlet action="dashlet.dashboard.tickets.by.responsible" height="350" canSearch="true"
+                 colSpan="12"/>
+
+        <dashlet action="dashlet.dashboard.tickets.status.line" height="350" canSearch="true"
+                 colSpan="12"/>
+        <dashlet action="dashlet.dashboard.tickets.status.area" height="350" canSearch="true"
+                 colSpan="12"/>
+        <dashlet action="dashlet.dashboard.tickets.status.donut" height="350" canSearch="true"
+                 colSpan="12"/>
+        <dashlet action="dashlet.dashboard.tickets.status.radar" height="350" canSearch="true"
+                 colSpan="12"/>
+        <dashlet action="dashlet.dashboard.tickets.status.gauge" height="350" canSearch="true"
+                 colSpan="12"/>
+        <dashlet action="dashlet.dashboard.tickets.status.scatter" height="350" canSearch="true"
+                 colSpan="12"/>
+    </dashboard>
+
+    <action-view name="dashlet.dashboard.tickets.by.source" title="Tickets by Source">
+        <view type="chart" name="chart.dashboard.tickets.by.source"/>
+    </action-view>
+
+
+    <action-view name="dashlet.dashboard.tickets.by.priority" title="Tickets by Priority">
+        <view type="chart" name="chart.dashboard.tickets.by.priority"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.by.responsible"
+                 title="Tickets by Responsible User">
+        <view type="chart" name="chart.dashboard.tickets.by.responsible"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.line"
+                 title="Tickets by Status (Line)">
+        <view type="chart" name="chart.dashboard.tickets.status.line"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.area"
+                 title="Tickets by Status (Area)">
+        <view type="chart" name="chart.dashboard.tickets.status.area"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.donut"
+                 title="Tickets by Status (Donut)">
+        <view type="chart" name="chart.dashboard.tickets.status.donut"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.radar"
+                 title="Tickets by Status (Radar)">
+        <view type="chart" name="chart.dashboard.tickets.status.radar"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.gauge"
+                 title="Tickets by Status (Gauge)">
+        <view type="chart" name="chart.dashboard.tickets.status.gauge"/>
+    </action-view>
+
+    <action-view name="dashlet.dashboard.tickets.status.scatter"
+                 title="Tickets by Status (Scatter)">
+        <view type="chart" name="chart.dashboard.tickets.status.scatter"/>
+    </action-view>
+
+</object-views>

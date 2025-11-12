@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аудиоплеер будущего</title>
+    <link rel="stylesheet" type="text/css" href="audioPlayer.css">
+</head>
+<body>
+<div class="player">
+    <h2>🎧 Audio Player 3000 🎧</h2>
+    <audio id="audioPlayer" controls>
+        <source id="audioSource" src="" type="audio/wav">
+        Ваш браузер не поддерживает аудио.
+    </audio>
+    <div class="controls">
+        <button onclick="playAudio()">▶️</button>
+        <button onclick="pauseAudio()">⏸️</button>
+        <button onclick="stopAudio()">⏹️</button>
+    </div>
+    <p id="recording-id-text"></p>
+</div>
+<script src="audioPlayer.js" charSet="UTF-8"></script>
+</body>
+</html>

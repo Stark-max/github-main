@@ -1,0 +1,2931 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.23" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.16.0.v202406131946</property>
+    <list-property name="propertyBindings">
+        <structure>
+            <property name="name">odaDriverClass</property>
+            <property name="id">4</property>
+            <expression name="value" type="javascript">params["DefaultDriver"].value</expression>
+        </structure>
+        <structure>
+            <property name="name">odaURL</property>
+            <property name="id">4</property>
+            <expression name="value" type="javascript">params["DBName"].value</expression>
+        </structure>
+        <structure>
+            <property name="name">odaUser</property>
+            <property name="id">4</property>
+            <expression name="value" type="javascript">params["UserName"].value</expression>
+        </structure>
+        <structure>
+            <property name="name">odaPassword</property>
+            <property name="id">4</property>
+            <expression name="value" type="javascript">params["Password"].value</expression>
+        </structure>
+    </list-property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="Locale" id="3740">
+            <property name="hidden">true</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">en</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="EstateIds" id="211">
+            <property name="hidden">false</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">2,3</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="DBName" id="3673">
+            <property name="hidden">false</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">jdbc:postgresql://localhost:5432/databaseaxelor</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="UserName" id="3674">
+            <property name="hidden">false</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">axeloruser</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="Password" id="3675">
+            <property name="hidden">false</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">password123</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="DefaultDriver" id="3819">
+            <property name="hidden">false</property>
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">org.postgresql.Driver</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="Data Source" id="4">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">org.postgresql.Driver</property>
+            <property name="odaURL">jdbc:postgresql://localhost:5432/databaseaxelor</property>
+            <property name="odaUser">axeloruser</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">cGFzc3dvcmQxMjM=</encrypted-property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="EstateDB" id="5">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">id</property>
+                    <property name="alias">estate_id</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">account_generate</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">account_generate</text-property>
+                    <text-property name="heading">account_generate</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">beneficiary</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">beneficiary</text-property>
+                    <text-property name="heading">beneficiary</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_account</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_account</text-property>
+                    <text-property name="heading">estate_account</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_add_liter</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_add_liter</text-property>
+                    <text-property name="heading">estate_add_liter</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_balance</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_balance</text-property>
+                    <text-property name="heading">estate_balance</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_details</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_details</text-property>
+                    <text-property name="heading">estate_details</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_living_quant</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_living_quant</text-property>
+                    <text-property name="heading">estate_living_quant</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_num</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_num</text-property>
+                    <text-property name="heading">estate_num</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_state_code</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_state_code</text-property>
+                    <text-property name="heading">estate_state_code</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_status</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_status</text-property>
+                    <text-property name="heading">estate_status</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_sub_num</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_sub_num</text-property>
+                    <text-property name="heading">estate_sub_num</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">full_address</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">full_address</text-property>
+                    <text-property name="heading">full_address</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">generate</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">generate</text-property>
+                    <text-property name="heading">generate</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_param2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">estate_param2</text-property>
+                    <text-property name="heading">estate_param2</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">view_title_estate</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">view_title_estate</text-property>
+                    <text-property name="heading">view_title_estate</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_district</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_district</text-property>
+                    <text-property name="heading">estate_district</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_locality</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_locality</text-property>
+                    <text-property name="heading">estate_locality</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_region</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_region</text-property>
+                    <text-property name="heading">estate_region</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_street</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_street</text-property>
+                    <text-property name="heading">estate_street</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_subscriber</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_subscriber</text-property>
+                    <text-property name="heading">estate_subscriber</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_type</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_type</text-property>
+                    <text-property name="heading">estate_type</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">estate_zone</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">estate_zone</text-property>
+                    <text-property name="heading">estate_zone</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">id_1</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived_1</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version_1</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">description</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">description</text-property>
+                    <text-property name="heading">description</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">district</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">district</text-property>
+                    <text-property name="heading">district</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by_1</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by_1</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">district_locality</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">district_locality</text-property>
+                    <text-property name="heading">district_locality</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">id_2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived_2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version_2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">description_1</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">description</text-property>
+                    <text-property name="heading">description</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">locality</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">locality</text-property>
+                    <text-property name="heading">locality</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by_2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by_2</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">locality_region</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">locality_region</text-property>
+                    <text-property name="heading">locality_region</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">id_3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived_3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version_3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs_3</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">region</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">region</text-property>
+                    <text-property name="heading">region</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by_3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by_3</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">id_4</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived_4</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version_4</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs_4</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">street</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">street</text-property>
+                    <text-property name="heading">street</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by_4</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by_4</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">street_district</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">street_district</text-property>
+                    <text-property name="heading">street_district</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">street_locality</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">street_locality</text-property>
+                    <text-property name="heading">street_locality</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">id_5</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">archived_5</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">archived</text-property>
+                    <text-property name="heading">archived</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_id_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_id</text-property>
+                    <text-property name="heading">import_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">import_origin_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">import_origin</text-property>
+                    <text-property name="heading">import_origin</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">process_instance_id_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">process_instance_id</text-property>
+                    <text-property name="heading">process_instance_id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">version_5</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">version</text-property>
+                    <text-property name="heading">version</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_on_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">created_on</text-property>
+                    <text-property name="heading">created_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_on_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">updated_on</text-property>
+                    <text-property name="heading">updated_on</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">attrs_5</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">attrs</text-property>
+                    <text-property name="heading">attrs</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">description_2</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">description</text-property>
+                    <text-property name="heading">description</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">zone</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">zone</text-property>
+                    <text-property name="heading">zone</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">created_by_5</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">created_by</text-property>
+                    <text-property name="heading">created_by</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">updated_by_5</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">updated_by</text-property>
+                    <text-property name="heading">updated_by</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">estate_id</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">archived</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">import_id</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">import_origin</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">process_instance_id</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">version</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">created_on</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">updated_on</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">account_generate</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">attrs</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">beneficiary</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">estate_account</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">estate_add_liter</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">estate_balance</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">estate_details</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">estate_living_quant</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">estate_num</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">estate_state_code</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">estate_status</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">estate_sub_num</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">full_address</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">generate</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">23</property>
+                        <property name="name">estate_param2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">24</property>
+                        <property name="name">view_title_estate</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">25</property>
+                        <property name="name">created_by</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">26</property>
+                        <property name="name">updated_by</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">27</property>
+                        <property name="name">estate_district</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">28</property>
+                        <property name="name">estate_locality</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">29</property>
+                        <property name="name">estate_region</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">30</property>
+                        <property name="name">estate_street</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">31</property>
+                        <property name="name">estate_subscriber</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">32</property>
+                        <property name="name">estate_type</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">33</property>
+                        <property name="name">estate_zone</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">34</property>
+                        <property name="name">id_1</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">35</property>
+                        <property name="name">archived_1</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">36</property>
+                        <property name="name">import_id_1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">37</property>
+                        <property name="name">import_origin_1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">38</property>
+                        <property name="name">process_instance_id_1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">39</property>
+                        <property name="name">version_1</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">40</property>
+                        <property name="name">created_on_1</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">41</property>
+                        <property name="name">updated_on_1</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">42</property>
+                        <property name="name">attrs_1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">43</property>
+                        <property name="name">description</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">44</property>
+                        <property name="name">district</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">45</property>
+                        <property name="name">created_by_1</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">46</property>
+                        <property name="name">updated_by_1</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">47</property>
+                        <property name="name">district_locality</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">48</property>
+                        <property name="name">id_2</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">49</property>
+                        <property name="name">archived_2</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">50</property>
+                        <property name="name">import_id_2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">51</property>
+                        <property name="name">import_origin_2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">52</property>
+                        <property name="name">process_instance_id_2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">53</property>
+                        <property name="name">version_2</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">54</property>
+                        <property name="name">created_on_2</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">55</property>
+                        <property name="name">updated_on_2</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">56</property>
+                        <property name="name">attrs_2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">57</property>
+                        <property name="name">description_1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">58</property>
+                        <property name="name">locality</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">59</property>
+                        <property name="name">created_by_2</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">60</property>
+                        <property name="name">updated_by_2</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">61</property>
+                        <property name="name">locality_region</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">62</property>
+                        <property name="name">id_3</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">63</property>
+                        <property name="name">archived_3</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">64</property>
+                        <property name="name">import_id_3</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">65</property>
+                        <property name="name">import_origin_3</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">66</property>
+                        <property name="name">process_instance_id_3</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">67</property>
+                        <property name="name">version_3</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">68</property>
+                        <property name="name">created_on_3</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">69</property>
+                        <property name="name">updated_on_3</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">70</property>
+                        <property name="name">attrs_3</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">71</property>
+                        <property name="name">region</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">72</property>
+                        <property name="name">created_by_3</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">73</property>
+                        <property name="name">updated_by_3</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">74</property>
+                        <property name="name">id_4</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">75</property>
+                        <property name="name">archived_4</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">76</property>
+                        <property name="name">import_id_4</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">77</property>
+                        <property name="name">import_origin_4</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">78</property>
+                        <property name="name">process_instance_id_4</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">79</property>
+                        <property name="name">version_4</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">80</property>
+                        <property name="name">created_on_4</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">81</property>
+                        <property name="name">updated_on_4</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">82</property>
+                        <property name="name">attrs_4</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">83</property>
+                        <property name="name">street</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">84</property>
+                        <property name="name">created_by_4</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">85</property>
+                        <property name="name">updated_by_4</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">86</property>
+                        <property name="name">street_district</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">87</property>
+                        <property name="name">street_locality</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">88</property>
+                        <property name="name">id_5</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">89</property>
+                        <property name="name">archived_5</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">90</property>
+                        <property name="name">import_id_5</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">91</property>
+                        <property name="name">import_origin_5</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">92</property>
+                        <property name="name">process_instance_id_5</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">93</property>
+                        <property name="name">version_5</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">94</property>
+                        <property name="name">created_on_5</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">95</property>
+                        <property name="name">updated_on_5</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">96</property>
+                        <property name="name">attrs_5</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">97</property>
+                        <property name="name">description_2</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">98</property>
+                        <property name="name">zone</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">99</property>
+                        <property name="name">created_by_5</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">100</property>
+                        <property name="name">updated_by_5</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <method name="beforeOpen"><![CDATA[if( (!params["EstateIds"] == null) || !params["EstateIds"].value == ""){
+	this.queryText = this.queryText.replace('@INJECTEDWHERE', "WHERE Estate.id IN (" + params["EstateIds"].value + ")");
+}
+else {
+	this.queryText = this.queryText.replace('@INJECTEDWHERE', "")
+}]]></method>
+            <property name="dataSource">Data Source</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">id</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">archived</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">import_id</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">import_origin</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">process_instance_id</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">version</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">created_on</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">updated_on</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">account_generate</property>
+                    <property name="nativeName">account_generate</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">attrs</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">beneficiary</property>
+                    <property name="nativeName">beneficiary</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">estate_account</property>
+                    <property name="nativeName">estate_account</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">estate_add_liter</property>
+                    <property name="nativeName">estate_add_liter</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">estate_balance</property>
+                    <property name="nativeName">estate_balance</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">estate_details</property>
+                    <property name="nativeName">estate_details</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">estate_living_quant</property>
+                    <property name="nativeName">estate_living_quant</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">estate_num</property>
+                    <property name="nativeName">estate_num</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">estate_state_code</property>
+                    <property name="nativeName">estate_state_code</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">estate_status</property>
+                    <property name="nativeName">estate_status</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">20</property>
+                    <property name="name">estate_sub_num</property>
+                    <property name="nativeName">estate_sub_num</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">21</property>
+                    <property name="name">full_address</property>
+                    <property name="nativeName">full_address</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">22</property>
+                    <property name="name">generate</property>
+                    <property name="nativeName">generate</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">23</property>
+                    <property name="name">estate_param2</property>
+                    <property name="nativeName">estate_param2</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">24</property>
+                    <property name="name">view_title_estate</property>
+                    <property name="nativeName">view_title_estate</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">25</property>
+                    <property name="name">created_by</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">26</property>
+                    <property name="name">updated_by</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">27</property>
+                    <property name="name">estate_district</property>
+                    <property name="nativeName">estate_district</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">28</property>
+                    <property name="name">estate_locality</property>
+                    <property name="nativeName">estate_locality</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">29</property>
+                    <property name="name">estate_region</property>
+                    <property name="nativeName">estate_region</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">30</property>
+                    <property name="name">estate_street</property>
+                    <property name="nativeName">estate_street</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">31</property>
+                    <property name="name">estate_subscriber</property>
+                    <property name="nativeName">estate_subscriber</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">32</property>
+                    <property name="name">estate_type</property>
+                    <property name="nativeName">estate_type</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">33</property>
+                    <property name="name">estate_zone</property>
+                    <property name="nativeName">estate_zone</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">34</property>
+                    <property name="name">id_1</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">35</property>
+                    <property name="name">archived_1</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">36</property>
+                    <property name="name">import_id_1</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">37</property>
+                    <property name="name">import_origin_1</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">38</property>
+                    <property name="name">process_instance_id_1</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">39</property>
+                    <property name="name">version_1</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">40</property>
+                    <property name="name">created_on_1</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">41</property>
+                    <property name="name">updated_on_1</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">42</property>
+                    <property name="name">attrs_1</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">43</property>
+                    <property name="name">description</property>
+                    <property name="nativeName">description</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">44</property>
+                    <property name="name">district</property>
+                    <property name="nativeName">district</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">45</property>
+                    <property name="name">created_by_1</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">46</property>
+                    <property name="name">updated_by_1</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">47</property>
+                    <property name="name">district_locality</property>
+                    <property name="nativeName">district_locality</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">48</property>
+                    <property name="name">id_2</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">49</property>
+                    <property name="name">archived_2</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">50</property>
+                    <property name="name">import_id_2</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">51</property>
+                    <property name="name">import_origin_2</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">52</property>
+                    <property name="name">process_instance_id_2</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">53</property>
+                    <property name="name">version_2</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">54</property>
+                    <property name="name">created_on_2</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">55</property>
+                    <property name="name">updated_on_2</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">56</property>
+                    <property name="name">attrs_2</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">57</property>
+                    <property name="name">description_1</property>
+                    <property name="nativeName">description</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">58</property>
+                    <property name="name">locality</property>
+                    <property name="nativeName">locality</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">59</property>
+                    <property name="name">created_by_2</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">60</property>
+                    <property name="name">updated_by_2</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">61</property>
+                    <property name="name">locality_region</property>
+                    <property name="nativeName">locality_region</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">62</property>
+                    <property name="name">id_3</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">63</property>
+                    <property name="name">archived_3</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">64</property>
+                    <property name="name">import_id_3</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">65</property>
+                    <property name="name">import_origin_3</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">66</property>
+                    <property name="name">process_instance_id_3</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">67</property>
+                    <property name="name">version_3</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">68</property>
+                    <property name="name">created_on_3</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">69</property>
+                    <property name="name">updated_on_3</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">70</property>
+                    <property name="name">attrs_3</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">71</property>
+                    <property name="name">region</property>
+                    <property name="nativeName">region</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">72</property>
+                    <property name="name">created_by_3</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">73</property>
+                    <property name="name">updated_by_3</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">74</property>
+                    <property name="name">id_4</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">75</property>
+                    <property name="name">archived_4</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">76</property>
+                    <property name="name">import_id_4</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">77</property>
+                    <property name="name">import_origin_4</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">78</property>
+                    <property name="name">process_instance_id_4</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">79</property>
+                    <property name="name">version_4</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">80</property>
+                    <property name="name">created_on_4</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">81</property>
+                    <property name="name">updated_on_4</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">82</property>
+                    <property name="name">attrs_4</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">83</property>
+                    <property name="name">street</property>
+                    <property name="nativeName">street</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">84</property>
+                    <property name="name">created_by_4</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">85</property>
+                    <property name="name">updated_by_4</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">86</property>
+                    <property name="name">street_district</property>
+                    <property name="nativeName">street_district</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">87</property>
+                    <property name="name">street_locality</property>
+                    <property name="nativeName">street_locality</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">88</property>
+                    <property name="name">id_5</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">89</property>
+                    <property name="name">archived_5</property>
+                    <property name="nativeName">archived</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">90</property>
+                    <property name="name">import_id_5</property>
+                    <property name="nativeName">import_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">91</property>
+                    <property name="name">import_origin_5</property>
+                    <property name="nativeName">import_origin</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">92</property>
+                    <property name="name">process_instance_id_5</property>
+                    <property name="nativeName">process_instance_id</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">93</property>
+                    <property name="name">version_5</property>
+                    <property name="nativeName">version</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">94</property>
+                    <property name="name">created_on_5</property>
+                    <property name="nativeName">created_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">95</property>
+                    <property name="name">updated_on_5</property>
+                    <property name="nativeName">updated_on</property>
+                    <property name="dataType">date-time</property>
+                    <property name="nativeDataType">93</property>
+                </structure>
+                <structure>
+                    <property name="position">96</property>
+                    <property name="name">attrs_5</property>
+                    <property name="nativeName">attrs</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">97</property>
+                    <property name="name">description_2</property>
+                    <property name="nativeName">description</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">98</property>
+                    <property name="name">zone</property>
+                    <property name="nativeName">zone</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">99</property>
+                    <property name="name">created_by_5</property>
+                    <property name="nativeName">created_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">100</property>
+                    <property name="name">updated_by_5</property>
+                    <property name="nativeName">updated_by</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[SELECT 
+ *
+FROM 
+    public.estate_estate AS Estate
+LEFT OUTER JOIN estate_estate_district AS District ON (District.id = Estate.estate_district)
+LEFT OUTER JOIN estate_estate_locality AS Locality ON (Locality.id = Estate.estate_locality)
+LEFT OUTER JOIN estate_estate_region AS Region ON (Region.id = Estate.estate_region)
+LEFT OUTER JOIN estate_estate_street AS Street ON (Street.id = Estate.estate_street)
+LEFT OUTER JOIN estate_estate_zone AS EstateZone ON (EstateZone.id = Estate.estate_zone)
+@INJECTEDWHERE
+ORDER BY Estate.id, Estate.estate_sub_num;
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_id</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_id</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_id</design:label>
+            <design:formattingHints>
+              <design:displaySize>20</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>created_on</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>93</design:nativeDataTypeCode>
+            <design:precision>29</design:precision>
+            <design:scale>6</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>created_on</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>created_on</design:label>
+            <design:formattingHints>
+              <design:displaySize>29</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>beneficiary</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>beneficiary</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>beneficiary</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_account</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_account</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_account</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_balance</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>2</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_balance</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_balance</design:label>
+            <design:formattingHints>
+              <design:displaySize>21</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_living_quant</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_living_quant</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_living_quant</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_num</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_num</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_num</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>estate_sub_num</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>estate_sub_num</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>estate_sub_num</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>view_title_estate</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>view_title_estate</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>view_title_estate</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">a4</property>
+            <property name="headerHeight">0in</property>
+            <property name="footerHeight">0in</property>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <grid id="6">
+            <column id="7"/>
+            <row id="8">
+                <cell id="9">
+                    <table id="10">
+                        <property name="dataSet">EstateDB</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">estate_id</property>
+                                <text-property name="displayName">estate_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_id"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">beneficiary</property>
+                                <text-property name="displayName">beneficiary</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["beneficiary"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_account</property>
+                                <text-property name="displayName">estate_account</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_account"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_balance</property>
+                                <text-property name="displayName">estate_balance</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_balance"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_living_quant</property>
+                                <text-property name="displayName">estate_living_quant</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_living_quant"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_num</property>
+                                <text-property name="displayName">estate_num</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_num"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_sub_num</property>
+                                <text-property name="displayName">estate_sub_num</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_sub_num"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">view_title_estate</property>
+                                <text-property name="displayName">view_title_estate</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["view_title_estate"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">district</property>
+                                <text-property name="displayName">district</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["district"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">locality</property>
+                                <text-property name="displayName">locality</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["locality"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">region</property>
+                                <text-property name="displayName">region</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["region"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">street</property>
+                                <text-property name="displayName">street</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["street"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">zone</property>
+                                <text-property name="displayName">zone</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["zone"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">account_generate</property>
+                                <text-property name="displayName">account_generate</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["account_generate"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_add_liter</property>
+                                <text-property name="displayName">estate_add_liter</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_add_liter"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_details</property>
+                                <text-property name="displayName">estate_details</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_details"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_state_code</property>
+                                <text-property name="displayName">estate_state_code</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_state_code"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_status</property>
+                                <text-property name="displayName">estate_status</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_status"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">full_address</property>
+                                <text-property name="displayName">full_address</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["full_address"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">generate</property>
+                                <text-property name="displayName">generate</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["generate"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_param2</property>
+                                <text-property name="displayName">estate_param2</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_param2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_district</property>
+                                <text-property name="displayName">estate_district</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_district"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_locality</property>
+                                <text-property name="displayName">estate_locality</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_locality"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_region</property>
+                                <text-property name="displayName">estate_region</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_region"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_street</property>
+                                <text-property name="displayName">estate_street</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_street"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_subscriber</property>
+                                <text-property name="displayName">estate_subscriber</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_subscriber"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_type</property>
+                                <text-property name="displayName">estate_type</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_type"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">estate_zone</property>
+                                <text-property name="displayName">estate_zone</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["estate_zone"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id_1</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id_1"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived_1</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived_1"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id_1</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id_1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin_1</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin_1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id_1</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id_1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version_1</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version_1"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on_1</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on_1"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on_1</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on_1"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs_1</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs_1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">description</property>
+                                <text-property name="displayName">description</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["description"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by_1</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by_1"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by_1</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by_1"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">district_locality</property>
+                                <text-property name="displayName">district_locality</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["district_locality"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id_2</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id_2"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived_2</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived_2"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id_2</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id_2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin_2</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin_2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id_2</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id_2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version_2</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version_2"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on_2</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on_2"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on_2</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on_2"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs_2</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs_2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">description_1</property>
+                                <text-property name="displayName">description</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["description_1"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by_2</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by_2"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by_2</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by_2"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">locality_region</property>
+                                <text-property name="displayName">locality_region</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["locality_region"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id_3</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id_3"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived_3</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived_3"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id_3</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id_3"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin_3</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin_3"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id_3</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id_3"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version_3</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version_3"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on_3</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on_3"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on_3</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on_3"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs_3</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs_3"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by_3</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by_3"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by_3</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by_3"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id_4</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id_4"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived_4</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived_4"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id_4</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id_4"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin_4</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin_4"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id_4</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id_4"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version_4</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version_4"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on_4</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on_4"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on_4</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on_4"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs_4</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs_4"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by_4</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by_4"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by_4</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by_4"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">street_district</property>
+                                <text-property name="displayName">street_district</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["street_district"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">street_locality</property>
+                                <text-property name="displayName">street_locality</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["street_locality"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">id_5</property>
+                                <text-property name="displayName">id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["id_5"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">archived_5</property>
+                                <text-property name="displayName">archived</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["archived_5"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_id_5</property>
+                                <text-property name="displayName">import_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_id_5"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">import_origin_5</property>
+                                <text-property name="displayName">import_origin</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["import_origin_5"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">process_instance_id_5</property>
+                                <text-property name="displayName">process_instance_id</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["process_instance_id_5"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">version_5</property>
+                                <text-property name="displayName">version</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["version_5"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_on_5</property>
+                                <text-property name="displayName">created_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_on_5"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_on_5</property>
+                                <text-property name="displayName">updated_on</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_on_5"]</expression>
+                                <property name="dataType">date-time</property>
+                            </structure>
+                            <structure>
+                                <property name="name">attrs_5</property>
+                                <text-property name="displayName">attrs</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["attrs_5"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">description_2</property>
+                                <text-property name="displayName">description</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["description_2"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">created_by_5</property>
+                                <text-property name="displayName">created_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["created_by_5"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">updated_by_5</property>
+                                <text-property name="displayName">updated_by</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["updated_by_5"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                        </list-property>
+                        <column id="17"/>
+                        <detail>
+                            <row id="13">
+                                <cell id="14">
+                                    <grid id="18">
+                                        <column id="19"/>
+                                        <column id="20"/>
+                                        <column id="21"/>
+                                        <column id="22"/>
+                                        <column id="23"/>
+                                        <column id="24"/>
+                                        <row id="25">
+                                            <cell id="26">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="32">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["view_title_estate"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                            <cell id="27">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="37">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["estate_num"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                            <cell id="28">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="38">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["estate_sub_num"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                            <cell id="29">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="39">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["estate_living_quant"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                            <cell id="30">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="40">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["estate_account"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                            <cell id="31">
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">thin</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">thin</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">thin</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">thin</property>
+                                                <text id="41">
+                                                    <property name="fontFamily">"Arial"</property>
+                                                    <property name="contentType">html</property>
+                                                    <text-property name="content"><![CDATA[<VALUE-OF>row["estate_balance"]</VALUE-OF>]]></text-property>
+                                                </text>
+                                            </cell>
+                                        </row>
+                                    </grid>
+                                </cell>
+                            </row>
+                        </detail>
+                    </table>
+                </cell>
+            </row>
+        </grid>
+        <data id="3820">
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">EstateIds</property>
+                    <expression name="expression" type="javascript">params["EstateIds"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <property name="resultSetColumn">EstateIds</property>
+        </data>
+    </body>
+</report>

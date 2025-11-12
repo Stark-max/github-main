@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <menuitem name="chat-root" title="Chat" order="-300" if="__config__.app.isApp('chat')"
+    icon="fa-comments" icon-background="#1d15be"/>
+
+  <menuitem title="Lead" name="lead-chat-current" action="lead.chat.current" order="100"
+    parent="chat-root"/>
+
+  <action-view name="lead.chat.current" title="Leads"
+    model="com.axelor.apps.crm.db.Lead">
+    <view type="grid" name="lead-chat-grid"/>
+    <view type="form" name="lead-chat-form"/>
+  </action-view>
+
+  <menuitem title="Event" name="event-chat-current" action="event.chat.current" order="100"
+    parent="chat-root"/>
+
+  <action-view name="event.chat.current" title="Events"
+    model="com.axelor.apps.crm.db.Event">
+    <view type="grid" name="event-chat-grid"/>
+    <view type="form" name="event-chat-form"/>
+  </action-view>
+
+
+  <menuitem name="chat-my-event" parent="chat-root" title="My events"
+    action="chat.my.event" order="100"/>
+
+  <action-view name="chat.my.event" title="My events"
+    model="com.axelor.apps.crm.db.Event">
+    <view type="grid" name="event-chat-grid"/>
+    <view type="form" name="event-chat-form"/>
+    <view type="calendar" name="chat-event-calendar-color-by-calendar"/>
+    <view-param name="search-filters" value="event-filters"/>
+    <domain>self.user.id = :_internalUserId</domain>
+    <context name="_currentDate" expr="eval:  __config__.date"/>
+    <context name="_internalUserId" expr="eval: __user__.id"/>
+    <context name="_myActiveTeam"
+      expr="call:com.axelor.apps.base.service.user.UserService:getUserActiveTeam()"/>
+    <context name="_todayDateTime" expr="eval:__config__.app.getTodayDateTime()"/>
+    <context name="_newDate" expr="eval: __datetime__.plusDays(5)"/>
+  </action-view>
+
+  <menuitem name="chat-all-event" parent="chat-root" title="All events"
+    action="chat.all.event" order="200"/>
+
+  <action-view name="chat.all.event" title="All events"
+    model="com.axelor.apps.crm.db.Event">
+    <view type="grid" name="event-chat-grid"/>
+    <view type="form" name="event-chat-form"/>
+    <view type="calendar" name="chat-event-calendar-color-by-calendar"/>
+    <view-param name="search-filters" value="event-filters"/>
+    <context name="_currentDate" expr="eval:  __config__.date"/>
+    <context name="_internalUserId" expr="eval: __user__.id"/>
+    <context name="_myActiveTeam"
+      expr="call:com.axelor.apps.base.service.user.UserService:getUserActiveTeam()"/>
+    <context name="_todayDateTime" expr="eval:__config__.app.getTodayDateTime()"/>
+    <context name="_newDate" expr="eval: __datetime__.plusDays(5)"/>
+  </action-view>
+
+
+  <menuitem name="chat-root-conf" parent="chat-root" title="Configuration" order="1200"
+    icon="fa-cog"/>
+
+  <menuitem name="chat-root-contact" parent="chat-root-conf" title="Contact Scf"
+    action="chat.root.contact" order="100"/>
+
+  <action-view name="chat.root.contact" title="Contact Scf"
+    model="com.axelor.apps.chat.db.ContactScf">
+    <view type="grid" name="contact-scf-grid"/>
+    <view type="form" name="contact-scf-form"/>
+  </action-view>
+
+  <menuitem name="chat-root-crm" parent="chat-root-conf" title="Crm Entity"
+    action="chat.root.crm" order="100"/>
+
+  <action-view name="chat.root.crm" title="Event Cf"
+    model="com.axelor.apps.chat.db.CrmEntity">
+    <view type="grid" name="crm-entity-grid"/>
+    <view type="form" name="crm-entity-form"/>
+  </action-view>
+
+  <menuitem name="chat-root-event" parent="chat-root-conf" title="Event Cf"
+    action="chat.root.event" order="100"/>
+
+  <action-view name="chat.root.event" title="Event Cf"
+    model="com.axelor.apps.chat.db.EventCf">
+    <view type="grid" name="event-cf-grid"/>
+    <view type="form" name="event-cf-form"/>
+  </action-view>
+
+</object-views>

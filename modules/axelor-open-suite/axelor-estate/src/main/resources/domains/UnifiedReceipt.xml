@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+    <module name="estate" package="com.axelor.apps.estate.db"/>
+
+    <entity name="UnifiedReceipt" logUpdates="true">
+        <string name="numberReceipt" required="true" title="Номер квитанции"/>
+        <date name="periodDate" required="true" title="Период"/>
+        <datetime name="generationDate" title="Дата генерации" readonly="true"/>
+        <enum name="status" ref="com.axelor.apps.estate.db.UnifiedReceiptStatus" title="Статус квитанции" default="NEW"/>
+
+        <string name="period" title="Период" search="true"/>
+
+        <decimal name="totalAmount" title="Итоговая сумма"/>
+        <decimal name="totalDebt" title="Общий долг"/>
+        <decimal name="totalPenalty" title="Общая пеня"/>
+
+        <one-to-many name="blocks" ref="UnifiedReceiptBlock" mappedBy="receipt"
+                     title="Блоки счетов"/>
+
+        <many-to-one name="pdfFile" ref="com.axelor.meta.db.MetaFile" title="PDF Файл"/>
+        <many-to-one name="estate" ref="com.axelor.apps.estate.db.Estate" required="true" title="Объект недвижимости"/>
+
+        <many-to-one name="qrCodeImage" ref="com.axelor.meta.db.MetaFile" title="QR Код"/>
+        <string name="qrTransactionId" title="Идентификатор транзакции для QR кода" search="true"/>
+    </entity>
+
+    <enum name="UnifiedReceiptStatus">
+        <item  name="NEW"/>
+        <item  name="IN_PROGRESS"/>
+        <item  name="COMPLETED"/>
+        <item  name="CANCELED"/>
+    </enum>
+
+</domain-models>

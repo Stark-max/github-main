@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+
+  <entity name="ContactScf">
+    <many-to-one name="contactId" ref="com.axelor.apps.base.db.Partner"/>
+    <string name="vkUrl"/>
+    <string name="twUrl"/>
+    <string name="cf_1109" default="" title="Custom field 1109"/>
+    <string name="cf_1111" default="" title="Custom field 1111"/>
+    <string name="cf_1157" default="" title="Custom field 1157"/>
+    <string name="cf_1159" default=""/>
+    <string name="cf_1161" default=""/>
+    <string name="cf_1163" default=""/>
+    <string name="cf_1171" default=""/>
+    <string name="cf_1189" default=""/>
+    <string name="cf_1191" default=""/>
+    <string name="cf_1195" default=""/>
+
+    <string name="cf_1225" title="Custom field 1225"/>
+
+    <string name="cf_1278" default="" title="Custom field 1278"/>
+    <string name="cf_1320" default="" title="Custom field 1320"/>
+    <string name="cf_1322" default="" title="Custom field 1322"/>
+
+    <string name="cf_1324" title="Custom field 1324"/>
+    <integer name="cf_1362" title="Custom field 1362"/>
+    <integer name="cf_1364" title="Custom field 1364"/>
+    <string name="cf_1376" default=""/>
+    <string name="cf_1394" default=""/>
+    <string name="cf_1396" default=""/>
+    <string name="cf_1398" default=""/>
+    <string name="cf_1424" default=""/>
+    <string name="cf_1584" default=""/>
+  </entity>
+
+</domain-models>

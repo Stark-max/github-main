@@ -1,0 +1,33 @@
+plugins {
+    id 'com.axelor.app'
+}
+
+apply from: "../libs.gradle"
+apply from: "../version.gradle"
+
+apply {
+    version = openSuiteVersion
+}
+
+axelor {
+    title "Axelor Telephony"
+    description "Axelor Telephony Module"
+}
+
+dependencies {
+    api project(":modules:axelor-base")
+    api project(":modules:axelor-estate")
+    api project(":modules:axelor-crm")
+
+    implementation 'javax.activation:activation:1.1.1'
+    implementation 'org.asteriskjava:asterisk-java:3.5.0'
+
+    implementation 'jakarta.servlet:jakarta.servlet-api:5.0.0'
+
+    implementation 'org.eclipse.jetty:jetty-server:11.0.15'
+    implementation 'org.eclipse.jetty:jetty-servlet:11.0.15'
+    implementation 'org.eclipse.jetty:jetty-webapp:11.0.15'
+    compileOnly 'org.projectlombok:lombok:1.18.20'
+    annotationProcessor 'org.projectlombok:lombok:1.18.20'
+    implementation 'org.reflections:reflections:0.10.2'
+}

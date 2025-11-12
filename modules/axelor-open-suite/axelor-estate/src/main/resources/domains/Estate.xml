@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+    <module name="estate" package="com.axelor.apps.estate.db"/>
+
+    <entity name="Estate">
+        <one-to-many name="meterList" column="meter_estate"
+                     ref="com.axelor.apps.estate.db.Meter" mappedBy="meterEstate"/>
+        <many-to-many name="tariff" column="tariff" title="Product"
+                      ref="com.axelor.apps.base.db.Product"/> <!--mappedBy="productEstate"/> -->
+        <integer name="estateLivingQuant" column="estate_living_quant" title="Resident" min="0"/>
+        <integer name="beneficiary" title="Beneficiary" column="beneficiary" min="0"/>
+        <string name="secondParam" column="estate_param2" title="Details"/>
+        <string name="fullAddress" column="full_address" title="Full address"/>
+        <boolean name="accountGenerate" column="account_generate" default="false"/>
+        <many-to-one name="estateType" column="estate_type"
+                     default="__repo__(EstateType).find(1)" title="Type" ref="EstateType"/>
+        <many-to-one name="estateSubscriber" column="estate_subscriber" title="Subscriber"
+                     ref="com.axelor.apps.base.db.Partner"/>
+        <boolean name="estateStatus" column="estate_status" title="Status" default="true"/>
+        <string name="estateAccount" column="estate_account" title="Account"/>
+        <string name="estateDetails" column="estate_details"/>
+        <many-to-one name="estateZone" column="estate_zone" title="Zone" ref="EstateZone"/>
+        <integer name="estateNum" column="estate_num" title="Estate number" min="0" default=""/>
+        <integer name="estateSubNum" title="Sub-number" min="0" default=""/>
+        <decimal name="estateBalance" readonly="true" title="Balance">
+            <!--      <![CDATA[-->
+            <!--      try {-->
+            <!--        javax.persistence.Query query = com.axelor.db.JPA.em().createNativeQuery(-->
+            <!--            "SELECT " +-->
+            <!--            "    COALESCE(SUM(i.debts), 0) - COALESCE(SUM(pay.paid_amount), 0) AS balance " +-->
+            <!--            "FROM " +-->
+            <!--            "    estate_estate e " +-->
+            <!--            "    LEFT JOIN account_invoice i ON i.estate_id = e.id " +-->
+            <!--            "    LEFT JOIN account_payment_voucher pay ON pay.payment_estate = e.id " +-->
+            <!--            "WHERE e.id = ?"-->
+            <!--        );-->
+            <!--        query.setParameter(1, id);-->
+
+            <!--        Object result = query.getSingleResult();-->
+            <!--        if (result != null) {-->
+            <!--            if (result instanceof java.math.BigDecimal) {-->
+            <!--                return (java.math.BigDecimal) result;-->
+            <!--            } else if (result instanceof Number) {-->
+            <!--                return new java.math.BigDecimal(result.toString());-->
+            <!--            }-->
+            <!--        }-->
+
+            <!--        return java.math.BigDecimal.ZERO;-->
+
+            <!--    } catch (Exception e) {-->
+            <!--        return java.math.BigDecimal.ZERO;-->
+            <!--    }-->
+            <!--  ]]>-->
+        </decimal>
+
+
+        <string name="estateStateCode" column="estate_state_code" title="ЕНИ"/>
+        <string name="estateAddLiter" column="estate_add_liter" title="Liters"/>
+        <string name="viewTitleEstate" namecolumn="true"
+                search="estateDarekLocality,estateDarekDistrict,estateZone,estateDarekStreet,estateNum,estateAddLiter,estateSubNum"
+                title="Estate info">
+            <![CDATA[
+        java.util.List<String> parts = new java.util.ArrayList<>();
+        String locality = estateDarekLocality != null ? estateDarekLocality.getNameRu() : null;
+        if (locality != null && !locality.trim().isEmpty()) {
+          parts.add(locality);
+        }
+        String district = estateDarekDistrict != null ? estateDarekDistrict.getNameRu() : null;
+        if (district != null && !district.trim().isEmpty()) {
+          parts.add(district);
+        }
+        String zone = estateZone != null ? estateZone.getZone() : null;
+        if (zone != null && !zone.trim().isEmpty()) {
+          parts.add(zone);
+        }
+        String street = estateDarekStreet != null ? estateDarekStreet.getFullStreet() : null;
+        if (street != null && !street.trim().isEmpty()) {
+          parts.add(street);
+        }
+        StringBuilder estateNumber = new StringBuilder();
+
+        if (estateNum != null) {
+          estateNumber.append(estateNum);
+        }
+        if (estateAddLiter != null && !estateAddLiter.trim().isEmpty()) {
+          estateNumber.append(estateAddLiter);
+        }
+        if (estateSubNum != null) {
+          if (estateNumber.length() > 0) {
+            estateNumber.append(" ");
+          }
+          estateNumber.append(estateSubNum);
+        }
+
+        if (estateNumber.length() > 0) {
+          parts.add("д. " + estateNumber);
+        }
+
+        return String.join(", ", parts);
+      ]]>
+        </string>
+
+
+        <boolean name="generate" column="generate" default="false" hidden="true" readonly="true"/>
+
+        <one-to-many name="estateReading" ref="Reading" mappedBy="readingEstate"/>
+        <one-to-many name="estateContract" ref="com.axelor.apps.contract.db.Contract"
+                     mappedBy="contractEstate"/>
+        <one-to-many name="estateTicket" ref="com.axelor.apps.helpdesk.db.Ticket"
+                     mappedBy="ticketEstate"/>
+        <!-- <one-to-many name="invoiceEstate" ref="com.axelor.apps.account.db.Invoice" mappedBy="estateId"/> -->
+
+        <many-to-one name="estateUser" ref="com.axelor.auth.db.User"/>
+
+        <many-to-one name="estateDarekRegion" ref="DarekRegion"/>
+        <many-to-one name="estateDarekLocality" ref="DarekLocality"/>
+        <many-to-one name="estateDarekDistrict" ref="DarekDistrict"/>
+        <many-to-one name="estateDarekStreet" ref="DarekStreet"/>
+
+    <decimal name="estateWaterBalance" readonly="true" title="Water balance"/>
+    <decimal name="estateHeatingBalance" readonly="true" title="Heating system balance"/>
+    <decimal name="estateSewerageBalance" readonly="true" title="Sewerage system balance"/>
+    <decimal name="estateElectricityBalance" readonly="true" title="Electricity balance"/>
+    <decimal name="estateGasBalance" readonly="true" title="Gas balance"/>
+    <decimal name="estateArea" min="0" default="" title="Area m2" precision="8" scale="3"/>
+    <boolean name="inBillingVodokanal"/>
+    <boolean name="inBillingTazalyk"/>
+    <many-to-one name="supplyType" ref="SupplyType" title="Type of Heating"/>
+    <one-to-many name="unifiedReceiptList" column="unified_receipt_estate" ref="com.axelor.apps.estate.db.UnifiedReceipt" mappedBy="estate"/>
+
+        <integer name="floor" title="Floor" default="" min="0"/>
+
+        <boolean name="isWater"/>
+        <boolean name="isHeating"/>
+        <boolean name="isSewerage"/>
+        <string name="waterAccount"/>
+        <string name="heatingAccount"/>
+        <string name="sewerageAccount"/>
+        <integer name="actualResidents"/>
+
+        <string name="waterResident"/>
+        <string name="heatingResident"/>
+        <string name="sewerageResident"/>
+        <string name="electricityResident"/>
+        <string name="gasResident"/>
+
+        <boolean name="needsManualReview" default="false" title="Needs manual review"/>
+        <string name="importComment" title="Import comment" large="true"/>
+
+        <boolean name="taxationArea"/>
+        <track>
+            <field name="viewTitleEstate"/>
+            <field name="estateSubscriber"/>
+            <field name="estateDarekRegion" on="UPDATE"/>
+            <field name="estateDarekLocality" on="UPDATE"/>
+            <field name="estateDarekDistrict" on="UPDATE"/>
+            <field name="estateZone" on="UPDATE"/>
+            <field name="estateDarekStreet" on="UPDATE"/>
+            <field name="estateDetails" on="UPDATE"/>
+            <field name="estateNum" on="UPDATE"/>
+            <field name="estateAddLiter" on="UPDATE"/>
+            <field name="estateSubNum" on="UPDATE"/>
+            <field name="estateType" on="UPDATE"/>
+            <field name="estateStatus" on="UPDATE"/>
+            <field name="estateLivingQuant" on="UPDATE"/>
+            <field name="beneficiary" on="UPDATE"/>
+            <field name="createdOn"/>
+            <field name="estateStateCode" on="UPDATE"/>
+            <field name="estateAccount" on="UPDATE"/>
+            <field name="estateBalance" on="UPDATE"/>
+            <field name="secondParam" on="UPDATE"/>
+            <field name="createdBy"/>
+            <message if="true" on="CREATE">Estate created.</message>
+            <message if="true" on="UPDATE" tag="info">Estate updated.</message>
+        </track>
+
+    </entity>
+
+</domain-models>

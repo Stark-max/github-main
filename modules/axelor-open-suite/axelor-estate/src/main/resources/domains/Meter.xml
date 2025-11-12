@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+
+  <entity name="Meter">
+    <one-to-many name="readingList" mappedBy="readingMeter" column="reading_meter"
+      ref="com.axelor.apps.estate.db.Reading" title="Readings"/>
+
+    <many-to-one name="integrationApi" ref="Integration" title="Integration"/>
+
+    <string name="meterName" min="5" title="Meter code" namecolumn="true" column="meter_name"/>
+    <many-to-one name="meterEstate" ref="Estate" title="Estate"/>
+    <many-to-one name="meterType" column="meter_type" ref="MeterType"
+      title="Meter Category"/>
+    <decimal name="meterDiam" column="meter_diam" title="Diameter" min="0"/>
+    <string name="meterDescription" column="meter_description" title="Description"/>
+    <many-to-one name="meterPlacement" column="meter_placement" title="Placement"
+      ref="MeterPlacement"/>
+
+
+    <track>
+      <field name="meterName"/>
+      <field name="meterType"/>
+      <field name="meterDiam"/>
+      <field name="meterPlacement"/>
+      <field name="meterEstate"/>
+      <field name="meterDescription"/>
+      <field name="createdOn" on="CREATE"/>
+      <message if="true" on="CREATE">Meter created</message>
+      <message if="true" on="UPDATE" tag="info">Meter updated</message>
+    </track>
+  </entity>
+
+</domain-models>

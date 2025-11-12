@@ -1,0 +1,679 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <grid name="invoice-oimo-grid" title="Invoices" model="com.axelor.apps.account.db.Invoice"
+    orderBy="-id,invoiceTopic,invoiceDate,estateId.estateDarekStreet" edit-icon="false">
+    <menubar>
+      <menu name="invoiceReportsMenu" title="Reports" icon="fa-files-o" showTitle="true">
+        <item name="printInvoicesItem" title="Print invoices"
+          action="action-invoice-method-show-invoice-oimo"/>
+      </menu>
+
+    </menubar>
+    <hilite color="primary" if="statusSelect == 1"/>
+    <hilite color="danger"
+      if="statusSelect == 3 &amp;&amp; amountRemaining &gt; 0 &amp;&amp; $moment(dueDate).diff(todayDate,'days') &lt; 0"/>
+    <hilite color="warning"
+      if="statusSelect == 3 &amp;&amp; amountRemaining &gt; 0 &amp;&amp; $moment(dueDate).diff(todayDate,'days') &gt;= 0 &amp;&amp; $moment(dueDate).diff(todayDate,'days') &lt;= 5"/>
+    <hilite color="success" if="statusSelect == 3 &amp;&amp; amountRemaining == 0"/>
+    <button name="edit" onClick="action-invoice-oimo-action-view-set" icon="fa fa-pen"
+      title="Edit"/>
+    <field name="invoiceId" width="120"/>
+    <field name="invoiceTopic"/>
+    <field name="partner" form-view="partner-form" grid-view="partner-grid" width="200"
+      title="Subscriber"/>
+    <field name="estateId.estateDarekStreet" title="Street" colSpan="3"/>
+    <field name="estateId.estateSubNum" title="Apartment №" colSpan="3"/>
+    <field name="amountRemaining" aggregate="sum" width="120"
+      x-scale="currency.numberOfDecimals" title="Total Amount"/>
+    <field name="paymentProgress" widget="Progress"/>
+    <field name="paymentDelay"/>
+    <button name="showInvoiceBtn" title="Print" icon="fa-print"
+      onClick="action-invoice-method-show-invoice-oimo"/>
+    <button name="sendByEmailBtn" title="Send email" icon="fa-envelope"
+      onClick="action-validate-send-email-remove-access-for-client-oimo,action-send-by-email-with-template"/>
+  </grid>
+
+  <form name="invoice-oimo-form" title="Invoice" model="com.axelor.apps.account.db.Invoice"
+    onSave="action-oimo-invoice-on-save-group" canDelete="statusSelect == 4"
+    onNew="action-oimo-account-invoice-on-new-group" width="large">
+    <toolbar>
+      <button name="reportsBtn" title="Reports" icon="fa-print" showIf="statusSelect != 4"
+        readonlyIf="!id" onClick="action-invoice-group-report-button-oimo"/>
+    </toolbar>
+    <menubar>
+      <menu name="invoiceToolsMenu" title="Tools" icon="fa-wrench" showTitle="true">
+        <item name="sendEmailItem" title="Send email"
+          action="save,action-send-by-email-with-template" readonlyIf="partner == null"/>
+      </menu>
+    </menubar>
+    <panel name="invoicingInfoPanel" colSpan="9">
+      <field name="$viewerTags" showTitle="false" readonly="true" colSpan="12">
+        <viewer><![CDATA[
+                    <>
+						<Box as="h4" d="flex" justifyContent="flex-start" gap="4" alignItems="center">
+							<Box as="span" me={2}><span>{_t('Invoicing information')}</span> </Box>
+							</Box>
+					</>
+      ]]></viewer>
+      </field>
+      <field name="partner" colSpan="4" canEdit="false" readonlyIf="statusSelect != 1"
+        onChange="action-oimo-invoice-group-partner-onchange"
+        onSelect="action-oimo-invoice-method-set-partner-domain" form-view="partner-form"
+        grid-view="partner-grid" title="Subscriber"/>
+      <field name="estateId" onChange="action-invoice-method-estate-onchange-oimo" colSpan="4"/>
+      <field name="invoiceId" colSpan="4"/>
+      <field name="invoiceTopic" colSpan="4"/>
+      <field name="paymentDate" colSpan="4"/>
+      <field name="invoiceStatus" colSpan="4"/>
+      <field name="thirdPartyPayerPartner" colSpan="4" domain="self.isThirdPartyPayer IS TRUE"
+        showIf="[1,3].includes(operationTypeSelect)" form-view="partner-form"
+        grid-view="partner-grid" onChange="action-oimo-invoice-method-update-subrogation-partner"
+        if="__config__.app.getApp('base')?.activatePartnerRelations"/>
+      <!-- <field name="partnerTaxNbr" if-module="axelor-supplychain" -->
+      <!-- if="__config__.app.isApp('supplychain')" colSpan="4"/> -->
+      <field name="estateId.estateDarekStreet" canView="false" colSpan="4"/>
+      <field name="estateId.estateSubNum" colSpan="4"/>
+      <field name="$partnerBankDetailsListWarning" showTitle="false" hidden="true"
+        readonly="true" colSpan="12">
+        <viewer><![CDATA[
+                    <>
+                    	<Box as="span" color="danger">{_t('Watch out, this partner has no active bank details')}</Box>
+               		</>
+           		]]></viewer>
+      </field>
+
+      <panel name="addressPanel" stacked="true" hidden="true">
+        <field name="address" hideIf="$readonly() || statusSelect &gt; 1"
+          onSelect="action-oimo-invoice-attrs-domain-address"
+          onChange="action-oimo-method-invoice-address-str" canEdit="false" canNew="true"
+          form-view="address-partner-address-form" grid-view="address-grid"/>
+        <field name="addressStr" readonlyIf="statusSelect &gt; 1" height="5">
+          <viewer><![CDATA[<>{addressStr}</>]]></viewer>
+
+        </field>
+        <field name="paymentMode.typeSelect" hidden="true"/>
+      </panel>
+      <field name="$supplierInvoiceNbStatic" type="string" hidden="true"/>
+    </panel>
+
+    <panel name="invoiceContentPanel" title="Content" showTitle="false" itemSpan="12">
+      <panel-related name="invoiceLineListPanel" field="invoiceLineList"
+        canNew="statusSelect == 1" canRemove="statusSelect == 1"
+        readonlyIf="statusSelect == 3 || partner == null" form-view="invoice-line-oimo-form"
+        onChange="action-oimo-invoice-group-invoice-line-list-on-change" canMove="true"
+        orderBy="sequence" height="30">
+        <field name="productName" width="300" title="Услуги"/>
+        <field name="product.productTypeSelect" title="База для начисления"/>
+        <field name="previousReading"/>
+        <field name="currentReading"/>
+        <field name="qty" title="Единица"/>
+        <field name="price" title="Тариф"/>
+        <field name="taxLines" title="Налоги"/>
+        <field name="inTaxTotal" title="Начислено с налогом"/>
+
+      </panel-related>
+      <panel name="invoiceConcludingPanel" colSpan="12">
+        <field name="inTaxTotal" colSpan="2" title="Итого начислений: "/>
+        <field name="debts" colSpan="2"
+          onChange="action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo"/>
+        <field name="penalties" colSpan="2"
+          onChange="action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo"/>
+        <field name="overpayment" colSpan="2"
+          onChange="action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo"/>
+        <field name="amountRemaining" colSpan="4" title="Итого к оплате: "
+          onChange="action-invoice-method-compute-with-multiple-taxes-oimo,action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo"/>
+      </panel>
+    </panel>
+
+
+    <panel-mail name="mailPanel">
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <action-validate name="action-validate-send-email-remove-access-for-client-oimo">
+    <error message="Error - You are not authorized to perform this action"
+      if="__user__.group?.isClient"/>
+  </action-validate>
+
+  <!-- <action-group name="action-account-oimo-invoice-onload-group"> -->
+  <!-- <action name="action-invoice-attrs-hide-cancel-button-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-collapse-irrecoverable-group-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-in-ati-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-printing-fields-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-show-validate-button-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-interco-supplychain-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-change-create-refund-title-oimo"/> -->
+  <!-- <action -->
+  <!-- name="action-method-account-invoice-supplier-invoice-nbr-origin-date-year-hidden-oimo"/> -->
+  <!-- <action name="action-invoice-method-check-partner-bank-details-list-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-is-all-invoice-term-status-awaiting-oimo"/> -->
+  <!-- <action name="action-invoice-record-set-dummy-field-localization-oimo"/> -->
+  <!-- <action name="action-invoice-method-set-payment-visibility-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-set-hidden-analytic-accounting-panel-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-operationsubtype-selection-oimo"/> -->
+  <!-- <action name="action-invoice-attrs-set-subrogation-partner-readonly-oimo"/> -->
+  <!-- <action name="action-invoice-method-set-invoice-line-list-scale-oimo"/> -->
+  <!-- &lt;!&ndash; <action name="action-invoice-operation-type-select-oimo"/> &ndash;&gt; -->
+  <!-- </action-group> -->
+
+  <action-attrs name="action-invoice-attrs-hide-cancel-button-oimo">
+    <attribute name="hidden" for="cancelBtn"
+      expr="(operationSubTypeSelect == 2 &amp;&amp; statusSelect == 2) || statusSelect == 4 || statusSelect == 3"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-collapse-irrecoverable-group-oimo">
+    <attribute name="collapse" for="irrecoverableGroup"
+      expr="eval: irrecoverableStatusSelect == null || irrecoverableStatusSelect == 0"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-in-ati-oimo">
+    <attribute name="hidden" for="invoiceLineList.exTaxTotal" expr="inAti"/>
+    <attribute name="hidden" for="invoiceLineList.price" expr="inAti"/>
+    <attribute name="hidden" for="invoiceLineList.inTaxTotal" expr="!inAti"/>
+    <attribute name="hidden" for="invoiceLineList.inTaxPrice" expr="!inAti"/>
+    <attribute name="hidden" for="inAti"
+      expr=" eval: __repo__(AccountConfig).all().filter('self.company = ?',company).fetchOne()?.invoiceInAtiSelect == 1
+										|| __repo__(AccountConfig).all().filter('self.company = ?',company).fetchOne()?.invoiceInAtiSelect == 2"
+      if="company != null"/>
+    <attribute name="hidden" for="inAti" expr="eval: true" if="company == null"/>
+
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-printing-fields-oimo"
+    if-module="axelor-estate">
+    <attribute name="hidden" for="displayTimesheetOnPrinting"
+      if="__config__.app.isApp('oimo')"
+      expr="eval: __repo__(InvoicingProject).all().filter('self.invoice.id = :id').bind('id',id).fetch().isEmpty() &amp;&amp; !__user__.activeCompany?.accountConfig?.displayTimesheetOnPrinting"/>
+    <attribute name="value" for="displayTimesheetOnPrinting"
+      if="__config__.app.isApp('oimo') &amp;&amp; __repo__(InvoicingProject).all().filter('self.invoice.id = :id').bind('id',id).fetch().isEmpty() &amp;&amp; !__user__.activeCompany?.accountConfig?.displayTimesheetOnPrinting"
+      expr="eval: false"/>
+    <attribute name="hidden" for="displayExpenseOnPrinting"
+      if="__config__.app.isApp('oimo')"
+      expr="eval: __repo__(InvoicingProject).all().filter('self.invoice.id = :id').bind('id',id).fetch().isEmpty() &amp;&amp; !__user__.activeCompany?.accountConfig?.displayExpenseOnPrinting"/>
+    <attribute name="value" for="displayExpenseOnPrinting"
+      if="__config__.app.isApp('oimo') &amp;&amp; __repo__(InvoicingProject).all().filter('self.invoice.id = :id').bind('id',id).fetch().isEmpty() &amp;&amp; !__user__.activeCompany?.accountConfig?.displayExpenseOnPrinting"
+      expr="eval: false"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-show-validate-button-oimo">
+    <attribute name="hidden"
+      expr="eval: (statusSelect != null &amp;&amp; statusSelect != 1) || __config__.app.getApp('invoice')?.getIsVentilationSkipped()"
+      for="validateBtn"/>
+    <attribute name="hidden"
+      expr="eval: (statusSelect != null &amp;&amp; statusSelect != 1) || !__config__.app.getApp('invoice')?.getIsVentilationSkipped()"
+      for="validateAndVentilateBtn"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-interco-supplychain-oimo"
+    if-module="axelor-supplychain">
+    <attribute for="intercoPanel" name="hidden"
+      expr="eval: createdByInterco || !partner || __repo__(Company).all().filter('self.partner = ?', partner).fetchOne() == null"/>
+    <attribute for="interco" name="readonly" expr="eval: true"
+      if="eval: statusSelect &gt; 2"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-change-create-refund-title-oimo">
+    <attribute name="title" for="createRefundBtn"
+      expr="eval: com.axelor.i18n.I18n.get('Generate invoice')"
+      if="operationTypeSelect == __repo__(Invoice).OPERATION_TYPE_CLIENT_REFUND || operationTypeSelect == __repo__(Invoice).OPERATION_TYPE_SUPPLIER_REFUND"/>
+  </action-attrs>
+
+
+  <action-attrs name="action-invoice-attrs-is-all-invoice-term-status-awaiting-oimo">
+    <attribute name="value" for="$isInvoiceTermAwaiting"
+      expr="eval: __repo__(InvoiceTerm).all().filter('self.invoice.id = ?1 AND (self.pfpValidateStatusSelect = ?2 OR self.pfpValidateStatusSelect = ?3)', id, __repo__(InvoiceTerm).PFP_STATUS_VALIDATED, __repo__(InvoiceTerm).PFP_STATUS_LITIGATION).count() == 0"/>
+  </action-attrs>
+
+  <action-record name="action-invoice-record-set-dummy-field-localization-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="$localization"
+      expr="eval: (__repo__(AccountConfig).all().filter('self.company = ?',company).fetchOne()?.getIsPrintInvoicesInCompanyLanguage()) ? company?.localization : partner?.localization"
+      if="company"/>
+  </action-record>
+
+
+  <action-attrs name="action-invoice-attrs-set-hidden-analytic-accounting-panel-oimo">
+    <attribute for="analyticAccountingPanel" name="hidden"
+      expr="eval: !__config__.app.getApp('account')?.getManageAnalyticAccounting() || !company?.accountConfig?.getManageAnalyticAccounting()"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-operationsubtype-selection-oimo">
+    <attribute name="selection-in" for="operationSubTypeSelect" expr="eval: [1,2]"
+      if="operationTypeSelect == 3"/>
+    <attribute name="selection-in" for="operationSubTypeSelect" expr="eval: null"
+      if="operationTypeSelect == 1"/>
+  </action-attrs>
+
+  <action-attrs name="action-invoice-attrs-set-subrogation-partner-readonly-oimo">
+    <attribute name="readonly" for="thirdPartyPayerPartner"
+      expr="eval: invoiceTermList.every{it -> it.isPaid}"/>
+  </action-attrs>
+
+
+  <!-- <action-attrs name="action-invoice-operation-type-select-oimo"> -->
+  <!-- <attribute for="partnerTaxNbr" name="hidden" -->
+  <!-- expr="(operationTypeSelect != 3 &amp;&amp; operationTypeSelect != 4)"/> -->
+  <!-- <attribute for="partnerTaxNbr" name="readonly" expr="eval:true" if="statusSelect != 1"/> -->
+  <!-- </action-attrs> -->
+
+  <action-group name="action-oimo-invoice-on-save-group">
+    <action name="action-validate-invoice-ckeck-duplicate-same-nbr-year-partner-oimo"/>
+    <action name="action-invoice-method-generate-invoice-terms-oimo"
+      if="statusSelect == 1 &amp;&amp; invoiceTermList?.isEmpty() &amp;&amp; invoiceLineList?.size() > 0 &amp;&amp; paymentCondition != null"/>
+    <action name="action-invoice-method-validate-invoice-terms-before-save-oimo"/>
+    <action name="action-invoice-method-compute-invoice-terms-due-dates-oimo"/>
+    <action name="action-invoice-record-due-date-oimo"/>
+    <action name="action-invoice-method-update-unpaid-invoice-terms-oimo"
+      if="statusSelect == 3"/>
+    <action name="save"/>
+    <action name="action-invoice-method-manage-pfp-status-oimo"
+      if="statusSelect == 3 || statusSelect == 2"/>
+    <action name="action-invoice-method-generate-pfp-partial-terms-oimo"
+      if="statusSelect == 3 || statusSelect == 2"/>
+    <action name="action-invoice-method-round-invoice-term-percentages-oimo"/>
+    <action name="action-invoice-balance-set-value"/>
+  </action-group>
+
+  <action-method name="action-invoice-balance-set-value">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="applyAmountRemainingToBalance"/>
+  </action-method>
+
+  <action-method name="action-invoice-set-value-of-debts-overpayments">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="updateBalance"/>
+  </action-method>
+
+  <action-validate
+    name="action-validate-invoice-ckeck-duplicate-same-nbr-year-partner-oimo">
+    <alert
+      message="Watch out, an invoice already exist with same number (${supplierInvoiceNb}) and year for the supplier ${partner.fullName} . Do you want to proceed ?"
+      if="duplicateInvoiceNbrSameYear"/>
+  </action-validate>
+
+
+  <action-record name="action-invoice-record-due-dates-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="dueDate"
+      expr="call: com.axelor.apps.account.service.invoice.InvoiceToolService:getDueDate(__this__)"
+      if="(originDate != null &amp;&amp; (operationTypeSelect == 1 || operationTypeSelect == 2)) || (invoiceDate != null &amp;&amp; (operationTypeSelect == 3 || operationTypeSelect == 4))"/>
+
+    <field name="nextDueDate"
+      expr="call: com.axelor.apps.account.service.invoice.InvoiceToolService:getNextDueDate(__this__)"
+      if="statusSelect == __repo__(Invoice).STATUS_VENTILATED &amp;&amp; ((originDate != null &amp;&amp; (operationTypeSelect == 1 || operationTypeSelect == 2)) || (invoiceDate != null &amp;&amp; (operationTypeSelect == 3 || operationTypeSelect == 4)))"/>
+  </action-record>
+
+  <action-group name="action-oimo-account-invoice-on-new-group">
+    <action name="action-invoice-record-default-oimo"/>
+    <action name="action-invoice-method-payment-mode-condition-oimo" if="company != null"/>
+    <action name="action-invoice-method-fill-company-bank-details-oimo"/>
+    <action name="action-invoice-attrs-collapse-irrecoverable-group-oimo"/>
+    <action name="action-invoice-record-in-ati-oimo"/>
+    <action name="action-invoice-attrs-in-ati-oimo"/>
+    <action name="action-invoice-method-fill-advance-payment-set-oimo"/>
+    <action name="action-invoice-attrs-show-validate-button-oimo"/>
+    <action name="action-invoice-attrs-interco-supplychain-oimo"/>
+    <action name="action-invoice-record-interco-supplychain-oimo"/>
+    <action name="action-invoice-attrs-change-create-refund-title-oimo"/>
+    <action name="action-invoice-record-set-dummy-field-localization-oimo"/>
+    <action name="action-invoice-method-set-default-group-products-on-printings-oimo"/>
+    <action name="action-invoice-method-set-payment-visibility-oimo"/>
+    <action name="action-invoice-attrs-selection-in-operation-type-select-oimo"/>
+    <action name="action-invoice-attrs-set-hidden-analytic-accounting-panel-oimo"/>
+    <action name="action-invoice-attrs-operationsubtype-selection-oimo"/>
+    <!--29.07.2024 -->
+    <!-- <action name="action-invoice-method-compute-with-multiple-taxes"/> -->
+    <action name="action-default-value-filed-oimo"/>
+  </action-group>
+
+  <action-record name="action-invoice-record-default-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="exTaxTotal" expr="eval: 0"/>
+    <field name="taxTotal" expr="eval: 0"/>
+    <field name="inTaxTotal" expr="eval: 0"/>
+    <field name="amountPaid" expr="eval: 0"/>
+    <field name="companyExTaxTotal" expr="eval: 0"/>
+    <field name="companyTaxTotal" expr="eval: 0"/>
+    <field name="companyInTaxTotal" expr="eval: 0"/>
+    <field name="companyInTaxTotalRemaining" expr="eval: 0"/>
+    <field name="currency"
+      expr="eval:__repo__(User).find(__user__.id)?.activeCompany?.currency"/>
+    <field name="operationTypeSelect" expr="eval: 3"/>
+    <field name="operationSubTypeSelect" expr="eval: _operationSubTypeSelect"
+      if="_operationSubTypeSelect"/>
+    <field name="company" expr="eval:__user__.activeCompany"
+      if="__user__.activeCompany != null"/>
+    <field name="company" expr="eval:__repo__(Company).all().fetchOne()"
+      if="__user__.activeCompany == null &amp;&amp; __repo__(Company).all().count() == 1"/>
+    <field name="printingSettings" expr="eval: __user__.activeCompany?.printingSettings"
+      if="__user__.activeCompany != null"/>
+    <field name="tradingName" expr="eval: __user__?.tradingName"/>
+    <field name="invoiceDate" expr="eval: __date__"/>
+    <!--estate invoice fields -->
+    <!-- <field name="estateId" expr="eval: _estateId"/> -->
+  </action-record>
+
+
+  <action-record name="action-invoice-record-in-ati-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="inAti"
+      expr="eval: __repo__(AccountConfig).all().filter('self.company = ?',company).fetchOne()?.invoiceInAtiSelect == 2
+										|| __repo__(AccountConfig).all().filter('self.company = ?',company).fetchOne()?.invoiceInAtiSelect == 4"
+      if="company"/>
+  </action-record>
+
+
+  <action-record name="action-invoice-record-interco-supplychain-oimo"
+    model="com.axelor.apps.account.db.Invoice" if-module="axelor-supplychain">
+    <field name="interco"
+      expr="eval: __config__.app.getApp('supplychain')?.intercoFromInvoice
+            &amp;&amp; !createdByInterco &amp;&amp; partner &amp;&amp; __repo__(Company).all().filter('self.partner = ?', partner).fetchOne()"/>
+  </action-record>
+
+  <action-record
+    name="action-invoice-method-set-default-group-products-on-printings-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="groupProductsOnPrintings" expr="eval: partner?.groupProductsOnPrintings"
+      if="__config__.app.getApp('base')?.getIsRegroupProductsOnPrintings()"/>
+  </action-record>
+
+  <action-attrs name="action-invoice-attrs-selection-in-operation-type-select-oimo">
+    <attribute name="selection-in" for="operationTypeSelect" expr="eval: [1,2,3,4]"/>
+    <attribute name="selection-in" for="operationTypeSelect" expr="eval: [1,2]"
+      if="_operationTypeSelect == 1"/>
+    <attribute name="selection-in" for="operationTypeSelect" expr="eval: [3,4]"
+      if="_operationTypeSelect == 3"/>
+  </action-attrs>
+
+  <action-record name="action-default-value-filed-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="estateId"
+      expr="eval: estateId != null ? __repo__(Estate).find(estateId.id) : null"/>
+    <field name="paymentDate" expr="eval: __date__"/>
+    <field name="statusSelect" expr="eval: 1"/>
+    <field name="invoiceTopic"
+      expr="call:com.axelor.apps.account.service.invoice.InvoiceService:generateTopic(__date__)"/>
+    <field name="partner" expr="eval: estateId != null ? estateId.estateSubscriber : null"/>
+  </action-record>
+
+  <action-group name="action-invoice-group-report-button-oimo">
+    <action name="save"/>
+    <action name="action-invoice-view-reports-wizard-oimo"/>
+  </action-group>
+
+  <action-view name="action-invoice-view-reports-wizard-oimo" title="Reports"
+    model="com.axelor.utils.db.Wizard">
+    <view type="form" name="invoice-reports-wizard-form"/>
+    <view-param name="popup" value="reload"/>
+    <view-param name="popup-save" value="false"/>
+    <view-param name="show-toolbar" value="false"/>
+    <view-param name="show-confirm" value="false"/>
+    <context name="_statusSelect" expr="eval: statusSelect"/>
+    <context name="_operationSubTypeSelect" expr="eval: operationSubTypeSelect"/>
+    <context name="_printedPDF" expr="eval: printedPDF"/>
+    <context name="_invoiceId" expr="eval: id"/>
+    <context name="_localization" expr="eval: localization"/>
+  </action-view>
+
+  <action-group name="action-oimo-invoice-group-partner-onchange">
+    <action name="action-group-account-invoice-partner-onchange-oimo"/>
+    <action name="action-oimo-method-invoice-address-str"/>
+    <action
+      name="action-method-account-invoice-supplier-invoice-nbr-origin-date-year-hidden-oimo"/>
+    <action name="action-invoice-method-update-invoice-terms-oimo"/>
+    <action name="action-invoice-method-check-multi-currency-oimo"/>
+    <action name="action-invoice-method-estimated-payment-date-oimo"/>
+    <action name="action-invoice-record-set-subrogation-partner-oimo"
+      if="__config__.app.getApp('base')?.activatePartnerRelations-oimo"/>
+
+    <!-- <action name="action-invoice-attrs-set-partner-estate-domain"/> -->
+  </action-group>
+
+
+  <action-record name="action-invoice-record-set-subrogation-partner-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="thirdPartyPayerPartner"
+      expr="call: com.axelor.apps.account.service.PartnerAccountService:getPayedByPartner(partner)"/>
+  </action-record>
+
+  <action-group name="action-group-account-invoice-partner-onchange-oimo">
+    <action name="action-group-account-invoice-partner-onchange-client-oimo"/>
+    <action
+      name="action-method-account-invoice-supplier-invoice-nbr-origin-date-year-hidden-oimo"/>
+  </action-group>
+
+  <action-group name="action-group-account-invoice-partner-onchange-client-oimo">
+    <action name="action-invoice-record-partner-change-oimo"/>
+    <action name="action-invoice-method-payment-mode-condition-oimo"/>
+    <action name="action-invoice-method-generate-invoice-terms-oimo"/>
+    <action name="action-invoice-method-compute-invoice-terms-due-dates-oimo"/>
+    <action name="action-invoice-record-due-dates-oimo"/>
+    <action name="action-invoice-method-fill-company-bank-details-oimo"/>
+    <action name="action-invoice-record-specific-note-on-invoice-oimo"/>
+    <action name="action-invoice-method-fill-advance-payment-set-oimo"/>
+    <action name="action-invoice-method-set-default-mail-oimo"/>
+    <action name="action-invoice-method-fill-price-list-oimo"
+      if="eval: invoiceLineList?.isEmpty()"/>
+    <action name="action-invoice-attrs-interco-supplychain-oimo"/>
+    <action name="action-invoice-record-interco-supplychain-oimo"/>
+    <action name="action-invoice-method-check-partner-bank-details-list-oimo"/>
+    <action name="action-invoice-attrs-is-all-invoice-term-status-awaiting-oimo"/>
+    <action name="action-invoice-record-set-dummy-field-localization-oimo"/>
+    <action name="action-invoice-method-set-default-group-products-on-printings-oimo"/>
+    <action name="action-invoice-record-set-payment-condition-oimo"/>
+    <action name="action-oimo-method-invoice-address-str"/>
+    <action
+      name="action-method-account-invoice-supplier-invoice-nbr-origin-date-year-hidden-oimo"/>
+    <action name="action-invoice-method-fiscal-position-on-change-oimo"/>
+    <action name="action-invoice-method-compute-oimo"/>
+  </action-group>
+
+  <action-record name="action-invoice-record-partner-change-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="paymentCondition" expr="eval: partner?.paymentCondition"/>
+    <field name="fiscalPosition" expr="eval: partner?.fiscalPosition"/>
+    <field name="address"
+      expr="call:com.axelor.apps.base.service.PartnerService:getInvoicingAddress(partner)"/>
+    <field name="currency" expr="eval: partner?.currency"
+      if="eval: (!invoiceLineList || invoiceLineList?.empty) &amp;&amp; partner"/>
+    <field name="bankDetails"
+      expr="eval: partner?.bankDetailsList.find{ it -&gt; it.isDefault &amp;&amp; it.active} ? partner?.bankDetailsList.find{ it -&gt; it.isDefault &amp;&amp; it.active} : null"/>
+    <field name="contactPartner"
+      expr="eval: partner?.contactPartnerSet?.size() == 1 ? partner?.contactPartnerSet[0] : null"/>
+    <field name="invoicesCopySelect"
+      expr="eval: partner?.invoicesCopySelect != 0 ? partner?.invoicesCopySelect :1"/>
+    <field name="project" expr="eval: null"/>
+    <field name="purchaseOrder" expr="eval: null"/>
+    <!-- <field name="partnerTaxNbr" expr="eval: partner?.taxNbr"/> -->
+    <field name="proformaComments" expr="eval: partner?.proformaComments"/>
+    <field name="headOfficeAddress" expr="eval: partner?.headOfficeAddress"/>
+  </action-record>
+
+  <action-record name="action-invoice-record-specific-note-on-invoice-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="note"
+      expr="eval: (note ? note + &quot;&lt;br&gt;&quot; : '') + (partner?.invoiceComments ? partner.invoiceComments + &quot;&lt;br&gt;&quot; : '')"/>
+  </action-record>
+
+  <action-record name="action-invoice-record-set-payment-condition-oimo"
+    model="com.axelor.apps.account.db.Invoice">
+    <field name="paymentCondition" expr="eval: partner?.paymentCondition"/>
+  </action-record>
+
+  <action-group name="action-invoice-method-estate-onchange-oimo">
+    <!-- <action name="action-invoice-method-estate-show-oimo"/> -->
+    <action name="action-default-value-filed-oimo"/>
+    <!-- <action name="action-count-amount-tariff-payment-oimo"/> -->
+  </action-group>
+
+
+  <action-attrs name="action-oimo-invoice-attrs-domain-address">
+    <attribute name="domain" for="address"
+      expr="eval: &quot;self.id IN (${(partner?.partnerAddressList?.findAll{it.isInvoicingAddr}.collect{it.address.id}+[null]).join(',')})&quot;"/>
+  </action-attrs>
+
+  <action-group name="action-oimo-invoice-group-invoice-line-list-on-change">
+    <action name="action-invoice-method-compute-oimo"/>
+    <action name="action-invoice-method-generate-invoice-terms-oimo"/>
+    <action name="action-invoice-method-compute-invoice-terms-due-dates-oimo"/>
+    <action name="save" if="invoiceLineList.find{it->it.typeSelect == 2} != null"/>
+    <action name="action-invoice-method-set-invoice-line-list-scale-oimo"/>
+    <action name="action-invoice-method-compute-with-multiple-taxes-oimo"/>
+    <action name="action-invoice-set-value-of-debts-overpayments"/>
+    <action name="action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo"/>
+
+  </action-group>
+
+  <!-- <action-method name="action-count-amount-tariff-payment-oimo"> -->
+  <!-- <call class="com.axelor.apps.account.web.InvoiceController" method="showEstateInvoiceLines"/> -->
+  <!-- </action-method> -->
+
+  <action-method
+    name="action-invoice-method-compute-with-debts-penalties-and-overpayment-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="computeWithDebtsPenaltiesOverpayment"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-compute-with-multiple-taxes-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="getInTaxTotalFromInvoiceLine"/>
+  </action-method>
+
+  <!-- <action-record name="action-set-printed-data-to-set" -->
+  <!-- model="com.axelor.apps.account.db.Invoice"> -->
+  <!-- <field name="pdfCreatedDate" expr="eval: __date__"/> -->
+  <!-- </action-record> -->
+
+  <action-group name="action-invoice-method-show-invoice-oimo">
+    <!-- <action name="action-set-printed-data-to-set"/> -->
+    <!-- <action name="save"/> -->
+    <action name="action-invoice-method-print-invoice-oimo"/>
+  </action-group>
+
+  <action-method name="action-invoice-method-print-invoice-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="showInvoices"/>
+  </action-method>
+
+  <action-method
+    name="action-method-account-invoice-supplier-invoice-nbr-origin-date-year-hidden-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="checkDuplicateInvoice"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-check-partner-bank-details-list-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="checkPartnerBankDetailsList"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-set-payment-visibility-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="setPaymentVisibility"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-set-invoice-line-list-scale-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="setInvoiceLinesScale"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-generate-invoice-terms-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="computeInvoiceTerms"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-validate-invoice-terms-before-save-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="validateInvoiceTermsBeforeSave"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-compute-invoice-terms-due-dates-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="computeInvoiceTermsDueDates"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-update-unpaid-invoice-terms-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="updateUnpaidInvoiceTerms"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-manage-pfp-status-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="managePfpStatusOnInvoiceTerm"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-generate-pfp-partial-terms-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="generatePfpPartialTerms"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-round-invoice-term-percentages-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="roundInvoiceTermPercentages"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-payment-mode-condition-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="fillPaymentModeAndCondition"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-fill-company-bank-details-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="fillCompanyBankDetails"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-fill-advance-payment-set-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="fillAdvancePaymentInvoiceSet"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-update-invoice-terms-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="updateInvoiceTerms"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-check-multi-currency-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="checkMultiCurrency"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-estimated-payment-date-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="fillEstimatedPaymentDate"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-set-default-mail-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="setDefaultMail"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-fill-price-list-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="fillPriceList"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-fiscal-position-on-change-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="updateLinesAfterFiscalPositionChange"/>
+  </action-method>
+
+  <action-method name="action-invoice-method-compute-oimo">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="compute"/>
+  </action-method>
+
+  <action-method name="action-oimo-invoice-method-set-partner-domain">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="getInvoicePartnerDomain"/>
+  </action-method>
+
+  <!-- <action-method name="action-invoice-method-estate-show-oimo"> -->
+  <!-- <call class="com.axelor.apps.account.web.InvoiceController" method="showEstateInvoiceLines"/> -->
+  <!-- </action-method> -->
+
+  <action-method name="action-oimo-invoice-method-update-subrogation-partner">
+    <call class="com.axelor.apps.account.web.InvoiceController"
+      method="updateThirdPartyPayerPartner"/>
+  </action-method>
+
+  <action-method name="action-oimo-method-invoice-address-str"
+    model="com.axelor.apps.account.db.Invoice">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="computeAddressStr"/>
+  </action-method>
+  <!--used action -->
+
+  <action-method name="action-invoice-oimo-action-view-set">
+    <call class="com.axelor.apps.account.web.InvoiceController" method="invoiceShowOimo"/>
+  </action-method>
+</object-views>

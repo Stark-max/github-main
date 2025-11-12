@@ -1,0 +1,26 @@
+plugins {
+    id 'com.axelor.app'
+}
+
+apply from: "../libs.gradle"
+apply from: "../version.gradle"
+
+apply {
+    version = openSuiteVersion
+}
+
+axelor {
+    title "Axelor Chat"
+    description "Axelor Chat Module"
+}
+
+dependencies {
+    api project(":modules:axelor-base")
+    api project(":modules:axelor-estate")
+    api project(":modules:axelor-crm")
+//    api project(":modules:axelor-auth")
+    api project(":modules:axelor-project")
+    implementation 'io.swagger.core.v3:swagger-jaxrs2:2.2.8'
+    compileOnly 'org.projectlombok:lombok:1.18.20'
+    annotationProcessor 'org.projectlombok:lombok:1.18.20'
+}

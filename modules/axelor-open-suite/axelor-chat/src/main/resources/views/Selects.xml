@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <!-- Nomenclature : * name : "interfaceName" + "fieldName" + ".select" -->
+
+  <selection id="chat.icalendar.event.type.select" name="icalendar.event.type.select">
+    <option value="6">Chat</option>
+  </selection>
+
+  <selection name="meta.schedule.job.select" id="chat.meta.schedule.job.select">
+    <option value="com.axelor.apps.chat.job.Chat2deskHookUpdaterJob">com.axelor.apps.chat.job.Chat2deskHookUpdaterJob</option>
+  </selection>
+
+
+</object-views>

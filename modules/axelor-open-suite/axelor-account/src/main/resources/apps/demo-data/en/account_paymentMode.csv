@@ -1,0 +1,7 @@
+"importId";"name";"code";"bankJournal.importId";"invoiceLabel";"inOutSelect";"typeSelect";"canSelectInPaymentSession";"daysMarginOnPaySession";"accountingMethodSelect";"accountingTriggerSelect";"generateBankOrder";"generateMoveAutoFromBankOrder";"consoBankOrderLinePerPartner";"orderTypeSelect";"bankOrderExportFolderPath";"bankOrderFileFormat.name";"ipAdditionalOne";"ipAdditionalTwo"
+1;"Pay24";"IN_OTH";13;"Other payment methods";1;8;;;;1;true;;;;;;"Default_IP";"Default_IP"
+2;"O! Money ";"IN_DD";12;"Direct debit";1;8;"true";7;1;1;true;;;;;;"Default_IP";"Default_IP"
+3;"MegaPay";"IN_IPO";9;"IPO";1;8;;;;1;true;;;;;;"Default_IP";"Default_IP"
+4;"Balance";"IN_CSH";5;"Cash";1;8;;;;1;true;;;;;;"Default_IP";"Default_IP"
+5;"Optima24";"IN_CC";7;"Credit card";1;8;;;;1;true;;;;;;"Default_IP";"Default_IP"
+6;"MBank";"IN_CHQ";6;"Cheque";1;8;;;;1;true;;;;;;"Default_IP";"Default_IP"

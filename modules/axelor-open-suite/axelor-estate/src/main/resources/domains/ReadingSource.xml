@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+  <entity name="ReadingSource">
+    <string name="name" column="name" namecolumn="true" translatable="true"/>
+    <string name="link" column="link"/>
+    <one-to-many name="sourceReading" ref="Reading" mappedBy="readingSource"/>
+
+    <track>
+      <field name="name"/>
+      <field name="link"/>
+      <message if="true" on="CREATE">Source created</message>
+    </track>
+  </entity>
+</domain-models>

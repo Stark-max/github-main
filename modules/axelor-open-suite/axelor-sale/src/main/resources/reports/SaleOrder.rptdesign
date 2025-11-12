@@ -1,0 +1,2110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.27" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 4.20.0.v202505111501</property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">144</property>
+    <parameters>
+        <scalar-parameter name="SaleOrderId" id="67">
+            <property name="valueType">static</property>
+            <property name="isRequired">true</property>
+            <property name="dataType">decimal</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="Data Source" id="65">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">org.postgresql.Driver</property>
+            <property name="odaURL">jdbc:postgresql://localhost:5432/databasetest</property>
+            <property name="odaUser">axeloruser</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">cGFzc3dvcmQxMjM=</encrypted-property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="66">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">id</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">id</text-property>
+                    <text-property name="heading">id</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ProductName</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">ProductName</text-property>
+                    <text-property name="heading">ProductName</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">description</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">description</text-property>
+                    <text-property name="heading">description</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">product_type_select</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">product_type_select</text-property>
+                    <text-property name="heading">product_type_select</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">quantity</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">quantity</text-property>
+                    <text-property name="heading">quantity</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">unit_price</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">unit_price</text-property>
+                    <text-property name="heading">unit_price</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">totalDiscountAmount</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">totalDiscountAmount</text-property>
+                    <text-property name="heading">totalDiscountAmount</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">ex_tax_total</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">ex_tax_total</text-property>
+                    <text-property name="heading">ex_tax_total</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">in_tax_total</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">in_tax_total</text-property>
+                    <text-property name="heading">in_tax_total</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CurrencyCode</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CurrencyCode</text-property>
+                    <text-property name="heading">CurrencyCode</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">tax_line</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">tax_line</text-property>
+                    <text-property name="heading">tax_line</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">productPicture</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">productPicture</text-property>
+                    <text-property name="heading">productPicture</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">sequence</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">sequence</text-property>
+                    <text-property name="heading">sequence</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">sale_order_type_select</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">sale_order_type_select</text-property>
+                    <text-property name="heading">sale_order_type_select</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">typeSelect</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">typeSelect</text-property>
+                    <text-property name="heading">typeSelect</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">in_ati</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">in_ati</text-property>
+                    <text-property name="heading">in_ati</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">productCode</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">productCode</text-property>
+                    <text-property name="heading">productCode</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CustomerProductCode</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CustomerProductCode</text-property>
+                    <text-property name="heading">CustomerProductCode</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">CustomerProductName</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">CustomerProductName</text-property>
+                    <text-property name="heading">CustomerProductName</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">EstimatedShippingDate</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">EstimatedShippingDate</text-property>
+                    <text-property name="heading">EstimatedShippingDate</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">price_discounted</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">price_discounted</text-property>
+                    <text-property name="heading">price_discounted</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">showTotal</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">showTotal</text-property>
+                    <text-property name="heading">showTotal</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">hideUnitAmounts</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">hideUnitAmounts</text-property>
+                    <text-property name="heading">hideUnitAmounts</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">UnitCode</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">UnitCode</text-property>
+                    <text-property name="heading">UnitCode</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">packHideUnitAmounts</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">packHideUnitAmounts</text-property>
+                    <text-property name="heading">packHideUnitAmounts</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">Partner name</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">Partner name</text-property>
+                    <text-property name="heading">Partner name</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">param_1</property>
+                    <property name="paramName">SaleOrderId</property>
+                    <property name="nativeName"></property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">id</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">ProductName</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">description</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">product_type_select</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">quantity</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">unit_price</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">totalDiscountAmount</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">ex_tax_total</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">in_tax_total</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">CurrencyCode</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">tax_line</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">productPicture</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">sequence</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">sale_order_type_select</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">typeSelect</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">in_ati</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">productCode</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">CustomerProductCode</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">CustomerProductName</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">EstimatedShippingDate</property>
+                        <property name="dataType">date</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">price_discounted</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">showTotal</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">23</property>
+                        <property name="name">hideUnitAmounts</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">24</property>
+                        <property name="name">UnitCode</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">25</property>
+                        <property name="name">packHideUnitAmounts</property>
+                        <property name="dataType">integer</property>
+                    </structure>
+                    <structure>
+                        <property name="position">26</property>
+                        <property name="name">Partner name</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">Data Source</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">id</property>
+                    <property name="nativeName">id</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">-5</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">ProductName</property>
+                    <property name="nativeName">ProductName</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">description</property>
+                    <property name="nativeName">description</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">product_type_select</property>
+                    <property name="nativeName">product_type_select</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">quantity</property>
+                    <property name="nativeName">quantity</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">unit_price</property>
+                    <property name="nativeName">unit_price</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">totalDiscountAmount</property>
+                    <property name="nativeName">totalDiscountAmount</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">ex_tax_total</property>
+                    <property name="nativeName">ex_tax_total</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">in_tax_total</property>
+                    <property name="nativeName">in_tax_total</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">CurrencyCode</property>
+                    <property name="nativeName">CurrencyCode</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">tax_line</property>
+                    <property name="nativeName">tax_line</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">productPicture</property>
+                    <property name="nativeName">productPicture</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">sequence</property>
+                    <property name="nativeName">sequence</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">sale_order_type_select</property>
+                    <property name="nativeName">sale_order_type_select</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">typeSelect</property>
+                    <property name="nativeName">typeSelect</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">4</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">in_ati</property>
+                    <property name="nativeName">in_ati</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">productCode</property>
+                    <property name="nativeName">productCode</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">CustomerProductCode</property>
+                    <property name="nativeName">CustomerProductCode</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">CustomerProductName</property>
+                    <property name="nativeName">CustomerProductName</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">20</property>
+                    <property name="name">EstimatedShippingDate</property>
+                    <property name="nativeName">EstimatedShippingDate</property>
+                    <property name="dataType">date</property>
+                    <property name="nativeDataType">91</property>
+                </structure>
+                <structure>
+                    <property name="position">21</property>
+                    <property name="name">price_discounted</property>
+                    <property name="nativeName">price_discounted</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+                <structure>
+                    <property name="position">22</property>
+                    <property name="name">showTotal</property>
+                    <property name="nativeName">showTotal</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">23</property>
+                    <property name="name">hideUnitAmounts</property>
+                    <property name="nativeName">hideUnitAmounts</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">24</property>
+                    <property name="name">UnitCode</property>
+                    <property name="nativeName">UnitCode</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">25</property>
+                    <property name="name">packHideUnitAmounts</property>
+                    <property name="nativeName">packHideUnitAmounts</property>
+                    <property name="dataType">integer</property>
+                    <property name="nativeDataType">-7</property>
+                </structure>
+                <structure>
+                    <property name="position">26</property>
+                    <property name="name">Partner name</property>
+                    <property name="nativeName">Partner name</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[WITH SOL AS (
+    SELECT
+        SaleOrder.id as SaleOrderId,
+        SOLine.id,
+        SOLine.product_name as "ProductName",
+        ProductCategory.name as product_category_name,
+        SOLine.description,
+        Product.product_type_select,
+        Partner.name as "Partner name",
+        SOLine.qty as "quantity",
+        (CASE WHEN SaleOrder.in_ati
+            THEN SOLine.in_tax_price
+            ELSE SOLine.price END) as "unit_price",
+        (SOLine.price_discounted
+            - (CASE WHEN SaleOrder.in_ati
+            THEN SOLine.in_tax_price
+            ELSE SOLine.price END)) * SOLine.qty as "totalDiscountAmount",
+        SOLine.ex_tax_total,
+        SOLine.in_tax_total,
+        Currency.code as "CurrencyCode",
+        TaxLine.value as "tax_line",
+        MetaFile.file_path as "productPicture",
+        SOLine.sequence,
+        SOLine.type_select as "typeSelect",
+        SaleOrder.in_ati,
+        Product.code as "productCode",
+        ProductCategory.code as product_category_code,
+        SaleOrder.sale_order_type_select,
+        CustomerCatalog.product_customer_code as "CustomerProductCode",
+        CustomerCatalog.product_customer_name as "CustomerProductName",
+        SOLine.estimated_shipping_date as "EstimatedShippingDate",
+        SOLine.price_discounted as "price_discounted",
+        SOLine.is_show_total as "showTotal",
+        SOLine.is_hide_unit_amounts as "hideUnitAmounts",
+        Unit.label_to_printing as "UnitCode",
+        (SELECT is_hide_unit_amounts from sale_sale_order_line as SOL
+         WHERE SOL.sale_order = SOLine.sale_order 
+           AND SOL.type_select IN (2, 3) 
+           AND SOL.sequence > SOLine.sequence 
+         ORDER BY SOL.sequence 
+         LIMIT 1) as "packHideUnitAmounts"
+    FROM sale_sale_order as SaleOrder
+    LEFT OUTER JOIN sale_sale_order_line as SOLine on (SOLine.sale_order = SaleOrder.id)
+    LEFT OUTER JOIN base_product as Product on (SOLine.product = Product.id)
+    LEFT OUTER JOIN base_product_category as ProductCategory on (Product.product_category = ProductCategory.id)
+    LEFT OUTER JOIN base_unit as Unit on (SOLine.unit = Unit.id)
+    LEFT OUTER JOIN base_currency as Currency on (SaleOrder.currency = Currency.id)
+    LEFT OUTER JOIN account_tax_line as TaxLine on (SOLine.tax_line = TaxLine.id)
+    LEFT OUTER JOIN sale_customer_catalog as CustomerCatalog on (CustomerCatalog.product = Product.id and CustomerCatalog.customer_partner = SaleOrder.client_partner)
+    LEFT OUTER JOIN meta_file as MetaFile on (MetaFile.id = Product.picture)
+    LEFT OUTER JOIN base_partner as Partner on (SaleOrder.client_partner = Partner.id)
+    WHERE SaleOrder.id = ?
+)
+
+SELECT
+    SOL.id,
+    SOL."ProductName",
+    SOL.description,
+    SOL.product_type_select,
+    SOL."quantity",
+    SOL."unit_price",
+    SOL."totalDiscountAmount",
+    SOL.ex_tax_total,
+    SOL.in_tax_total,
+    SOL."CurrencyCode",
+    SOL."tax_line",
+    SOL."productPicture",
+    SOL.sequence,
+    SOL.sale_order_type_select,
+    SOL."typeSelect",
+    SOL.in_ati,
+    SOL."productCode",
+    SOL."CustomerProductCode",
+    SOL."CustomerProductName",
+    SOL."EstimatedShippingDate",
+    SOL."price_discounted",
+    SOL."showTotal",
+    SOL."hideUnitAmounts",
+    SOL."UnitCode",
+    SOL."packHideUnitAmounts",
+    SOL."Partner name"
+FROM SOL
+LEFT JOIN studio_app_base AppBase ON (AppBase.id = (SELECT max(id) FROM studio_app_base))
+LEFT JOIN sale_sale_order SaleOrder ON (SOL.SaleOrderId = SaleOrder.id)
+WHERE AppBase.is_regroup_products_on_printings IS NULL 
+   OR AppBase.is_regroup_products_on_printings IS FALSE
+   OR SaleOrder.group_products_on_printings IS NULL 
+   OR SaleOrder.group_products_on_printings IS FALSE
+   OR ( (AppBase.regroup_products_type_select NOT LIKE '%products%' AND SOL.product_type_select = 'storable')
+       OR (AppBase.regroup_products_type_select NOT LIKE '%services%' AND SOL.product_type_select = 'service'))
+
+UNION
+
+SELECT
+    MIN(SOL.id) as id,
+    SOL.product_category_name as "ProductName",
+    NULL as description,
+    SOL.product_type_select,
+    SUM(SOL."quantity") as "quantity",
+    CASE WHEN SUM(SOL."quantity") != 0
+        THEN (SUM(SOL."unit_price" * SOL."quantity") / SUM(SOL."quantity"))
+        ELSE 0 END as "unit_price",
+    SUM(SOL."totalDiscountAmount") as "totalDiscountAmount",
+    SUM(SOL.ex_tax_total) as ex_tax_total,
+    SUM(SOL.in_tax_total) as in_tax_total,
+    SOL."CurrencyCode",
+    NULL as "tax_line",
+    NULL as "productPicture",
+    MIN(SOL.sequence) as sequence,
+    NULL as sale_order_type_select,
+    MIN(SOL."typeSelect") as "typeSelect",
+    BOOL_AND(SOL.in_ati) as in_ati,
+    SOL.product_category_code as "productCode",
+    NULL as "CustomerProductCode",
+    NULL as "CustomerProductName",
+    MAX(SOL."EstimatedShippingDate") as "EstimatedShippingDate",
+    SUM(SOL."price_discounted") as "price_discounted",
+    BOOL_AND(SOL."showTotal") as "showTotal",
+    BOOL_OR(SOL."hideUnitAmounts") as "hideUnitAmounts",
+    SOL."UnitCode",
+    BOOL_AND(SOL."packHideUnitAmounts") as "packHideUnitAmounts",
+    MIN(SOL."Partner name") as "Partner name"
+FROM SOL
+LEFT JOIN studio_app_base AppBase ON (AppBase.id = (SELECT max(id) FROM studio_app_base))
+LEFT JOIN sale_sale_order SaleOrder ON (SOL.SaleOrderId = SaleOrder.id)
+WHERE AppBase.is_regroup_products_on_printings IS TRUE 
+  AND SaleOrder.group_products_on_printings IS TRUE
+  AND AppBase.regroup_products_level_select = 'category'
+  AND ((AppBase.regroup_products_type_select LIKE '%products%' AND SOL.product_type_select = 'storable')
+       OR (AppBase.regroup_products_type_select LIKE '%services%' AND SOL.product_type_select = 'service'))
+GROUP BY 
+    product_category_name, 
+    product_category_code, 
+    product_type_select, 
+    "UnitCode", 
+    "CurrencyCode"
+
+UNION
+
+SELECT
+    MIN(SOL.id) as id,
+    CASE WHEN (SOL.product_type_select LIKE 'storable')
+        THEN AppBase.regroup_products_label_products
+        ELSE AppBase.regroup_products_label_services 
+    END as "ProductName",
+    NULL as description,
+    SOL.product_type_select,
+    SUM(SOL."quantity") as "quantity",
+    CASE WHEN SUM(SOL."quantity") != 0
+        THEN (SUM(SOL."unit_price" * SOL."quantity") / SUM(SOL."quantity"))
+        ELSE 0 END as "unit_price",
+    SUM(SOL."totalDiscountAmount") as "totalDiscountAmount",
+    SUM(SOL.ex_tax_total) as ex_tax_total,
+    SUM(SOL.in_tax_total) as in_tax_total,
+    SOL."CurrencyCode",
+    NULL as "tax_line",
+    NULL as "productPicture",
+    MIN(SOL.sequence) as sequence,
+    NULL as sale_order_type_select,
+    MIN(SOL."typeSelect") as "typeSelect",
+    BOOL_AND(SOL.in_ati) as in_ati,
+    NULL as "productCode",
+    NULL as "CustomerProductCode",
+    NULL as "CustomerProductName",
+    MAX(SOL."EstimatedShippingDate") as "EstimatedShippingDate",
+    SUM(SOL."price_discounted") as "price_discounted",
+    BOOL_AND(SOL."showTotal") as "showTotal",
+    BOOL_OR(SOL."hideUnitAmounts") as "hideUnitAmounts",
+    SOL."UnitCode",
+    BOOL_AND(SOL."packHideUnitAmounts") as "packHideUnitAmounts",
+    MIN(SOL."Partner name") as "Partner name"
+FROM SOL
+LEFT JOIN studio_app_base AppBase ON (AppBase.id = (SELECT max(id) FROM studio_app_base))
+LEFT JOIN sale_sale_order SaleOrder ON (SOL.SaleOrderId = SaleOrder.id)
+WHERE AppBase.is_regroup_products_on_printings IS TRUE 
+  AND SaleOrder.group_products_on_printings IS TRUE
+  AND AppBase.regroup_products_level_select = 'global'
+  AND ((AppBase.regroup_products_type_select LIKE '%products%' AND SOL.product_type_select = 'storable')
+       OR (AppBase.regroup_products_type_select LIKE '%services%' AND SOL.product_type_select = 'service'))
+GROUP BY 
+    AppBase.regroup_products_label_products, 
+    AppBase.regroup_products_label_services, 
+    SOL.product_type_select, 
+    SOL."UnitCode", 
+    SOL."CurrencyCode";
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>id</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-5</design:nativeDataTypeCode>
+            <design:precision>19</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>id</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>id</design:label>
+            <design:formattingHints>
+              <design:displaySize>20</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>ProductName</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>ProductName</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ProductName</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>description</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2147483647</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>description</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>description</design:label>
+            <design:formattingHints>
+              <design:displaySize>2147483647</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>product_type_select</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>product_type_select</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>product_type_select</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>quantity</design:name>
+              <design:position>5</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>quantity</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>quantity</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>unit_price</design:name>
+              <design:position>6</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>unit_price</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>unit_price</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>totalDiscountAmount</design:name>
+              <design:position>7</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>totalDiscountAmount</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>totalDiscountAmount</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>ex_tax_total</design:name>
+              <design:position>8</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>ex_tax_total</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>ex_tax_total</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>in_tax_total</design:name>
+              <design:position>9</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>in_tax_total</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>in_tax_total</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CurrencyCode</design:name>
+              <design:position>10</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>CurrencyCode</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CurrencyCode</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>tax_line</design:name>
+              <design:position>11</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>tax_line</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>tax_line</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>productPicture</design:name>
+              <design:position>12</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2147483647</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>productPicture</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>productPicture</design:label>
+            <design:formattingHints>
+              <design:displaySize>2147483647</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>sequence</design:name>
+              <design:position>13</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>sequence</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>sequence</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>sale_order_type_select</design:name>
+              <design:position>14</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>sale_order_type_select</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>sale_order_type_select</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>typeSelect</design:name>
+              <design:position>15</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>4</design:nativeDataTypeCode>
+            <design:precision>10</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>typeSelect</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>typeSelect</design:label>
+            <design:formattingHints>
+              <design:displaySize>11</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>in_ati</design:name>
+              <design:position>16</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-7</design:nativeDataTypeCode>
+            <design:precision>1</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>in_ati</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>in_ati</design:label>
+            <design:formattingHints>
+              <design:displaySize>1</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>productCode</design:name>
+              <design:position>17</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2147483647</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>productCode</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>productCode</design:label>
+            <design:formattingHints>
+              <design:displaySize>2147483647</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CustomerProductCode</design:name>
+              <design:position>18</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2147483647</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>CustomerProductCode</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CustomerProductCode</design:label>
+            <design:formattingHints>
+              <design:displaySize>2147483647</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>CustomerProductName</design:name>
+              <design:position>19</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>2147483647</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>CustomerProductName</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>CustomerProductName</design:label>
+            <design:formattingHints>
+              <design:displaySize>2147483647</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>EstimatedShippingDate</design:name>
+              <design:position>20</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>91</design:nativeDataTypeCode>
+            <design:precision>13</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>EstimatedShippingDate</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>EstimatedShippingDate</design:label>
+            <design:formattingHints>
+              <design:displaySize>13</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>price_discounted</design:name>
+              <design:position>21</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>price_discounted</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>price_discounted</design:label>
+            <design:formattingHints>
+              <design:displaySize>131089</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>showTotal</design:name>
+              <design:position>22</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-7</design:nativeDataTypeCode>
+            <design:precision>1</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>showTotal</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>showTotal</design:label>
+            <design:formattingHints>
+              <design:displaySize>1</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>hideUnitAmounts</design:name>
+              <design:position>23</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-7</design:nativeDataTypeCode>
+            <design:precision>1</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>hideUnitAmounts</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>hideUnitAmounts</design:label>
+            <design:formattingHints>
+              <design:displaySize>1</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>UnitCode</design:name>
+              <design:position>24</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>255</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>UnitCode</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>UnitCode</design:label>
+            <design:formattingHints>
+              <design:displaySize>255</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>packHideUnitAmounts</design:name>
+              <design:position>25</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>-7</design:nativeDataTypeCode>
+            <design:precision>1</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Unknown</design:nullability>
+            <design:uiHints>
+              <design:displayName>packHideUnitAmounts</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>packHideUnitAmounts</design:label>
+            <design:formattingHints>
+              <design:displaySize>1</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="headerHeight">0in</property>
+            <property name="footerHeight">1in</property>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <grid id="4">
+            <property name="height">6.486111111111111in</property>
+            <column id="5"/>
+            <row id="6">
+                <property name="height">6.486111111111111in</property>
+                <cell id="7">
+                    <grid id="8">
+                        <property name="height">1.5486111111111112in</property>
+                        <property name="width">7.902777777777778in</property>
+                        <column id="9">
+                            <property name="width">2.3055555555555554in</property>
+                        </column>
+                        <column id="10">
+                            <property name="width">2.9652777777777777in</property>
+                        </column>
+                        <column id="11">
+                            <property name="width">2.6319444444444446in</property>
+                        </column>
+                        <row id="12">
+                            <property name="height">1.5486111111111112in</property>
+                            <cell id="13">
+                                <image id="64">
+                                    <property name="height">1.4583333333333333in</property>
+                                    <property name="width">2.25in</property>
+                                    <property name="source">embed</property>
+                                    <property name="imageName">toiart_design1.png</property>
+                                </image>
+                            </cell>
+                            <cell id="14">
+                                <property name="diagonalStyle">none</property>
+                                <property name="antidiagonalStyle">none</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderLeftStyle">solid</property>
+                                <property name="borderLeftWidth">1px</property>
+                                <property name="borderRightStyle">solid</property>
+                                <property name="borderRightWidth">1px</property>
+                                <property name="borderTopStyle">none</property>
+                                <text id="68">
+                                    <property name="fontFamily">"Times New Roman"</property>
+                                    <property name="marginLeft">10pt</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[
+
+Кыргызская Республика г. Бишкек
+ул. Боконбаева 103 / бул. Эркиндик
+ОсОО «Тойарт» 
+моб.: +996 (554) 33 33 17
+e-mail: toiart@mail.ru]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="15">
+                                <text id="69">
+                                    <property name="fontFamily">"Times New Roman"</property>
+                                    <property name="marginLeft">10pt</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[
+
+Kyrgyzstan Bishkek
+103 Bokonbaev str. / Erkindik ave.
+Toiart LLC. « »
+cell.: +996 (554) 33 33 17
+e-mail: toiart@mail.ru]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                    <grid id="85">
+                        <property name="height">0.3402777777777778in</property>
+                        <property name="width">7.916666666666667in</property>
+                        <column id="86">
+                            <property name="width">6.923611111111111in</property>
+                        </column>
+                        <column id="87">
+                            <property name="width">0.9930555555555556in</property>
+                        </column>
+                        <row id="88">
+                            <property name="height">0.3402777777777778in</property>
+                            <cell id="89">
+                                <grid id="97">
+                                    <property name="height">0.4305555555555556in</property>
+                                    <property name="width">7.875in</property>
+                                    <column id="98">
+                                        <property name="width">2.5625in</property>
+                                    </column>
+                                    <column id="99">
+                                        <property name="width">5.3125in</property>
+                                    </column>
+                                    <row id="103">
+                                        <property name="height">0.4305555555555556in</property>
+                                        <cell id="104">
+                                            <property name="backgroundColor">#65B32E</property>
+                                            <text id="84">
+                                                <property name="backgroundColor">#65B32E</property>
+                                                <property name="fontFamily">"Arial"</property>
+                                                <property name="fontSize">12pt</property>
+                                                <property name="color">#FFFFFF</property>
+                                                <property name="borderBottomColor">#65B32E</property>
+                                                <property name="borderBottomStyle">solid</property>
+                                                <property name="borderBottomWidth">medium</property>
+                                                <property name="borderLeftColor">#65B32E</property>
+                                                <property name="borderLeftStyle">solid</property>
+                                                <property name="borderLeftWidth">medium</property>
+                                                <property name="borderRightColor">#65B32E</property>
+                                                <property name="borderRightStyle">solid</property>
+                                                <property name="borderRightWidth">medium</property>
+                                                <property name="borderTopColor">#65B32E</property>
+                                                <property name="borderTopStyle">solid</property>
+                                                <property name="borderTopWidth">medium</property>
+                                                <property name="contentType">auto</property>
+                                                <text-property name="content"><![CDATA[Коммерчекое предложение для]]></text-property>
+                                            </text>
+                                        </cell>
+                                        <cell id="105">
+                                            <property name="backgroundColor">#65B32E</property>
+                                            <property name="borderLeftColor">#65B32E</property>
+                                            <property name="borderLeftStyle">solid</property>
+                                            <property name="borderLeftWidth">medium</property>
+                                            <property name="borderRightColor">#65B32E</property>
+                                            <property name="borderRightStyle">solid</property>
+                                            <property name="borderRightWidth">medium</property>
+                                            <property name="paddingRight">0pt</property>
+                                            <data id="110">
+                                                <property name="fontFamily">"Arial"</property>
+                                                <property name="fontSize">12pt</property>
+                                                <property name="color">#FFFFFF</property>
+                                                <property name="paddingTop">2pt</property>
+                                                <property name="dataSet">Data Set</property>
+                                                <list-property name="boundDataColumns">
+                                                    <structure>
+                                                        <property name="name">Partner name</property>
+                                                        <text-property name="displayName">Partner name</text-property>
+                                                        <expression name="expression" type="javascript">dataSetRow["Partner name"]</expression>
+                                                        <property name="dataType">string</property>
+                                                        <property name="allowExport">true</property>
+                                                    </structure>
+                                                </list-property>
+                                                <property name="resultSetColumn">Partner name</property>
+                                            </data>
+                                        </cell>
+                                    </row>
+                                </grid>
+                            </cell>
+                            <cell id="90">
+                                <property name="backgroundColor">#FFFFFF</property>
+                            </cell>
+                        </row>
+                    </grid>
+                    <grid id="70">
+                        <property name="height">0.7361111111111112in</property>
+                        <property name="width">7.902777777777778in</property>
+                        <column id="71">
+                            <property name="width">3.4027777777777777in</property>
+                        </column>
+                        <column id="72">
+                            <property name="width">1.9513888888888888in</property>
+                        </column>
+                        <column id="73">
+                            <property name="width">2.548611111111111in</property>
+                        </column>
+                        <row id="74">
+                            <property name="height">0.7361111111111112in</property>
+                            <cell id="75">
+                                <property name="backgroundColor">#FFFFFF</property>
+                                <text id="122">
+                                    <property name="fontFamily">"Arial"</property>
+                                    <property name="fontSize">11pt</property>
+                                    <property name="contentType">html</property>
+                                    <text-property name="content"><![CDATA[<value-of>(new Date()).toLocaleDateString()</value-of>
+]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="76">
+                                <property name="backgroundColor">#FFFFFF</property>
+                            </cell>
+                            <cell id="77"/>
+                        </row>
+                    </grid>
+                    <grid id="22">
+                        <property name="height">0.3125in</property>
+                        <property name="width">3.0625in</property>
+                        <column id="23">
+                            <property name="width">3.0625in</property>
+                        </column>
+                        <row id="24">
+                            <property name="height">0.3125in</property>
+                            <cell id="25"/>
+                        </row>
+                    </grid>
+                    <table id="26">
+                        <property name="width">7.902777777777778in</property>
+                        <property name="dataSet">Data Set</property>
+                        <list-property name="boundDataColumns">
+                            <structure>
+                                <property name="name">ProductName</property>
+                                <text-property name="displayName">ProductName</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["ProductName"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">quantity</property>
+                                <text-property name="displayName">quantity</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["quantity"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">unit_price</property>
+                                <text-property name="displayName">unit_price</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["unit_price"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">showTotal</property>
+                                <text-property name="displayName">showTotal</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["showTotal"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                            <structure>
+                                <property name="name">in_tax_total</property>
+                                <text-property name="displayName">in_tax_total</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["in_tax_total"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">ex_tax_total</property>
+                                <text-property name="displayName">ex_tax_total</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["ex_tax_total"]</expression>
+                                <property name="dataType">decimal</property>
+                            </structure>
+                            <structure>
+                                <property name="name">description</property>
+                                <text-property name="displayName">description</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["description"]</expression>
+                                <property name="dataType">string</property>
+                            </structure>
+                            <structure>
+                                <property name="name">in_ati</property>
+                                <text-property name="displayName">in_ati</text-property>
+                                <expression name="expression" type="javascript">dataSetRow["in_ati"]</expression>
+                                <property name="dataType">integer</property>
+                            </structure>
+                        </list-property>
+                        <column id="52">
+                            <property name="width">3.7569444444444446in</property>
+                        </column>
+                        <column id="53">
+                            <property name="width">1.1666666666666667in</property>
+                        </column>
+                        <column id="54">
+                            <property name="width">1.5in</property>
+                        </column>
+                        <column id="55">
+                            <property name="width">1.4791666666666667in</property>
+                        </column>
+                        <header>
+                            <row id="27">
+                                <property name="backgroundColor">#65B32E</property>
+                                <property name="height">0.3055555555555556in</property>
+                                <cell id="28">
+                                    <text id="112">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="fontSize">11pt</property>
+                                        <property name="fontWeight">normal</property>
+                                        <property name="color">#FFFFFF</property>
+                                        <property name="paddingTop">3pt</property>
+                                        <property name="textAlign">left</property>
+                                        <property name="contentType">auto</property>
+                                        <text-property name="content"><![CDATA[ Наименование]]></text-property>
+                                    </text>
+                                </cell>
+                                <cell id="29">
+                                    <text id="113">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="fontSize">11pt</property>
+                                        <property name="fontWeight">normal</property>
+                                        <property name="color">#FFFFFF</property>
+                                        <property name="paddingTop">3pt</property>
+                                        <property name="textAlign">center</property>
+                                        <property name="contentType">auto</property>
+                                        <text-property name="content"><![CDATA[Количество]]></text-property>
+                                    </text>
+                                </cell>
+                                <cell id="30">
+                                    <text id="114">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="fontSize">11pt</property>
+                                        <property name="fontWeight">normal</property>
+                                        <property name="color">#FFFFFF</property>
+                                        <property name="paddingTop">3pt</property>
+                                        <property name="contentType">auto</property>
+                                        <text-property name="content"><![CDATA[ Цена/шт]]></text-property>
+                                    </text>
+                                </cell>
+                                <cell id="31">
+                                    <text id="115">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="fontSize">11pt</property>
+                                        <property name="fontWeight">normal</property>
+                                        <property name="color">#FFFFFF</property>
+                                        <property name="paddingTop">3pt</property>
+                                        <property name="contentType">auto</property>
+                                        <text-property name="content"><![CDATA[ Сумма]]></text-property>
+                                    </text>
+                                </cell>
+                            </row>
+                        </header>
+                        <detail>
+                            <row id="32">
+                                <property name="height">0.2847222222222222in</property>
+                                <cell id="33">
+                                    <data id="117">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="textAlign">left</property>
+                                        <property name="resultSetColumn">ProductName</property>
+                                    </data>
+                                </cell>
+                                <cell id="34">
+                                    <data id="118">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="textAlign">center</property>
+                                        <property name="resultSetColumn">quantity</property>
+                                    </data>
+                                </cell>
+                                <cell id="35">
+                                    <data id="119">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="textAlign">center</property>
+                                        <property name="resultSetColumn">unit_price</property>
+                                    </data>
+                                </cell>
+                                <cell id="36">
+                                    <data id="123">
+                                        <property name="fontFamily">"Arial"</property>
+                                        <property name="textAlign">center</property>
+                                        <property name="resultSetColumn">ex_tax_total</property>
+                                    </data>
+                                </cell>
+                            </row>
+                        </detail>
+                        <footer>
+                            <row id="47">
+                                <property name="backgroundColor">#65B32E</property>
+                                <property name="height">0.4027777777777778in</property>
+                                <cell id="48">
+                                    <text id="116">
+                                        <property name="fontFamily">"Arial Narrow"</property>
+                                        <property name="fontSize">15pt</property>
+                                        <property name="fontWeight">bold</property>
+                                        <property name="marginTop">2pt</property>
+                                        <property name="contentType">auto</property>
+                                        <text-property name="content"><![CDATA[Итого:]]></text-property>
+                                    </text>
+                                </cell>
+                                <cell id="49"/>
+                                <cell id="50"/>
+                                <cell id="51">
+                                    <data id="135">
+                                        <property name="resultSetColumn">showTotal</property>
+                                    </data>
+                                </cell>
+                            </row>
+                        </footer>
+                    </table>
+                    <grid id="56">
+                        <property name="height">1.9236111111111112in</property>
+                        <property name="width">7.902777777777778in</property>
+                        <column id="57">
+                            <property name="width">2.388888888888889in</property>
+                        </column>
+                        <column id="58">
+                            <property name="width">3.0347222222222223in</property>
+                        </column>
+                        <column id="59">
+                            <property name="width">2.4791666666666665in</property>
+                        </column>
+                        <row id="60">
+                            <property name="height">1.9236111111111112in</property>
+                            <cell id="61"/>
+                            <cell id="62">
+                                <text id="129">
+                                    <property name="fontFamily">"Times New Roman"</property>
+                                    <property name="fontWeight">normal</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[
+Менеджер]]></text-property>
+                                </text>
+                            </cell>
+                            <cell id="63"/>
+                        </row>
+                    </grid>
+                    <grid id="130">
+                        <column id="131"/>
+                        <row id="132">
+                            <cell id="133">
+                                <text id="134">
+                                    <property name="fontFamily">"Times New Roman"</property>
+                                    <property name="fontSize">9pt</property>
+                                    <property name="paddingLeft">3pt</property>
+                                    <property name="contentType">auto</property>
+                                    <text-property name="content"><![CDATA[Данное коммерческое предложение действительно в течение 7 календарных дней с момента его получения. После истечения указанного срока цены, условия и сроки поставки могут быть пересмотрены.]]></text-property>
+                                </text>
+                            </cell>
+                        </row>
+                    </grid>
+                </cell>
+            </row>
+        </grid>
+    </body>
+    <list-property name="images">
+        <structure>
+            <property name="name">toiart_design1.png</property>
+            <property name="type">image/png</property>
+            <property name="data">
+                iVBORw0KGgoAAAANSUhEUgAAAYYAAAD9CAYAAAC4EtBTAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+                YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNr
+                ZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4
+                bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9y
+                Zy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVp
+                ZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9u
+                cy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9u
+                PjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cn
+                Pz4slJgLAABP0ElEQVR4Xu3de5wU1Zk//k9XdVXfu2eGm6CDMYGozBiMRoyTBCSrUYSNJDGCuptdIbL5
+                Jl5w1RjNRn+ajYlJvLtrFhVjdiPoBsUYLxG/2Yhx/ArRZAgYUFzAEQaGoWe6u6q77vX7oy901/Sluvoy
+                t+f9es2LmXN6LvRM11PnOec8x2WapglCCCEkg7E2EEIImdgoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBS
+                gAIDIYSQAhQYCCGEFKDAQAghpAAFBkIIIQUoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBSgAIDIYSQAhQY
+                CCGEFKDAQAghpAAFBkIIIQUoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBSgAIDIYSQAhQYCCGEFKDAQAgh
+                pAAFBkIIIQUoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBSgAIDIYSQAi7TNE1rIyETma7rMAwdhm7AMAzA
+                NJF9mZimCdM0Mv8efQMAl8tleWPgcrkK+xgGDMuAYViwLFvwfQkZLSgwkAnJNNIXfV3X0v9qmWBgGGAY
+                BgzDgGXdwLCLvfVCnw4AANIBwygMFsMCiGnmvqf1ezFs5l+GgYuhwTwZORQYyISg6zp0TYOmqlBVFYCZ
+                dzFmc3fwLuboXX6jmaYJ0zByIxRdT49SdF0D4ALHcXBzHFi3m0YXpKkoMJBxyTAMaKoKTVOhqSoAwM1x
+                cLvTF1tmlN+Rl/z5M/+H0f7zk7GNAgMZN1RFgaapUBUVpmmCy9xtcxwHZozfcRu6DlVVoWsaVFWFy5Ue
+                UXA8DzfHWR9OSE0oMJAxTdc0KIoMRZbBsCx43pNOv4zxQFCJruvQVBWKIsM0DHA8D573gHW7rQ8lpGoU
+                GMiYk717VmQZgAmO94DjufRk8QSk6xpURYWqyAAA3uMBx/FjfpRERg4FBjJmKLKcSxdxvAe8h4fbTWmU
+                fJqmQpEVqIoMt9udeZ481ocRUhYFBjKqmaYJWZKgyFJmvoCnC51NiixDVRXomgbe44XH623aiisytlFg
+                IKOSYRhQZAmyJIHjeXg8XsqfO6RrGmRZgqoo8Hi94D1eWtVEyqLAQEYVwzAgSynIkgTe44XX66VceZ0Y
+                ug4pM/ryeL3weH0UIEhRFBjIqKDrem6E4PH64PHSXW2jpIOvBFlK5UYQ430VF6kOBQYyokzThJRKQpHl
+                9AjB56M8eJOkn/sUFFkC7/HA6/PTc08ACgxkJCmyjFRSpIvSCMsPzj5/gCb3CQUG0nyapkJKpQAAPp+f
+                JpVHCU1VIUnp34vX56OlwBMYBQbSNPmpi9F+Z5otbqdpWrq4XaZyKmDCMM1MFVUDyOTsTdOEy+XKzYu4
+                XAxcjAuMywUgXYWVcbnAsG64M0XxRusciixJkFJJSu1NYBQYSFMosgwplQLHc6MqbWQYBlRFSVdf1XXo
+                ejoQmABYhs1dxF0MA8ZSZpvJvJ8twW3mymsbMIz0yypbijsdTPKCjaHDBYBl01VdWTb9fTieHxUBI5te
+                UhUVXp9vVAdxUn8UGEhDGYaBVFKEaRjw+vwjXvDNMAwoigJVVaCqKkzDBMdl7uCbfDefPg8iHSiMTEBS
+                VQ0uJlMgj+PBj3Cg0FQVUioJF8PA5w+M6M9CmocCA2kYTVWRFAVwvAc+v9/a3RSmaUJR5HQtITU9MuB4
+                PnfRdY/C+Q1N044GL0VJjyQ4HhzPgec9IzLaSiWTUBUZ/kBwxIM7aTwKDKQhpFQSsiTBHwyC43hrd8Mp
+                sgwpsy8iXVQufQfOjcGLmqqmg1q2cKDH64XX4216ekdVFCRFIf39fSMT6ElzUGAgdWWaJpKiAABNTz2o
+                qgo5EwxYlk3v7h1n5R8Mw8j9H3Vdz/0fmxXwDMNAShQBF+APBEdk9EIajwIDqRtVVZASj+5LaAZd1yHL
+                EqRUCi6XK3ehnAg7ebP/d1mSYJqA19e8/3tu30MgMCIjQtJYFBhIXRy9UASbcveqaRpSmXSV1+dr6l3z
+                aJQdLUmpdJkLn8/f8PmTkbgRIM1BgYHUTBQSME0T/kCw4WmbbEBQZBk+nx8+/+hZ+joamKaJVDKJVCoJ
+                PjPp38gAYRgGkqIAl8uFQDBk7SZjFAUG4phpmhCFBFiGhS8QsHbXlaoqSCVTUFUFPr8fvlG0F2I0yg8Q
+                HMfB5/c3NOWTEkUYhg5/MES/l3GAAgNxxDAMJIUE3G4O3gYuRdVUFaIoQNcN+Pw++JqYstB1Pb1sVFGg
+                ahoMXc9tVDOyb3kfMwyT2wjHMEzBxyzLws1x4DkOHM83ZR4gK5VKIpVMgWUZBILBhpW6SCWT0DUV/mCo
+                4SNH0lgUGEjVdF1DUhDAezzweH3W7rrIrm6SJAmBQBBeX2O+D7K7fCUJcuboUEVVoakqXK7MRjM+vczV
+                nd0BnbnYIy8AMAxzNFgYBmCmdzsbhgHTMKBlzqlOH02a3szGZ78ux8HrTZ890ci7bSmVgigK8Hp98AcC
+                Dfle2ZIngVC4qcGP1BcFBlIVTVUhCgl4/X54PF5rd11IUgpJUQTH8wg0aN5CkqT0WyoFKbPXAQBCoVDu
+                rr4R3zcrW4pDUVUk4nEAgKIo6QDh88HnTR/FWW+GYUAUBSiyjEAwBG8Dvke21lIgFGrY6IQ0FgUGYpuq
+                KhATCfgDwYZsrtI0DaIowDQMBOq8Mc4wDIiCgGQyCUmSwHFcevVO5kLcyCBgl2EY6UCVqSulqiq8Xi/8
+                fj8CwfoGSFVVIApHJ43rPUGtKgpEIYFAKFTX3yNpDgoMxJbs2QmBYKghJRFEQUAqlUQgEKxr+YxUMglB
+                FCEKAnx+P4LBILze5qz1r5WeOYpTFEUkRRGBYBDBYBC+OqbVUskkRFGAz5cOPvWUHV2O9kq6ZDgKDKQi
+                VVWQFAT4/QFwdX6Ba5oGIZHITIzWZ9JSURQIggBREMC63QgGAgiG6vO1R4phGBAEAUIiAV3Xc0GC52u/
+                G0+PphLQdQOhUKiu52OosoxkUhyx0ijEGQoMpCxNUyHE4wiGwnUfKUipFBKJOEKhcF0ml1PJJOLxOBRV
+                RTAQQKBOF87RRpHl3CiI43lEIpG6jCJSySQEIVG330eWpqoQEo35GyKNQYGBlKTrOoR4DP5AEFydL7BC
+                Ig5VVREMhWvesZwURcTjcei6jnAkglBo4my0SsTjiMfjYFgWkXAY/hr3k2iqikQiDo7jEazj85hNRQbD
+                YbBs/UYkpDEoMJCiDMOAEI/B4/XVdXVMOnUUB8u6EQzVthkqKYqIxWIwTRPhSATBOufIxxJBEBCPxQCX
+                C5FwuKb5AtM0ISQS0DQNoXC4bhPTsixBkdJLWcdyWm8ioMBAhjFNE2IiDjfH1zWlkEolISRqT1VIkoTB
+                aBSmaSLS0oJAjXfJ44koiukAAaCltbWmFFM21RcMhWv6OvlkKQVVURAIhWu6KSCNRYGBDCMm4mBYd11X
+                B4miAFmSEI5EHK9tNwwD0WgUqWQSrW1tE3qEUIkgCBiMRuH3+9Ha1ub4Dl3TVMRjsdymuHqQkklouoZg
+                KGztIqMEBQZSQBQSYFxMXWsfCUICmqoiHGlxfIFKJBIYjEYRCAbR1toKl8OvY1d/fz92bN+OPXv34v3d
+                uyGKIvr6+qBpGjRdR9+BA9ZPwdSpU+HJrNpqb2+Hx+vFxz72McyeNQuzZs9Ge3u79VMayjRNDEajEAQB
+                ra2tCIWdXYgNw0A8FoObcyNYp0J5KVGEYRpUeG+UosBAcqRUEppW3zu5RDwOwzAQjkQcpQ5kWU6njQC0
+                trY2ZKfu7t270f3663j77bexc+dO7Nm7N5eOqadAIIBZs2bhpJNOwmmnnYauz3wGs2bNsj6s7rKpN5fL
+                hda2tlzwqoZpmojHY2BcjOMAYyUk4nC73VSyexSiwECAvNr6wXDE8V19PtM0kYinJ0PD4Yi125ZYLIbB
+                aBRtkyYhXKeLEQD09PSg589/Rk9PD7Zt24bt27dbH9I0J510EubOnYu5p56a/nfu3IZtvovH44geOYK2
+                tjaEI85+J4l4erI/FHYW6PNlFzjQYT+jDwUGkr6Ix4bq9gI1DAOx2BB4jne0OsY0TQwMDEDTNEyePLnm
+                5awA8Kc//QmbX30Vr776Kt544w1r96hxxrx5mD9/PhbMn48z5s2zdtdMVVUMDAyAZVlMmTLF0cVdSCSg
+                aioiNaQGs1RVRUoUEIq0OPpZSGNQYCDpMxVYti5DesMwEBsahMfrhd9f/TyFLEk4fPgw/H4/2iZNsnZX
+                5YMPPsgFg82bNyOeKVY3Fni9XixYsACfmz8fCxYsqHvK6ciRI0glk5g8ZYqj9FwyKUKWJERaWmsODlIq
+                mdnNTfMNowUFhglOSiWhazoCddrMNDQ4CI7nEAhUP1KIx2KIRqOYPHlyTZur9uzZg3978EFs3LgRoiha
+                u8ccj8eDRYsW4VtXXonOzk5rt2NCIoGBgQHHqSVRFKAqKlpaW61dVavnzQmpHQWGCSxb5CxUh5QAAMRi
+                Q2BZ1tHKlcP9/enU0ZQpjlNHr7zyCl584QW88MILGBoasnaPeV6vFxcsXozFF1yACxYvtnY7oqoqDh8+
+                DM7txpSpU63dFQlCunZTJNJi7aqKYRhIxIYaVqSRVIcCwwSVm/jzB+pS7iIRjwFwOVqxcujgQTAM4+jC
+                pKoqXnzxxVxAUBTF+pBxKT9AOEkFWR3u74dhGJh2zDHWrorS50mkJ6RrUe8FEMQ5CgwTlCgkwDBsXTax
+                CYkEDENHuMq7RsMwcOjgQfA8j0mTJ1u7K9q8eTPWr1uHZ555xto1YSxesgTLli3Dueeea+2q2pGBASiK
+                gmnHHFP1hTkeGwLDsDWlAJEp5GcYNN8w0igwTECKLEORJQRrvMNDNs+sqmhpqS7PrGkaDh08mNuZW439
+                +/dj3bp1WPfEEzhQZKPZRDN58mQsW7YMyy+5pOZJ6sFoFMlkElOnTas6pTc0NAiOcza/lE+Ix8B7vHSG
+                wwiiwDDBpJemxuAPBGrO5aZSSUgpCS2trVUtNVRkGYcOHUI4EkGkyknPp59+GuvXrcNrr71m7ZrwPvWp
+                T2HZ8uVYvnx5TYXvYkNDiMfjmDptWlWb4UzTxNDgILw+L3w1TCJrqoqkKCLkcFMkqR0FhgkmlUwCMOFz
+                sJQ0n6oqGBocRFvbpKoOdpFlGQf7+tA2aVJV5bFFUcR3b74ZTz75pLWLWJx77rn4yU9/imnTplm7bEvE
+                44hGozhm+vSqgoOuaYhGj6CltbWmPTGppAjAVZdUJ6keBYYJRNNUiIkEwi3V3eEPZyJ6JAp/wA+v137V
+                TVVVcbCvDy2trVUFhZdeeglrH32URglV+OQnP4mVK1fiKxddZO2yLZFIYGhwEMdMn15VWkmSUkiKSbRN
+                agPg7O/MNE3EhwYRCIUcF10kzlFgmECEzAEstZ6vkIjH4WJcVS1LNQwDfQcOIBgK2U4fybKMtWvX4tFH
+                HsH+/fut3aSCcCSClStXYuXKlZjkcLNgbGgIgiBg+owZVU1IC0ICpmE6WqWWJUsSVFWpa+0uYg8FhglC
+                kWUoilzziyyVTEKWJbS0VjdhfLCvD7zHgzabE81//etf8eijj+KX//Vf1i5SpaVLl2LFypU444wzrF22
+                DEajkGUZx0yfbu0qa2gwCo/HW1M6SEjEwfMemohuMgoME8DRYXltp3GpqorY0CBaWtuq+jr9hw6BYVlM
+                trkkdffu3bj0kkvQ29tr7SIOtbW1Ye3atTjz05+2dtlyZGAAuq5jahXzFpqmYWgwikhLa1WpqHyapkFM
+                xOuQ/iTVsD82JGOWlEqC93iruphbmaYJIRFHqMrgcmRgAHC5bAeF5557Dt/85jcpKNRZNBrFtddei3Xr
+                1lm7bMnuMzkyMGDtKsntdiMUCkNIxOH0/tPtdoP3eCGlktYu0kAUGMY5XdehyHJNR2kCgCgIVc9PxONx
+                SLKMqTZ3ND/xxBO44wc/wF+2bbN2kTrYs2cPfvTDH+KRRx6xdtkyddo0yLKc2elsj8frBcfxEAXB2mWb
+                1+eDIsvQdd3aRRqkplTSW2+9hWeffRZb3nwTvb29iEaj1oc41t7ejo7OTnTMmYNly5c3/fSr8aIey/5U
+                RUE8HkPbpMm2h/OyLOPA/v049thjbeWH1/zHf+D+++/HkSNHrF2kzvx+P66++mpcdfXVVU0oIzNXtX//
+                fsw49ljby1hN00T0yADCkRbHKaV6LbMm9jgKDP/7/vv4+eOP4/Gf/7xptWmuWLUKt99+u7WZlGEYBuJD
+                g4i0ttm+oBczNDSYnkSsYtRxYP9+hEIhW6tS1qxZg1tvucXaTBrsilWrcNttt1X9t5GIx5FIJDDj2GOt
+                XSVJkgRJSlW9Qz7LNE3EBqMI16HMN6ms6sDw/G9+g8cff3xE1pSHIxFs2LChrqWHx7N6jBZSqSQUWUak
+                ihf0kYEBmJlSDZX87KGHcMcdd0BVVWsXaYIbb7wRq6+91tpc0cDAAFx5cw92xIYGwfMex3+PNGponqoC
+                w/bt27Ho/POhaVpBu8fjwazZs3Hq3Lk4pkJ1xngiYW0aJh6Lobe3F93d3dYuCg42ZUcLtdxh6bqOweiR
+                qlYhJRIJxGMxHHvccdauYf7zF7/AHXfcMS5LZI8VPp8P37npJqxatcraVdH+Dz9EOBKxvVkxu0qptW2S
+                o+NL6/E3TeyxHRg0TcPSCy/EW2+9lWubPn06brn1VixZssT2haNaxdIM7e3t2LJ1a0EbKSSlkjAME/6A
+                87urRCIOxsXYPp5TURTs//BDW/nnpzdswA9/+EN8+OGH1i7SZFOmTMGN3/kOLrvsMmtXWbl5pOOOA2+z
+                dHutG9+SogiGcdGBPg1mO+w+vGZNQVA4f9Ei/M/vf4+lS5c2LCgAwKpVq7Bl61Z05I0Qent7qWZOGaZp
+                Qpakmur0K4oMVVFsBwUAGBwcRFtbW8Wg8Nvf/hb3338/BYVR4vDhw3jwgQewceNGa1dZHo8HbZMmYXBw
+                0NpVUjAYgqoqUGTZ2mWL1+uFLEmOl78Se2yNGGRZxokf/zjkzC+zra0N3W+8Ybu0QT309vZiXt7OzXAk
+                gl27dhU8hqRJqRQMQ4e/hvLHQ4OD8Pl98HjsBRdREDAUi+HYChOS/f39OPecc9Df32/tIiMsHIlg06ZN
+                mDlzprWrrAP79yMSidi+iZBlCalkyvGRoElRAMOwNS/BJqXZCgxvvfUWluQdJfjggw/WVJwLALq7u/HU
+                k09i+44diMdiiGXWRkfC4ZJpotXXXFMwUtjw9NPo6uoqeAxBepdzMFRV1dN8iixDFAW0ttmvr/Nhby8m
+                TZpUdmIxFovhu9/9Ljb86lfWrrJ27fyrozOJq3HSyXMQqzDXMXXqVHR0dGDWrFmYNetjmDVrNk466USE
+                w2H09fVBFJPo/bAXW9/cgs2vbUZPT3X7MQ4c2F92hdCMGcc2/E558ZIl+P73v4/pVZS/SKVSODIwgOOq
+                WFI+GD0CfyBYcXRZjK5pEIV0MUjSGLYCw88eegi33XYbACAYDKL7jTcwZcoU68NsW7NmDe666y7EYzFr
+                FwCg7+BBaxOQubCcdOKJuY+vu+46XH/DDQWPmegUWYaqKjWdgBUbGoTH67VdOXVwcBCaplX8m7j7rrvw
+                k5/8xNpc0UgHhvPOOw/Lly/H+eefZ+0q6/XXu/HrX/8azz77LGIl/tbzjYbAAABXXXUVbrr55rI/i9Xh
+                w4fhdrvRanMUIEkpyJJU1Wq3fKKQAMfxtvbIkOrZmmN45513cu8f/5GPVLwAlBOLxcoGhXIikUjBBWJH
+                3s9F0lRFrqkOvqIo0A3DdlBI108aQluFC8LGjRuxdu1aa/OoNnv2bNzyvX/BPffcXXVQAIDPfKYLd975
+                I2zcuNH27u/RYO3atVi/fr21uay2tjbEhoZsLzv2en3QDcPxPiiO46E6/FxSma3A8Mc//jH3fq07kLu7
+                ux0Fhaz8719sOetEZug6NE2r6S4qlUrCX8WKj8FoFK1tbWXTVtu2bcPaRx8dU7uaA4EA1q59FP/nm9+0
+                fRdcykknnYif/ewhLJg/39o1KomiiLVr1+LN//f/rF0lsSyL1rY2DFZR/cDv82f2JlSP93igaSoMKpPR
+                ELYCQ/6Sx4jDZWZZxYqjdXR2Yu1jj2HD009jw9NPW7sL1Pr9xzNVVcDxzoOCqqrQNc32pF4qlYKiKBUX
+                Ifz0Jz/B1hLzRqORy+XCd797c83nJ+c766yzcNXVV+P444+3do1K2//yF/z4xz+uKnUViUSgKApSqZS1
+                qyivzwdd16Cqzu78Od5je4RCqmMrMNRTsdHCxRdfjEWLFqGrq6uqyeRiX2siU2QZvMd5GimVFMtOHlvF
+                Y7GKuf/169dj06ZN1uZRbcXll+Pyyy+3NtfsM5/pwiWXLLc2j1rd3d147LHHrM1lRVpaqnpd+vy1jBp4
+                x8teSXnNDwxFdj5XuuPMV+lCNFHpmd3oTo9B1FQVqqbZPsRdliQoioJwmRHc3r17sd5hmeeRMnXqVNx0
+                803W5rr51re+VfVy0JH05Pr1BXOMlYRCISiKAlmSrF1F+Xx+qJoGzcGdf/pv3cz97ZP6aVpg2L59O7Zv
+                3170bmLHjh25/mKpJlKZosg1pZFkWa5qQ1wsHi8bFJAZLbz55pvW5qq9+Nvf4smnnir5Joqi9VMKiKI4
+                7HOsb9kVSeeecw4CNnaLx2Mx/Ob553H9dddj9TWrsfHZZ21VF3a73WNq1LBt2zY8+eSTVaeUssvP7fB6
+                vZBle4HEiuM9UBQaNdSbreWq55xzDnZs3w4AWLZsGe697z7rQyqad8YZti/6pZarAsDll1+Ol158Mfdx
+                ucdOJNmD01m29CRwOUcGDqOlpbXsJHKWoig42NeHmWXy5a/+/vdYvXo1Djbh97Nly5tlF0XEYzGcdPIc
+                Wxe3h372EJZeeKG1ucBrr72GW265FTt37ixoP+GEE3Db7bfh3HPOKWi32rp1K5YtWz4sFz9alqtaRVpa
+                cM/dd2PRBRdYu0r6YN8+HDN9uq1SGZqmIRYbwqRJ9gvyZem6BiEeR6TKo2ZJeU0bMdi9gyj3AgfNKxSl
+                qSpcDOM4KCiKDJZlbQUF2JxbuP/++5sSFOpp5syZ+PS8edbmAnv27MHDax4eFhSyfbfecmvJ/RBZZ5xx
+                Bk488ePW5lErNjSE++67r6qgFI5EbL9W3W433CzraL6AZd1gWJaWrtZZ0wKDXZUuOGQ4VVXA15BGklIp
+                2yezaZoGURTLppE2btw4JpcSn3nmmRUPvO9+/XVseuUVa3POnj17sH595TpenaecYm0a1Xp6evDEE09Y
+                m0sKh8MQRXFYJeZSPF4vJIfpJJ5PL10l9TPqAkNnR4e1iVSgKircDk/GMk0TsixXVRMpEAiULXv8/G9+
+                Y20aE2bPnm1tGmbbX9Ip1XK2/eUv1qZhPvbRj1qbRr0Xnn8eSZsriBiGQSAQqDj/k8XzHsfF8dwcB1Wh
+                wFBPpV/ddbZr1y7s3LULy5Yts3bhtttvx85M/210SltVDMOAaZqO6tsjs7rI4/GWvdDnE0URwTL19194
+                /nk8//zz1uYxoaWl8mh1m43zqF/5v/+34gXuxLzSLmPF7373u6qCfjAUsn3WM8Mw8HjSlVOrxbIsTNOE
+                YRjWLuKQvatBnVhLWuS3578R+zRVdXyOLgBIsmQ7jSTLMgzDKLt66fnnn694URytIi0t1qYCyWTSVmCI
+                x2IV51eOOeaYshPNo9ULL7xge1OZ1+uFYRi5qsyVeH3O00kcxzla8kqKa2pgIPWnaartSWMrXdeha5rt
+                CpfZNFIpL7/8Mp577jlr85jRUuGmJJlM2g56lVIu/io2Eo4mL730UlUjwmrTSbqmQXdQ5oJ1u2meoY4o
+                MIxxtYwY0pPWlZcTZomiWLbm/rp162zfTY5GLTZGDHYDQ6XdvGM1MADAuieesP08BIJB2+kkAOB53lGJ
+                DBox1NeYCwzFUlETlWGk76wYh/MLiqKAsxkYkskk3G53yUCyY8cObN2yxdo8plRKY1YaBeSr9NixHBi2
+                bNli+3fN8zzcbnfF5yOL43lHFVezr4Hsa4LUZswFBnKUqjpfjQQAqqKAs1lCIymKZdNIm199dUxVTy1m
+                xowZ1qYC8Zi9vTgAoGrlL1DlnsvRTpIkvLp5s/1RQyCApM10Ui3ltN0cN6ZHrKMJBYYxTNc057WRNA0u
+                l8v2/IQkSWWrrm5+7TVr05hT6exyzUHue7x67bXXhu3cLsXr8yFlc7URy7JwuVy29z/kc7s5qptUJ2Mu
+                MNjdTTkR1DJiUKtII6mqCtM0S6aR/vCHP2Dzq69am8ecSiVbqjmXwV0hvWc3tTJabd2yBZs3b7Y2F8Xz
+                PGCatu/mnY4aaMRQP7YCw2i9GE/k+QbTNADTtL3/wEpRFdsnvaVSqbJLVDe/+uq4WENe6fhNf8D+vECl
+                x471wAAAr1WRTvJ6vZBsjho4noPiYAKaYRjANGGOg7/FkWbrqpKfD+0/fLigr9ny7+oq1VUaz3RNd1wb
+                CZkRA29ztCFJEnxl0ki/+tWvrE1j0lCFGkcBv9/23oNKk8vjITD8asMG23sUfD5fxZVaWU5HDMjUThoP
+                NykjzVZgOCOvsNiB/fsL+popFosVFOObyKe5GYYBhrX16xtGVVWwLGt7NZOUSpWcX3j99dfR19dnbR6T
+                Ko4YKlzs81V67HgIDPFYDK/aTCF6fT7bIwaWZcGyrKO0EMMy0HWaZ6iVrSvLnDlzcu/v3bsXB+t8IShX
+                kC3fjh07CtJaHZ2dBf0Tia5rjstg6Lpue9JZURQwDFNyYranp8faNGZVGjH4/X5bf3PhSATHHHOMtblA
+                NDpobRqTenp6bKWT3G43GIaxvRSVdbudbXRjWRox1IG9wHDyybn3ZVnG0888U9Bfjdtvvx19Bw8WvC1a
+                tMj6sKKeerKwauVZZ51V8PFEYugGGMZhYNA0uG2mocqNFgCg589/tjaNWUMVRgwAcIqNwHD2gvkVU047
+                tm+3dUEd7bZVcWPg9fkg2VzJ5GbdjlYYMQwLvcJSYVKZrcAw78wz0dZ29CCMu++6q+npgxdffBFP5gWG
+                9vb2qs6HHm8MQ69hxKCBddv7XFVV4SmxGikWi9mqHTRWvL97t7VpmFNslMu2U1L7/f/9X2vTmNTT04MD
+                Bw5Ym4vy8Lzt9BDrZh2lhNIjBgoMtbIVGADgzh//OPe+KIr4xje+gT179hQ8plG6u7uxevXqgravX3FF
+                xZ2q45lhGHA5XJGk67rtEYOiKCWXxP75z3/G3r17rc1j1nPP/aZiHvzCC79YdtHD1KlTcfFXv2ptHqan
+                Z3yMtAYGBmyPGt0cZzuV5GadpZJcDEOppDqwfWVZsmQJzs9L+Wx5800sPPts3HvPPQ0LEN3d3bjllltw
+                +eWXF8wtnL9oEVatWlXw2InEMHS4XK6K6YpSdF23PfGsalrJWkzjaX4BmRueV8ocwgMAbW1t+Nd//Vd8
+                tMh5CtOnT8f3//X7mDZtmrWrwJ/+9Ge8//74GDGginkGjuOg2kwPMSzrLDBkXhdOPpccZevM56y+vj6c
+                f9556O/vt3YhHIlg9qxZFSt1Vtp7EM+sPOrt7S26f6KjsxMbNmyY0KMFVVGgyDICZc5FKEXXdcSGBtFm
+                43xdwzDwwb59+MgJJ1i7gCLnb4+Uep75/LWvfQ133vkja/Mwvb292Pzaa/jD5tegaRo+N/9zWLhwYdmf
+                I+uBBx/EHT+4w9o8as98rmT+/PlY/+STZX/2rL179mDm8cfb2n8TPTKASEtr1SlTMZEA7/XY3qdDhqsq
+                MCBzd/CLxx+v6pi/eunq6sLaxx6b0EEBAGQpBUM34HNQb0eWZUipVMWzBwBAkWUcPnwYxx53nLULAHDB
+                okX405/+ZG1uunoGhunTp+ONN7or3uA4pWkavvCFL+Cvfx1+ZvRYDQyzZs3C5tdeK/uzZ+3/8ENMmTIF
+                vI3nNzY0BK/PV/XvIiWKYFjW9jkjZLjKYdti7ty5uOvuu3HvffcVTEg3UjYgbHj66QkfFADAMEzH8wvV
+                TFqrqlqyDEYikcC+ffuszWNeX18ffnTn0fm0ent4zcNFg8JYtm/fPvTZnIBOl9W2OQHtcCKZ5hlq5+zq
+                AmDZsmXY8c472PTKK/jBHXdg6dKlOOGEE0qud7crHImgo7MT5y9ahOuuuw6bXnkFG55+2vaS1gnBNG3d
+                nRWj6/YDg1KmFtO+ffsQjUatzePC2kcfxS9/+Utrc822bt2KJ9atszaPeaqq4oMKdaay3BwHpYrA4GSu
+                wOVyAaNwZDWWVJ1KIiMvKQhwc5yt4bhVIhEH5+bK7k3IGjh8GF6vt+gZzy++8AJWrFhhbR4R9UwlZYUj
+                Ebyy6eWyX7caW7duxQP3P4BNZSa3x2oqCQDuve++oue5WwmJBCRJwuQpU6xdw0ipFFRNRShkbwNsliLL
+                0FQV/jKHSpHyHI8YyMgqdwEpxzRNuBh7n2sYRslJwvGYRsoXj8Xw9a9fgcd+/vOKS1gr2blzF/7pn75R
+                NiiMdfv27bMVtKpJ87hcLphG5a9p5fS1QY4q/qono5pZQyrJNOx/rmEYJR+7ZxztXyhl27ZtuPmmm3Ht
+                tf9suyZQvtdf78aNN34HS5cubfqG0GbbY3PDHlNFYGAYJl1FuFoul60gRUqjwDAGOXqxZJimAZfL3q+9
+                3Ca6WIW6QuPJxo0b8Q//8I9YuHAhLr98Be74wR148qmn8NZbbyMajULTNPT29mLnzl3Y9MoruOMHd+D8
+                88/HRRddhF/84hcVi/ONB/nFLcupJjC4HF7g01MM9r4HKY7mGMagRGwI/kDQdiG8fIPRIwiFI7YWCez/
+                8ENMmTq16Mqkyy69FL/73e+szWSCOuOMM/Dsr39dcoSZpSgKDvf3l1wCnU/TNCTiMbS2TbJ2laXrGpKC
+                gFCk8pJsUlzx20EyqtWUSqric8ulkgSbZ/iSiUEQBGtTUYzLVdWIwXBw3+p0pEGOqmnE8NZbb+HZZ5/F
+                ljffRG9vb12XL7a3t6OjsxMdc+Zg2fLldVsdMh7EBqMIt7TYTgnlGzjcj7ZJk0tOKufbt3cvjmtvL7q8
+                9Zy/+Rvs2LHD2kwmqOOOOw5btm4teSORpes6PuztxfEf+Yi1axjDMBA9MoDJU6Zau8oyDQPx2BAirc3Z
+                ZzUeVb46FPG/77+PW265BV/+0pfw8Jo16OnpqWtQQKbkwEsvvoi77roL8844A7fccov1IRNW+q7f0a8O
+                pmmCqcOqpEQiYW0iE5jtEUMT5hho8rl2xV/1ZTz/m9/gO9/5Dh5es8Z2pcR6eHjNGpx44onYvn27tYuM
+                ALsXAjIxiKJY87JeqwqDj5IqjVpIZVWlkrZv345F558PzVIh0ePxYNbs2Th17tyKJ1fFbdxpxmMx9Pb2
+                oru729qFcCSCDRs2oNPGgSnj1WhIJU2v8Htupueffx6nnfZJazPi8fiw0wHfffc9nHvuubZuaiptOCum
+                t7cXophENBpF/+F+7Nq5C88++6ytCsQ7//qOrRpWTp108pyGriY70NdX8flqSirJNBAfolRSLWwHBk3T
+                sPTCC/HWW2/l2qZPn45bbr0VS5YssbXKxYk1a9bgVksaqb29HVu2bi1om0jiQ4MIhsK2S2fnO3JkAC02
+                K1b2fvABjpk+vWjZ7Y45c+qePnTi4x//OF55ZVPRn7FYYACAxYuX4O2337Y2D+MkMJSyY/sOPPjgg9j4
+                7LPWrpyxHBg4jsO7770Hb4XCdaqq4mBfH9pnzrR2DVNNJeB8hq5DSMQRbmm1dhGbKt82Zjy8Zk1BUDh/
+                0SL8z+9/j6VLlzYsKADAqlWrsGXr1oKzdnt7ewtOc5toHOdeM6tC7H5ueoNR8ccGR0m5gc7OzqJBoZyO
+                zg5rU8N1dHbg/gfux6233IJjjz3W2j3mBQIBW1VQ03Nc9i471aygy+f088hRtn5DsizjzjvvzH3c1taG
+                e++9t2mVTtvb2/HYY48VtE3kyehaAkM1n+sqs7Rw1ASGjuov8qc4+Jx64DgO3/g/38D9998/7i5coSL1
+                tIoptwTayukF3unnkaNsBYbt27dDluXcx7fffntDg8KePXtw/nnn4XOf/WxulNLe3l5QpCseixWdg5gI
+                nMwtZKUDQ/GLvRXDMDBLBQabF4JGyx9J2uXkc+qpq+ssXHLJcmvzmGb3RsEss9LNqppd+lZOP4+k2Xr2
+                tm7Zkns/GAxi/oIFBf319ugjj6Cnpwe7d+/Go488kmu/7fbbCx7X/frrBR9PFNXc9Vu5XKXTQ1ZlU0kO
+                DgmqtxkzZqDTQVqos7MTH//4bGtzU33pS1/CFBsVRscK24Gh2lSSzaXV+WjEUDtbv6F33nkn9/7xH/lI
+                w/+g80st5Bcvi0QiBUeD7sj7uSaaUhfsSlyM/YqV5dac270QNFJnZ4ejw6J4nh/xVW2f/exn8ZmuLmvz
+                mGV3BFlub4xVNQUf8zl9bZCjbK1K6jrrrNxyu/MXLRqW7y+nv78fr23ejB3vvIOdO3ei589/hizLuZ3N
+                ixcvxrnnnlswgX3L976Hhx9+GADwxS9+Ef+xZk2u75xzzsGOzF6GcCSCXbt25fomilqOLhSEBFiGhc/v
+                t3YNMzg4CABobR2+uuPGG2/ELx5/3NrcVNf+87X49g03WJtzSq1KAoB/f+ghfP/271ubC9hZlbT6mtUF
+                H3u8Xnxi7iew7OKLKy7KWPvYY/juzd/Nfbzs4osL+vN9bPYsXHXlldbmAg88+CDef2+3tTnnyaeesjbV
+                zdKlS/HvDz1U8fkq9zdllUomoRs6gkF7QSdLliQYuu7o6FuSZisw5F+Mly1bhnvvu8/6kGHee+89PPPM
+                M9j4zDMV13Cfd955+PuvfQ1/8zd/A2TmGC679FKIooi1jz2G008/PffYr3z5y7m5hQkbGJJJuFwuW4ft
+                WKVSSeiabusOTxQEJJNJTJk6fB35zx56CLfddpu1uanWPvoIFl1wgbU5p1xg2Lx5M5YtK5/ntxMYSi0B
+                7TrrLDz51JNlg0NPzzYsWrTI1h1uR2cHNr38ctmf56KvXITXR2je7dp//mfccMMNZX8+ADjc3w+/34+A
+                jRGnkEiAdbPw+SrfxOSTUimYpmnr5ocUZ29MV6Utb76JJUuW4J67764YFADgt7/9Lb59ww247957MTg4
+                iBNOOAHdb7yBnm3bCoKCVXwClDMuhmFcJSeFK2EY+8clchxXciPYTBvr0But0lyXv8yFoaurq6HpsO43
+                3sCGp5+2Nhdoa6t81zxWzJw5s2JQQKa6qt3lxbqug2Eq77exqmaCmxRX92dvy5tv4tJLLx120fZ4POjo
+                7MTSpUuxdOnSYUXxDhw4gB/96EcFk83F5M8xTFQMw5bM/Vfidruh64U710txc1zJg9uPP/54a1NTdXWd
+                hUCZVMGevXvx9tt/sjbnuN1udHWdZW2uq7/+9a/WpgKNDEzNZvfvQS1zjriVrmtlR1ylGIYBhq37pW1C
+                qeuz19/fj0szKaCscCSCG2+8EbvefRevvPIKHvrZz/DQz36GLVu3YsvWrVj4+c8XfI377ruP6iFVkD4k
+                3d7F3Ypl00HFTvqCYRgwLDusBAoAtM+ciZYG7tKtpNKS0107d2HXzp3W5gKVvkathqLpfHopdvLsYwHH
+                cbZGkJqmgWFZW3fzpmnCMAxbO/StdF1zNNIgR1X+DVXh3/7t3wqCwrwzz8Sa//gPrL722qK7Itvb2/HE
+                E0/gxhtvzLVpmobv3Hhj0YsRSWNYFqZp2rq4F8OyLAy76SS3u+ioIRwO27oYNEqlTWq7du3Cu+++a20u
+                4GRzXDVaKqSKDh06ZG0ak9pnzsSMGTOszcOoqgrO5gjA0HVHQSH7unDyueSougWGPXv2YO2jj+Y+9ng8
+                uPfee7Hg7LMLHlfM6muvxbnnnpv7+K233sJLL71U8Jgsa4pqoiq3+awSlmWh2Rxx8DwPrUhgAIAZI1Ta
+                gWGYinf7u3btwq5KgaGzs+TkdD2cfPLJ1qYC46V0+THTplmbitJUtehpgMVouubo4k7zC/VRt2fwueee
+                K7jLX7FyJU444YSCx5Rz549/XJBPfGXTpoJ+UqiaSWQrlnVD1+x9LsdxkEtMQM/9xCesTU3R2dGBOXPm
+                WJsLZEcM5c5bnjlzZsNGDV1nnYWvfPnL1uYC/f2HrU1j0ic/ObyybTFyNRPPmg6WtTe6yJeesK7bZW3C
+                qtszuNey+mhBhRUjVtOnT8eJJ52U+3hL3m5rMhzrZmEY9i7uVqzbbXvE4PX5IKVS1mYAwNxTT7U2NUXn
+                KeVHC+/t3o1du3bh0KFDFZczVxp5VHL+F76AZRdfnHv72te+hp/e9dOKS1UBYM/ePY7TgaPJ3FNPtbUi
+                SUqlbC+x1nTN0ZnmhuEsoJBCdQsM2/7yl4KPT3Vw0TjttNNy7yeTyYI+UohhmBpGDCx0m3M4PM/DMIyi
+                cz5z584dtrqsGSpdzHft3JV7birOM1QIMpXce9+9BW933vkjXHbppRWDAgC8+f/etDaNOa2trfiEjZGj
+                pmkwDMN2KknXnKWSdF2nFUl1ULdn0G35Jfb19RV8bEd+LfdUnU+DGm9Y1g1DdzbHwHEcdF23HVi8Xm/R
+                UUNbW5uti0K9VZx4zluN9O6uCoGho2NEUg/vvPNOQbmXsWruqafaWoRQzWjByPxt2k075TN0g0YMdVC3
+                V4R1TbmdjW1W+emoShN3E116xDD8Lt4ujuehqsXnDqx8fj9SRQIDRiCd9NGPfrTiiGFnXvqo0ohhzpw5
+                6KgQaBrhxRdeQH9/v7V5zDnllFOsTUWlUqmKh/hkKaoKzubIwiq9VLVul7UJq27P4Lwzzyz4+A+vvVbw
+                cSXbtm3Dzrw7vZFIUYwlLoYBypyXUAnP8VCV4quNrLxeb8nzfOfOnWttaqjOjo6yO5oNwyiYV9j17rsV
+                V7KdUiHQ1Nu69evx6Fr79cZGs1PnzrU3vyBJ8NkcMaiqAp6rPjAYhgG4XOnXBqlJ3Z7BxYsXF3z8i1/8
+                AlvetJ9DfXL9evT29uY+/uxnP1vQn0U7n4/iOK7kUtJKqhkxcBwHuFxFy2N0dXU5qnDqVOcnyt+hqqqK
+                C7/4t7j+un/G9df9M/7uskutDxlm7qnNC27/8z//g+/9y/dyxeTGskAggM9n6puVoygKXC6X7dSQqiiO
+                Rgyaqtr+HqS8ugWGzs7OgoN0NE3DN77xDezeXbraY9ajjz5acFRnV1cXzjnnnILHkOFYtxua5iwwuN1u
+                mKZpe57BV2Kewe12Y/ny8sXo6qmzwjJVj8eD666/Htddfz2uWLUK111/fcWbiZPyVsM1iiiKWH3Nalx6
+                6WUFm0DHsou++tWiG1etpCrSSLqmwTRNW5P3VpqmOlrJRIarW2AAgCuvugqf+cxnch/39fXh7y67DA88
+                8EDRO6RYLIbv3nwz/r9bby14sVy8bBkmTZpU8FgyHOd2PmJAlaMGfyBQ8oJW7dJkp6ZOnVpxfsGJzs5O
+                fPSjH7U215UkSfjrzvK1k8aa+Z/7nK00kiiK8Jepa5VP1ZzPL9CIoX7qGhhmzZqFm26+uSDa79u3D3f8
+                4Af49Kc/jQsvvBDfvflmXH/ddTjnnHPQ2dGBtWvXFiyFvGLVqoKRh1WlfPFEwmRWgtktb2HF8zzUIumh
+                Yvx+PzRNK5pOmr9gQVOCQ0dnJ6YWKQFeK7/f73gCesaMYzF9+gx85ctfKbsnYdKkSVi4sLAu2Fj2qU99
+                qmJ1W2TSSJqmlZ0Xyqcqiu0lrfmyrwGqkVQftgJDNRfj008/Hffff3/ByAGZr7HlzTexdu1a/PKXv8SO
+                7duHrY2/YtUq3G45vrOcSimCiaBcBdRKOI4veqEvJRAMQhQEazNgowR2PVRaplqLWk90637jjYpp04Wf
+                X2j7AjnafW7+/GErEYsRBcHW47LSZbmrDwzVVG0lldkKDPm/2P7Dlbfxf+nLX8Zdd9+Na665xtYxoPPO
+                PBN333OPrYNf8ieoaeUS4HZztjerWbEsC9bthqLI1q6iAuXSSfPnNzz914g0UlatgQEA/vup/7Y2FThz
+                3jwsXLjQ2jzmeL1eLJg/33Yayc6hPAAgyzJYt9vZxjZNg9tNgaFebAWGM+bNy71/YP/+gr5Sjj/+eHzn
+                ppvw9DPP4LrrrsO8M8/MpQECgQDmnXkmVqxYgZ/edReeeOIJXHLJJRX/0GKxGGLxeO7jSAMLoI0VtYwY
+                AMDr8UJKFV+KauXxeMAwTNGlqx2dnQV/J/Xm9/sbVtcIADo65mDq1Mo3MeU8+dRTFX8XS/52ibWpoY4/
+                K4yuK4/Foh+egM9dexxOWFB7qfR58+YNW55ejCRJYBjG1gQ1Mkdyej32JqmtaMRQX7YCQ37Bsr179+Jg
+                FbuaZ82ahetvuAHPPvsserZtQ9/Bg9j9/vt49tln8YM77sBll11me6i5Y8eOgrRWI+8gxwqGYeByuWyv
+                LrLyeL2QZcn2fohAMAihRFXQSy65pGGTfzNntuOjHys/QRyNRtHb25t7i8Viufej0aj14QWmTZvmaASa
+                n87s7+/Hc79+rqDfat4ZZ+DEE0+0NjfEvBXH4FOXH4PpnwjAP4nD1JP9OO2yqei6sraquMtt3MQhczSn
+                3de2YRiQZcnROea6rsPlctHGtjqy9UzOyduFLMsynn7mmYL+Znkqb0krAJx1VmNP4BoratnP4HK54PF6
+                q04nFQskX/jCF7BkSWPuiM86q8vaNMz3vncL5s07s+jbtauvtT58mK6uyt+jkkplLmbMmNGUdNIJC1rQ
+                /uniI+rpnwg4Hjmcd955w/YsFWMYRpVpJAkej8dWwLGi1Uj1ZyswzDvzzIJNTHffdZejWki1ePHFFwv2
+                OrS3t9flhTweuDnO9oW9GK/HC7lIeqgYt9uNQCCAeF5KL9+SJUscvbgrsTMH8O5771mbcna9+y4kqfxz
+                ZOd7VLJ58+aCHfzFnL3wbEd59Goce2r5O/VK/aUsXrzY1qqheDyOQCBgez+CLEm2aylZKYrseIkrKc5W
+                YEDmvIQsURTxjW98w1E9JCe6u7uxevXqgravX3EFIrQqCcjsRzANw3HtJN7jgabrw1aJlRKOREquVLtg
+                8WJbd5TV6uwsP7/wwQcf4L0ydZH27duHd98tX4K7s6PDdtmGUg4eOoTNr262NhdYMH8+Fi6sfIBVLSZ9
+                rPz/Y9IsH1Bl/P785z+PxTZHhPFYzPaqQV3ToOs6eN7eXEQ+XddgGgbNL9SZ7cCwZMkSnL9oUe7jLW++
+                iYVnn41777mnYQGiu7sbt9xyCy6//PKCC9H5ixZh1apVBY+d6Djefu2jYrweD2TZ3qiB53l4fb6SwcHu
+                xcOuOXNOrrjP4L333oMslx8R7NpZPjB89GMfq8uooVI6CUDD9zQM7iv/uxzcKwGlt10UdcHixbaW28Zj
+                MXh9PlsjCwCQZAleb/lAVoqqqOBtTm4T+1xmuV05Fn19fTj/vPOKVoUMRyKYPWtWxRUIle4i4pmVR729
+                vUUvPB2dndiwYQONFix0TUNSFBCKOMsda6qKWDyGSZMmW7uKkiUJ/f39aC9RcvkrX/4yuru7rc2OfPXi
+                r+L+++6zNhd46KGHcPvt37c2F/jWt76Jf/mXf7E2F7j55pvx2GM/BwAcOLC/YlrspJPnIDY0VNDGsizW
+                r19Xst4XMtWHL730Muzdu9faVVRHZwc2vfxy2Z/noq9chNczz/mJ57eh88ulf5fbnx7ArpfKT8jnmzt3
+                Ll586aWy3z+r94MPMHXqVNsTyUeODCASjji660/EhuALBG2nrIg9tkcMyJyy9ov//E9ceunwwmTxWAxv
+                vfUWuru7y7699OKLZd+6u7uxY/v2okGhq6uLgkIJ2RoxjmsncRw4txuplL0DkjxeL3ieLznXcNVVV9Vt
+                l7KdZarvvVd+cxkA7KpwNgPqtNJN1/WK6aQTTjihoemk9zYN4vC7w2tbAcDgPhnvbRpeoqaUcDiMq6++
+                2lZQSCQS4HnedlBIpZLg3G5HQSH7t05Bof6qCgzI3DncdffduPe++5pWVbOrqwtrH3sMG55+moJCGbzH
+                A0W2v5PZyuf3I1XFyXnl5hrOXriwbGmTathJ77xXZuI5a9euXRVPBqxXCe5XX321aH2wfAsXLrR1sXXC
+                0E384Z4P8c6vBxA/kP6bEPoV7Hopit//+AMYuu1EAZYtW4ZFF1xgbS4qNjRUMSuQL5VMwud3NhGuyAo4
+                B/MSpLKqUknFbN++HVu2bMHWLVvQ09OD3t5e25OYxYQjEbS3t6O9vR0dc+bg/EWLbF0YCGAaBuKxIURa
+                nQfs2NAQPB6P7RUi/YcOweP1Fg3Y77//PlZfcw3++Mc/WrvIGNHR0YF77rkHp9g4qS8Wi0GWJEydNs3a
+                VZSUSkFWZEQcpj9jg1GEIi20f6EBag4MZHQRE3FwvMfxhJyiKBCEBNra7JW3UFUV+z/8EO0zZxZdgvlf
+                //mfuOGGG6zNZIy47bbbsOqf/snaPIyuaejt7cWxxx1ne09BNHoEwWDI9iR1PkWWoSgygqHiezVIbSjU
+                jjOcx2O7lHYxPM+DZRhIUvH8tBXHcYi0tJTcWfx3f//3mD9/vrWZjAGnn346Ll+xwtpcVHRwEJGWFttB
+                QZJSYBnGUVBA9pQ3hzc/pDIKDOMMz3ugqarjwnoA4PVVN9fQ2toKWZJKngt9w7e/3fQjQEltPv7xj+Pb
+                N95o60KfSiYhSxJaW1utXSWlkkn4fJWXvhajaxo0VXW074HYQ4FhHMrWP3IqXZqAqeprtLa2YrDEqOFT
+                n/oUVqxciVAoZO0ioxDHcVixYoXtkV50cLCqoCDLElwuxvEdv9OaSsQ+CgzjkMfrg6oojg/wQaaaaamz
+                F4oJBINg3W7ESqxSuvjii7Fi5UprMxmFLl+xAl/7h3+wNhcVGxpKl0mxWRMJmTMa/AFnowVD16EqCjwO
+                N8QReygwjEPZwnjFymPbxXs84DgeglC8kmoxra2tiB45UnIH8sqVK/G3f/u31mYyipx77rlYsWKFrWW0
+                siwjGo1WNVoQBQEczztOA0lSerRg5+cjztGqpHHKMAzEhwYRbml1vJxP13UMRo+gpbXN9iaiRCKBeDyO
+                Y48tXtq5r68PZ599dsn9D2TkBAIBvLxpk+3zr/d/+CHCkYjtFKGmaRgajKK1bVLRFWyV1ONvmthDz+44
+                xTBMeq6hhlEDy7IIBIIQqxg1hEIheD0eDJQ46W/69On4yU9+go985CPWLjKCjpk+HXfccYftoDAwMACv
+                12s7KACAKCTSKUcHQQGZMiwer5eCQhPQMzyOebw+yFKq7CH1lfj8fpiZIbxdkyZPhqIoSJQol/HFL34R
+                V9s89pU0XrbkxcU2d6on4nEosoxJk0vXYrJKpVIwAccrkUzThCylaG6hSSgwjGPpYxW9kEosI7UrO2qo
+                JsBMmjwZAwMDUJTieyouueQSXH3NNbaqdZLGYRgGV151FS6//HJrV1GKLGNgYKCqoGCaJpKigIDD0hfI
+                7JL2eGi00Cz0LI9zvNcLRZaquqhbcRwHj8db1Solj8eDyZMnl0wpAcDXv/51XH311dZm0kRXX3MNrrzy
+                SmtzSdmgUKmKcj5REODxeB0fpmOaJhRZAk9LVJuGAsM4x7IseN5T+6ghGISqKlXNWYTCYXg8nqJl2rOu
+                Wb0aV9DZGiPiilWr8O1vf9v2Cp/+Q4fg8XgQDtsvQyFLElRVqWo5q5WUSoHnPY7nJkj1KDBMAF6/D6oi
+                11Tc0OVyIRgKI5GIV/V1Jk2eDJhm2ZHDbbfdhu/cdBOCNVw8iH0sy2L1tdfipptush0Usr+/alJImqYh
+                kYgjGArb/j5WmqZBVWR4/TS30Ey0XHWCqFfRsVQyCVmW0FJlBdeDfX3weDxoLVOqfe3atXjggQdwsMnn
+                iU8k4XAYV119dVXpo8FoFLIs45jp061dZQ0NRuHxeOGrYR5JSMTB11AUkjhDgWECEeJxcFUcolJKIh6H
+                i3EhGLS/VNEwDPQdOIBgKFS0RHfWfz/1FB544AFb5yuQ6kyfMQNXX301/vEf/9HaVVIsFoOQSGD6jBlV
+                TfwKQgKmYSJURdrJSpYkqIqCYA1fgzhDgWEC0TUNQiKOcEur46F9monokSj8AX9VZ/WqqoqDfX1oaW0t
+                u/59+/btuOzSS8vOTZDqBAIBPLp2LRYsWGDtKimRSGBocBDHTJ9uq5heliSlkBSTaJvUBsDZ35lpmogP
+                DSIYCudOJyTNY/8WgIx5rNsN3uNBKilau6rkQigcQiIer6qKK8dxmDptGqJHjiCRKL1prrOzEz9//HF8
+                5aKLrF3EgfPOOw9rH3usuqAQjyN65AimTptWVVDQNQ2JeByhcMhxUACAVFIE7/FQUBghNGKYgOJDg/AH
+                go7O2c2XSiUhpSS0tFY3AlFkGYcOHUI4EimbVorFYnj0kUewdu1aHDlyxNpNKuB5Hiu//nWsXLmyZImS
+                YmJDQ4jH45g6bVpVy1JN08TQ4CC8Pq/jjWwAoKkqkqKAcIv9GkykvigwTECKLEOWJYTCpS/KdomiAFVV
+                0VLli1jTNBw6eBB+v7/shDQAbNy4EWsffRRbt261dpESTj75ZKxYsQJ/9/d/b+0qazAaRTKZrHqkAABD
+                Q4PgOA6BQG2ryxLxGDweL004jyAKDBOUKCTAsiy8NdzZZQmJBAxDR7jKs3t1XUf/oUPgeb7iMshoNIrV
+                11yDTZs2WbuIxemnn45/f+ghzJw509pV1pHMTvWp06ZVvWcgHhsCw7AIlpk7skNKJaHrOgJVLGwg9UeB
+                YYIyDANCPAZfIACOc7YjNV8iHsvMPVS3gsQ0TfQfOgSGYTBl6lRrdwHDMLBu3To8uX49jR6K6OzsxLLl
+                y7F8+fKq94Qc7u+HYRiYOm1aVWlBZOYjALPmEaiqKkiJIkKRlqp/BlJfFBgmME1VIYoCQuFIVUsRS4nF
+                hsCybFXLWLMOHz4MVVUxZcqUiimM3bt3Y90TT2D9+vUlz5qeSAKBAJZnAkLnKadYu8tSVRUDhw/DzXGO
+                ihoKQgK6riNS5WjRyjAMJOIx+APBir9/0ngUGCY4KZWEpmk1b3xLMzE0OASOd5ZnjsdiiEajmDx5sq2U
+                xG9/+1usX7cOL730krVrwvj85z+P5Zdc4ugAJCGRwMDAANra2hAuswigFFEUoCoqWlpbalqBhMxGNo7j
+                qHrqKEGBgdR1vsEwDMSGBuHxeuF3UE1TkiQMHD4Mn9+PSZMmWbuHicfjeOGFF/DiCy/g5ZdftnaPW2cv
+                XIjFF1yARRdcYOt5sooeOYJkMokpU6Y42vCYTIqQJQmROhyaQ/MKow8FBpLZTDQEf7A+w3jDMBCLDYFz
+                c7bu/K1M08Thw4eh6zomT55s62fSNC0XIF544YWS5b7HuvMXLcLiCy7ABYsXOypZrqoqBgYG4Ha7MXny
+                ZEe5fFEQoKoKwpGWmoOCqqqZeYWIo5+FNAYFBgLkTfwF6zTfYJomEvEYXC6X40nJbGqpbdKkqip6bt++
+                Hffdey82bdpU8vzpscTtduNz8+fjyiuvRFdXl7Xbtnhm01prW1vZ/SPlxOMxmIaBcB0miOu9AILUDwUG
+                kiOlUtA0tU7zDWmJeByGaSAcdnZHKMsyBqNRmKaJ1rY2eKtIe+zcuRObX30Vr776KjZv3lxVVdjR4LOf
+                /SzmL1iA+fPnY+7cudZu2yRJwuDgIFwAWtvaqtq0lmWaJuKxGBiWQahOfx9CIg63m4PXR/MKow0FBlIg
+                KQpwwQVfoPr5gVIEIQFN1RCOOB+NJBIJDEajCAaDaG1rqzrIvP7667kg0dPTY+0eNTo6OtLB4HOfw/wF
+                Cxw/XwBgGgaig4MQBQGtra1VLyXOMgwD8dhQevNaneYBUqIIEyb8DhYpkMajwECGEYUEWIaF10EOuxRR
+                FCBLEsKRCNzuynMGxRiGgWg0ilQyida2tqrX6gOAIAjo6elBT08PtmX+3bt3r/VhTdPe3o5PfOITmHvq
+                qZg7dy5OnTvX0QohK0EQMBiN5naWOw0wmqYiHovB6/XBX6ebhVQyCV2v10o40ggUGMgwpmlCiMfBe/i6
+                Lh+UUikkEnGEQuGa0geSJOXSS5GWFgRquGBpmoaenh50d3fj7bffxu733sPevXsblnaaNWsWZs2ejdNO
+                Ow1dXV2YO3cu3HUsFCeKIuKxGACgpbUVvlqe5zr9vvJJqRRUVanp8B7SeBQYSFGGoUNIJODxeuHx2M/r
+                V6KpKgQhAZZ1IxgK1XRxSIoiYrEYTNNEOBJxNIIoRtM07N69G7t378aePXvwzo4duRLgsXg8d+Ht7++H
+                LMtwu92YnjnEJhAIoC1T+6mtrQ0nnngiZs2ejVmzZmH27NmO8vt2CIKQ/rlcLkTC4ZqO0jRNE0IiAU3T
+                EAqFai62mCVLEmRZQjAUdjyCIc1BgYGUpGsaBCEBn89f94JmQiIBVVUQCoVrvvAkRRHxeBy6riMciZQ9
+                62G8ScTjiMfjYFgWkXC45nSPqqqZzWa8o6XGpaiKgmRSRDAUAsvWb4REGoMCAylLU1WIQgKBYP3uHLOy
+                qYpgMFTT8Y9ZqWQS8XgciqoiGAggEAyC58ffMkhFliGIIkRBAMfziEQiNaWMshqROkL+31Ao5Hh+iTQX
+                BQZSkaooSIoC/P4AuDqPHHRNQyKRAMsyCARDdUkxKIoCQRAgCgJYtxvBQADBUH2+9kgxDAOCIEBIpGsT
+                BYJBBOsU+AzDgCgkoOsGQqFQXQ/HUWUZyaSYroFUh5+VNAcFBmKLIstIJcWGjByQ2U2bSiURCATrMnrI
+                SiWTubtrn9+PYDAIr9dbdVnpkaDrOiRJgiiKSIpiLhjUY3SQlUomIYoCfD5/TfMSxWRHCj5/oO6pSNJY
+                FBiIbbmRQ4Pu/jRNgygkYJomAsFgXXfDpu+KBSSTSUiSlCnY5oXP64XX5xsVownDMCClUpBkObN6R4XX
+                54Pf50MgGKzrz6iqCkRBgIthEAgE67oyCnk3Eo36WyGNRYGBVCV77KLH63NUfM0OSZIgCgnwHg8Cgfpe
+                ELMkSUpfhCUJkiSl72hNE6FwGDzHgeP5hnzfLMMwoCoKFFVNn39tmlAUBd5MoPJ5vQ15fg3DyFRFVeAP
+                BOCt43LkLFmWIKdSdTk+lowMCgykarqmQRQF8LynrpOU+UzTRFIUIUkpBALBhn0fZL6XJEmQZRmqokBV
+                VaiqCpfLBS4TJDiOg5tl4WIYMAwDxuUCXK70+5k3wzBgGAZM04RpGDBMM/2xYUDT9fTXVRRomgbDMNJf
+                m+Pg5rh0QPB6a1q+W4mUSkEUBXi9XvgDwYZ8L1lKQZFl+APBus5VkOaiwEAcyU5Yut1cXecErDRNhSgI
+                0HUDPr+vpkPmq6XrOpS8QGHoOozsRT/7lvcxwzDpwJEXMLIfsywLdyYQ8Dzf1DmOVCqJVDKVnuBv4F28
+                lExC1VQEgyG4GjjaIo1HgYE4ZppmrnxGPWsrFaOqClLJJFRVhc/nh8/vb8gd73hhmmYmICTBcTx8fl9d
+                52ysUqII3UifqUC/l7GPAgOpWXbC2N+g+YB8mqYhlUxCUWQKEEWYpolUMolUKgne44HP56/7xHI+wzDS
+                hRddrroV2CMjjwIDqQsplYQiy02rra9pGlKpJGRJgtfng8fjtXWgz3ilqipkOT2h7vF6Gx4QkDtkRwDv
+                8dTl9D8yelBgIHWTPeynmRcKXdczF0QJLhdytZ2amcMfKdn/uyxJME0zFyCb8X9v9o0AaS4KDKSu0quJ
+                BMAEfIFAw1NL+bJ3zbIkgWXZXJBo5s/QaIZh5P6Puq7n/o/NGi0ZhoFUUgSAhq1sIiOPAgNpCCmT5hmp
+                DU6KLEPKXEB5jyezNDS97HSsSa+KSq+OUmQZHq8XXo+36buJVVVBUhDS379JI0IyMigwkIbJbobjeE9D
+                l7SWY5omFEWGqqQvrrquZ/Yl8OB5vuF5eCc0Tcssk1WgKgpYlk0HNZ4Dz3tG5C49lUxCVdL7Exq13JWM
+                HhQYSENlUw+mYcDr84/4RcUwjKMXXVWFaZjgODdYlgXDuuF2Z95vQvrJMAzoup7e8KZr0HUdqqrBxWQ2
+                1mWCVzN+llI0VYWUSsLFMPD5m5saJCOHAgNpCiVT/8fNueHzB0bkrreYbGkKXdczb+kLtAmAZdhcoMhu
+                VHMxLrhc6Ysjk3nf5XLB5XKldzybJkzTgGGkX1amacA0zNxGuGwg0A0dLgAsy4Jl09+DZdmGl+KwyzRN
+                SKkkVCVdr6nZaSsysigwkKZJX2xSUBQZ3gbWWqqHgou4rsPIXOCB7EU+HQCQCS6macKV2fEMIB0wGFe6
+                dAbSASW9A9oNtomjEifkTB2p9Ooy36gJ4qR5KDCQptM0FVIqBZgmvH4/Hd4ySqQ3D4pwuVzw+nz0e5nA
+                KDCQEZMtzczzHnhpB/OIyaaNFFmmsxMIQIGBjLT8i5LH64XHS6mLZjFNE7KUyi3p9fooOJM0CgxkVNB1
+                HYospQOExwveO742po0mhmHkymPzHg/4Ju2WJmMHBQYyqmQvWum72PQZBQxdtOrCMHTIUnrTX3Z0RsGX
+                FEOBgYxKhmFAyexc5ng+XQNoFG5GGwt0TcscQpRO1/HjrEwIqT8KDGRUS+fBJSiyBJZ1g/d44OY4yoVX
+                YJomtEwJDV3XwHvSR4XS80bsoMBAxgwlc9eraRp43gOO50d8J/Voo2la7nlyu9PHktIqI1ItCgxkzDF0
+                HaqqQJFlAEjXPuI9E3YCVdf19FnVigzAlSsaSHMzxCkKDGRM0zUtUyRPAcMw4Ph0qmm8Bwld19OpIkWG
+                oevp1UW8h+ZhSF1QYCDjRvpCqUBTVZimCY7jwLrd4+LuOT1KUqFrGlRVhcvlgpvj0sX2RqCsORnfKDCQ
+                cck0DKiqCk1ToakqAMDNcXC7Obg5btSvyjEMA1qJn5/jOLhG+c9PxjYKDGRC0HUduqZBU1WoqgrABMu6
+                wbBMpqBdurqpi0lXS20GM6/iqmGkq7saugFd1wCkS2+7M6Oe8Z4aI6MLBQYyIZmGkTkPQctdjI1MG8Mw
+                YBgGLOsGMiW1898AHP04rwx3tsS2mSm/nW47+rFpmoBpFvleLFh3utoqy7rBMAyNCMiIosBAiEX2Dt7Q
+                0xdvDLvQp8tsF1zw84NF7u3o6ONoIGHAsJlgQKMAMkpRYCCEEFKAxquEEEIKUGAghBBSgAIDIYSQAhQY
+                CCGEFKDAQAghpAAFBkIIIQUoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBSgAIDIYSQAhQYCCGEFKDAQAgh
+                pAAFBkIIIQUoMBBCCClAgYEQQkgBCgyEEEIKUGAghBBSgAIDIYSQAv8/6jjb9jmb9LUAAAAASUVORK5C
+                YII=
+</property>
+        </structure>
+        <structure>
+            <property name="name">green_line.png</property>
+            <property name="type">image/png</property>
+            <property name="data">
+                iVBORw0KGgoAAAANSUhEUgAAATcAAABmCAYAAACuh9bUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+                YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNr
+                ZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4
+                bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9y
+                Zy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVp
+                ZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9u
+                cy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9u
+                PjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cn
+                Pz4slJgLAAAEqUlEQVR4Xu3dMWhVVxzA4WPJkJhX6CMN4UkUfIUnZEiCnfIyhmTSQQe3tE6CXU2WThaK
+                i2atq5KpHbroVO3YhA5KzRBowDgYGoINKZiYQAN20SIHNcl7F965937f+L/7j3PfOee+Y1ceTr4OkDOD
+                lXo4Ux0JE6cuhr7ugfgxhGPiRt4NVuqheWIqjNWmwvGuSvyYkhI3CmWsNhnO17+ymkPcKKax2mRo1qZC
+                ozoSP6IkxI1Ca1SHw+WhWSu5EvokHkCRrGwthW9/mw73VufDq/3t+DEFJm6Uwv1n8+H736+Gla0n8SMK
+                Stwojc29jTD3eDbcWb5pFVcC4kbpLK4/CHOPZsLzl0/jRxSIuFFKa9urYe7xTFhY/yV+REGIG6W1u78T
+                7i7fCneWb8aPKABxo/QW1x8IXAGJG7z9He7xjI2GAhE3eGNlaynMPRK4ohA3eMfa9qrAFYS4QWRtezX8
+                tHI7HpMz4gbvYZMh/8QNPmBx/UG4tzofj8kJcYOPuP9s3n3UnBI3OMAPS9dtMOSQuMEBdvd3wu2l6/GY
+                xIkbHMLK1pLf33JG3OCQfn3+c9jc24jHJErc4JB293fCj86/5Ya4wRE8ebFg9zQnxA2O6M7yrXhEgsQN
+                jmhzb8NHLnNA3KAF9+2cJk/coAVWb+kTN2iR1VvaxA1atLm3Ef54sRCPSYS4QRu8mqZL3KANT14suFSf
+                KHGDNi1avSVJ3KBNC3+JW4rEDdq0tr3qQn2CxA0y8Kf7pskRN8iAy/TpETfIwMrWUjyiw8QNMrC5txGe
+                v3waj+kgcYOMrPzj1TQl4gYZefXvTjyig8QNMmLllhZxg4xs7jrrlhJxg4w4yJsWcYMM2TFNh7hBhnZ9
+                ISQZ4gYUkrgBhSRukKG/bSokQ9wgQ46DpEPcgEISN8hQX89APKJDxA0y9Hm3uKVC3IBCEjegkMQNKCRx
+                gww1qiPxiA4RN8hIn82EpIgbZMQxkLSIG2TkZOWLeEQHiRtkxMotLeIGGWl8ZjMhJeIGGejp6g0nP/Va
+                mhJxgww4ApIecYMMnKkOxyM6TNwgA6P94/GIDhM3aNNgpe4Ab4LEDdrUPDEVj0iAuEGbvJKmSdygDSP9
+                Ta+kiRI3aMNofzMekQhxgxb1dQ+EZs3vbakSN2jRufp0PCIh4gYtsGpLn7hBC8aELXniBkfU1z0QJk5d
+                iMckRtzgiC41robjXZV4TGLEDY6gUR12/CMnxA2O4PLQbDwiUeIGh3Tu9LTbCDkibnAIg5V6OO9cW66I
+                Gxygp6s3fDPyXTwmceIGB7g8NOt1NIfEDT5i4uQFu6M5JW7wAWO1yXCpcTUekxPiBu8xWKk79pFz4gaR
+                wUo9XPvyVjwmZ8QN3vE2bK5X5Z+4wRvCViziBm/ujApbsYgbpTdWmwzXzgpb0YgbpXbu9LRd0YISN0qp
+                p6s3XDt7033RAhM3SqdRHQ43xudDozoSP6JAxI3S6OnqDV8Pzfh9rSTEjVIYq02GG+Pz/rGqRI5deTj5
+                Oh5CUTSqw+H86WmvoCUkbhSSqCFuFIqo8Za4kXt93QNhtL8ZJk5d9FFJ/idu5FJPV28Y7W+G0f5xH5Pk
+                vf4DL/cYyD1ewFQAAAAASUVORK5CYII=
+</property>
+        </structure>
+        <structure>
+            <property name="name">green_line1.png</property>
+            <property name="type">image/png</property>
+            <property name="data">
+                iVBORw0KGgoAAAANSUhEUgAAATcAAACSCAYAAAAghI3bAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
+                YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGHaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8P3hwYWNr
+                ZXQgYmVnaW49J++7vycgaWQ9J1c1TTBNcENlaGlIenJlU3pOVGN6a2M5ZCc/Pg0KPHg6eG1wbWV0YSB4
+                bWxuczp4PSJhZG9iZTpuczptZXRhLyI+PHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9y
+                Zy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj48cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0idXVp
+                ZDpmYWY1YmRkNS1iYTNkLTExZGEtYWQzMS1kMzNkNzUxODJmMWIiIHhtbG5zOnRpZmY9Imh0dHA6Ly9u
+                cy5hZG9iZS5jb20vdGlmZi8xLjAvIj48dGlmZjpPcmllbnRhdGlvbj4xPC90aWZmOk9yaWVudGF0aW9u
+                PjwvcmRmOkRlc2NyaXB0aW9uPjwvcmRmOlJERj48L3g6eG1wbWV0YT4NCjw/eHBhY2tldCBlbmQ9J3cn
+                Pz4slJgLAAAGLklEQVR4Xu3dP2hd1x3A8Z/LG/QiFSoeQlWxBFXhFTRIokOKXkYhT/FgDeoknClYXSsv
+                wYOH0sX2rIwu3jw0Qzy18RgHOpjag6GCOhAHUmOECnVqD4Z06HtFOdWfqyLJ75zz+Yy/u3+595x7zz33
+                4Wcr38UJardGY3GiF72pC9EdX0gvA5yJcycdt706I5OxONGL5ZnV6IxMppcBTs2pxm2v82OzsTyzGosT
+                vXinNZZeBjhRZxa3gXZrNJanV2N55pLIAafmzOM2IHLAaXprcRsYRK73kwvW5YAT89bjNjCI3MXZ9fQS
+                wLH9IB28La/efBv3vrwTH32+Htu7j9LLAMcyNHEb2Hn9PG49vBq3n9yIf715mV4GaGTo4jbwxTd/io8+
+                X4/7z/6QXgI40tDGLfqPqne3P45bDzfdxQHHMtRxG9jefWwtDjiWLOIW/bu4Ww+vxqdP76SXAP5HNnEb
+                uPflHY+pwJGyi1vseUx99s+/pZcAInKNW/z3MXVT4IB9ZRu36Afut3/eiAff/DG9BFQu67gN/P7JTYED
+                vqeIuEU/cHZSgYFi4hb9ndTbT26kY6BCRcUt+p9t+WQLKC5uERF3tz+2BgeVKzJuYZMBqlds3CIi7m5v
+                eQ8OKlV03LzoC/UqOm7RD9zW4+u+RYXKFB+36J/ue/vJzXQMFKyKuEVEPHrxwCsiUJFq4hb9V0Ssv0Ed
+                qopbRFh/g0pUFzfrb1CH6uIW/fW3v7x4kI6BglQZt+i/4OvxFMpVbdx2Xj+P+199ko6BQlQbt+gfkbTz
+                +nk6BgpQddwiwvlvUKjq47a9+9jmAhSo+rhFf3MBKIu49TcXnP0GZRG3vnt+LgNFEbc+d29QFnHbw90b
+                lEPc9nD3BuUQt8T9r5z5BiUQt8TXL5868w0KIG77cGIv5E/c9uGLBcifuO3j1ZtvBQ4yJ24HsGsKeRO3
+                Azx68cBhlpAxcTvEF+7eIFvidgjrbpAvcTvE9u7jdARkQtyOsL37KB0BGRC3I/zV3RtkSdyOsP0Pd26Q
+                I3E7gnU3yJO4NWDXFPIjbg04JQTyI24NPHspbpAbcWtg59Xf0xEw5MStga9fPk1HwJATt4Z2Xj9PR8AQ
+                E7eGPJpCXsStIV8qQF7EraFXznaDrIhbQ14HgbyIG1AkcQOKJG5AkcStIaeDQF7EDSiSuAFFEjegSOIG
+                FEncgCKJG1AkcQOKJG4Ndcfn0xEwxMQNKJK4AUUSN6BI4tbQ9NjP0hEwxMStoXZrLB0BQ0zcGvq53VLI
+                irg11Gn/OB0BQ0zcGuqMTKYjYIiJWwPnx2bTETDkxK0Bj6SQH3FrwGsgkB9xa8BOKeRH3Broji+kI2DI
+                idsRnAYCeRK3I3R/5K4NciRuR7DeBnkSt0O0W6PW2yBT4nYIYYN8idshFid66QjIhLgdQtwgX+J2gKWp
+                lXjHGW6QLXE7wOLEe+kIyIi47aPdGvVICpkTt330pi6kIyAz4raPJXGD7Ilbojs+H9M/dMQR5E7cEhd/
+                up6OgAyJ2x7nx2Z9lQCFELc9lmdW0xGQKXHr64xM2iWFgohb3/uz1tqgJOLmrg2KJG4RsdbdSEdA5qqP
+                28JEz6dWUKCq49Zujcav3LVBkaqO2/L0anRGJtMxUIBq49YZmYyLdkihWNXG7YO5zXQEFKTKuC1NrfjM
+                CgpXXdzOj8169QMqUFXc2q3R+GDuqn8jQAWqittad8NZbVCJauK2NLXiEyuoSBVxs84G9Sk+btbZoE5F
+                x63dGo3f/OKmdTaoUNFxEzaoV7Fxuzy3KWxQsSLjdnlu084oVK64uK11rwgbUFbcLs9txvK0P1gBBcXN
+                oyiwV/Zx+8/rHjeEDfierOM2eI/N8UVAKtu4dUYmvccGHCjLuC1M9OLaL7eEDThQdnFb616JX89f960o
+                cKhs4tYZmYxr72551QNoJIu4eQwFjmuo49ZujcbG/HWPocCxDW3clqcvxe/euxOLE730EsCRhi5u3fH5
+                uPbuVqx1N9ytAf+3oYlbuzUaa90r3l0DTsS5Dz9b+S4dnqV2azSWp1djeeaSOzXgxLy1uHVGJmNp6oKo
+                AafizOPWGZmM92fXfegOnKozi9vCRC8WJ3qiBpyJfwNZdXoXr9yGPAAAAABJRU5ErkJggg==
+</property>
+        </structure>
+    </list-property>
+</report>

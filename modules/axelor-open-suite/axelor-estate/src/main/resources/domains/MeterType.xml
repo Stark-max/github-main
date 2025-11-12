@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+
+  <entity name="MeterType">
+    <string name="type" column="type" unique="true" namecolumn="true" translatable="true"/>
+    <string name="description" column="description"/>
+    <one-to-many name="typeMeter" ref="Meter" mappedBy="meterType"/>
+
+    <track>
+      <field name="type"/>
+      <field name="description"/>
+      <message if="true" on="CREATE">Meter type created</message>
+    </track>
+  </entity>
+
+</domain-models>

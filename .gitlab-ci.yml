@@ -1,0 +1,50 @@
+image: gradle:jdk18
+
+stages:
+  - pull
+  - test
+  - build
+
+variables:
+  PROJECT_DIR: "$CI_PROJECT_DIR"
+  BUILD_DIR: "$CI_PROJECT_DIR/build/libs"
+  TOMCAT_WEBAPPS_DIR: "/root/apache-tomcat-9/webapps"
+  WAR_FILE_NAME: "ROOT.war"
+
+before_script:
+  - echo "Starting CI pipeline"
+  - cd $CI_PROJECT_DIR
+
+pull:
+  stage: pull
+  script:
+    - git pull origin main
+
+test:
+  stage: test
+  script:
+    - ./gradlew test
+
+build:
+  stage: build
+  script:
+    - ./gradlew build
+    - ls -la $BUILD_DIR
+    - mv $BUILD_DIR/*.war $BUILD_DIR/$WAR_FILE_NAME
+  artifacts:
+    paths:
+      - build/libs/ROOT.war
+    expire_in: 1 hour
+
+#deploy:
+#  stage: deploy
+#  script:
+#    - rm -f $TOMCAT_WEBAPPS_DIR/*.war
+#    - |
+#      # Wait until the old files are deleted
+#      while [ -d "$TOMCAT_WEBAPPS_DIR/ROOT" ]; do
+#        echo "Waiting for Tomcat to finish deleting old files..."
+#        sleep 2
+#      done
+#    - ls -la $BUILD_DIR/$WAR_FILE_NAME
+#    - cp $BUILD_DIR/$WAR_FILE_NAME $TOMCAT_WEBAPPS_DIR/

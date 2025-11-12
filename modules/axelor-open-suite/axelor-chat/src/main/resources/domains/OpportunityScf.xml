@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+
+  <entity name="OpportunityScf">
+    <many-to-one name="opportunityId" ref="com.axelor.apps.crm.db.Opportunity"/>
+    <date name="cf_1119"/>
+    <string name="cf_1121"/>
+    <string name="cf_1123"/>
+    <date name="cf_1125"/>
+    <date name="cf_1127"/>
+    <string name="cf_1129"/>
+    <string name="cf_1131"/>
+    <decimal name="cf_1133"/>
+    <decimal name="cf_1135"/>
+    <string name="cf_1137"/>
+    <string name="cf_1139"/>
+    <string name="cf_1141"/>
+    <string name="cf_1143"/>
+    <string name="cf_1145"/>
+    <decimal name="cf_1203"/>
+    <decimal name="cf_1205"/>
+    <string name="cf_1207"/>
+    <integer name="cf_1272"/>
+    <string name="cf_1274"/>
+    <integer name="cf_1276"/>
+    <string name="cf_1280"/>
+    <string name="cf_1318"/>
+    <string name="cf_1334"/>
+    <date name="cf_1348"/>
+    <string name="cf_1402"/>
+    <string name="cf_1544"/>
+    <integer name="cf_1558"/>
+    <long name="cf_1604"/>
+    <string name="cf_1620"/>
+    <decimal name="cf_1636"/>
+    <string name="cf_1757"/>
+  </entity>
+
+</domain-models>

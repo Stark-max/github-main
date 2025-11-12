@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+              http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+    <grid title="ATC" name="atc-grid" model="com.axelor.apps.telephony.db.Atc">
+        <field name="domainName"/>
+        <field name="login"/>
+        <field name="ipAddress"/>
+        <field name="port"/>
+        <field name="rtp"/>
+        <field name="url"/>
+        <field name="numberOfUsers"/>
+    </grid>
+
+    <form title="ATC" name="atc-form" model="com.axelor.apps.telephony.db.Atc">
+        <panel title="Основная информация">
+            <field name="domainName"/>
+            <field name="login"/>
+
+            <panel name="passwordViewPanel" hiddenIf="__config__.formView == 'edit'">
+                <button name="showPasswordBtn" title="Показать пароль"
+                        onClick="action-telephony-atc-revealPassword" colSpan="4"/>
+            </panel>
+
+            <field name="ipAddress"/>
+            <field name="port"/>
+            <field name="rtp"/>
+            <field name="url"/>
+            <field name="numberOfUsers"/>
+        </panel>
+    </form>
+
+    <action-method name="action-telephony-atc-revealPassword"
+                   model="com.axelor.apps.telephony.db.Atc">
+        <call class="com.axelor.apps.telephony.web.AtcController" method="revealPassword"/>
+    </action-method>
+
+</object-views>

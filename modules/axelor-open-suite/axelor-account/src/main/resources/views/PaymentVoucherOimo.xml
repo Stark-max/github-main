@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <grid name="payment-voucher-oimo-grid" title="Payment vouchers"
+        model="com.axelor.apps.account.db.PaymentVoucher" orderBy="-paymentDate" edit-icon="false">
+    <button name="edit" onClick="action-payment-voucher-action-view-set" icon="fa fa-pen"
+            title="Edit"/>
+    <field name="partner" form-view="partner-form" grid-view="partner-grid" width="300"/>
+    <field name="paymentEstate" form-view="estate-form" grid-view="estate-grid" width="200"/>
+    <field name="paidAmount" aggregate="sum" x-scale="currency.numberOfDecimals"/>
+    <field name="paymentDate"/>
+    <field name="paymentMode" grid-view="payment-mode-grid" form-view="payment-mode-form"/>
+    <field name="user" form-view="user-form" grid-view="user-grid"/>
+    <field name="uniqPayNum"/>
+    <field name="createdOn"/>
+    <field name="paymentEstate.estateAccount"/>
+    <field name="currency" form-view="currency-form" grid-view="currency-grid"/>
+    <field name="currency.numberOfDecimals" hidden="true"/>
+    <field name="statusSelect"/>
+  </grid>
+
+  <form name="payment-voucher-oimo-form" title="Payment"
+        model="com.axelor.apps.account.db.PaymentVoucher"
+        onNew="action-account-payment-voucher-onnew-group-oimo"
+        onLoad="action-account-payment-voucher-onload-group-oimo"
+        onSave="action-account-payment-voucher-on-save-group-oimo" width="large">
+    <panel name="mainPanel" title="Payment" showTitle="false"
+           readonlyIf="statusSelect == 2 || statusSelect == 3" itemSpan="12">
+      <field name="statusSelect" title="Status" colSpan="12" readonly="true" showTitle="false"
+             widget="NavSelect" x-order="priority"/>
+      <field name="uniqPayNum" showTitle="false">
+        <viewer depends="uniqPayNum">
+          <![CDATA[
+						<>
+							<h3>
+								<span>{_t('Payment N°')} {uniqPayNum}</span>
+							</h3>
+						</>
+					]]>
+        </viewer>
+      </field>
+      <field name="paymentService" title="Service" colSpan="3" required="true"/>
+      <field name="paymentDate" title="Payment date" colSpan="3" required="true"
+             onChange="action-group-payment-voucher-reset-imputation-oimo,save" canEdit="false"/>
+      <field name="operationTypeSelect" colSpan="3"/>
+      <field name="paidAmount" colSpan="3"
+             onChange="action-group-payment-voucher-reset-imputation-oimo" required="true"/>
+      <field name="company" canEdit="false" widget="SuggestBox" colSpan="4"
+             form-view="company-form" grid-view="company-grid" hidden="true"
+             onChange="action-payment-voucher-method-fill-bank-details-oimo,action-payment-voucher-record-value-for-collection-account-oimo"/>
+      <!-- <field name="hasAutoInput" colSpan="4" hidden="true"/> -->
+    </panel>
+
+    <panel name="payerPanel" title="Payer" itemSpan="12" readonlyIf="statusSelect > 1">
+      <field name="txnId" colSpan="4" readonly="false"/>
+      <field name="paymentEstate" colSpan="4" onChange="action-payment-set-estate-onchange"
+             requiredIf="paymentEstate == null"/>
+      <field name="partner" form-view="partner-form" grid-view="partner-grid" colSpan="5"
+             domain=":company member of self.companySet"
+             onChange="action-group-payment-voucher-reset-imputation-oimo,action-payment-voucher-reset-due-element-list-oimo,action-pv-record-default-partner-inf-oimo,action-payment-voucher-method-fill-bank-details-oimo,action-payment-voucher-record-value-for-collection-account-oimo,action-payment-voucher-record-cheque-owner-oimo,action-payment-voucher-record-cheque-due-date-oimo"
+             onSelect="action-payment-voucher-set-partner-domain-oimo"/>
+      <field name="paymentMode" grid-view="payment-mode-grid" form-view="payment-mode-form"
+             colSpan="3" widget="SuggestBox" title="Payment Source"
+             onChange="action-group-account-payment-voucher-paymentmode-onchange-oimo"/>
+      <!-- onSelect="action-set-payment-mode-domain-oimo"/> -->
+
+      <field name="paymentMode.typeSelect" colSpan="12" hidden="true"/>
+      <field name="paymentMode.inOutSelect" colSpan="12" hidden="true"/>
+      <field name="paymentMode.accountingTriggerSelect" colSpan="12" hidden="true"/>
+    </panel>
+    <!-- <panel name="testPaymentFields"> -->
+    <!-- <field name="chequeNumber"/> -->
+    <!-- <field name="chequeBank"/> -->
+    <!-- <field name="chequeOwner"/> -->
+    <!-- <field name="chequeDate"/> -->
+    <!-- <field name="chequeDueDate"/> -->
+    <!-- </panel> -->
+
+    <!-- <panel name="paymentInfoPanel" readonlyIf="statusSelect == 2 || statusSelect == 3" -->
+    <!-- colSpan="12"> -->
+    <!-- &lt;!&ndash; <field name="paymentSource" colSpan="4"/> &ndash;&gt; -->
+    <!-- &lt;!&ndash; <field name="generatedMove" form-view=""/> &ndash;&gt; -->
+    <!-- <panel-related field="paymentService" canMove="true" canRemove="true" -->
+    <!-- canNew="true" colSpan="12" orderBy="name"> -->
+    <!-- <field name="name"/> -->
+    <!-- <field name="salePrice"/> -->
+    <!-- <field name="productTypeSelect"/> -->
+    <!-- </panel-related> -->
+    <!-- &lt;!&ndash; <panel-related name="invoiceLineListPanel" field="invoiceSumToPay" &ndash;&gt; -->
+    <!-- &lt;!&ndash; canNew="statusSelect == 1" canRemove="statusSelect == 1" &ndash;&gt; -->
+    <!-- &lt;!&ndash; readonlyIf="statusSelect == 3 || partner == null" form-view="invoice-oimo-form"
+      &ndash;&gt; -->
+    <!-- &lt;!&ndash; canMove="true" &ndash;&gt; -->
+    <!-- &lt;!&ndash; orderBy="sequence" height="30"> &ndash;&gt; -->
+    <!-- &lt;!&ndash; </panel-related> &ndash;&gt; -->
+
+    <!-- <panel name="gapPanel" colSpan="9"/> -->
+    <!-- </panel> -->
+
+    <panel sidebar="true" name="actionsPanel" title="Actions" stacked="true"
+           hideIf="createdOn">
+      <button name="confirmPaymentVoucherBtn" title="Confirm payment" hidden="true"
+              onClick="action-group-account-payment-voucher-confirm-click-oimo"
+              showIf="statusSelect == 1 || !id"
+              readonlyIf="paidAmount == 0 || (moveLine != null &amp;&amp; payVoucherElementToPayList.length == 0)"/>
+      <button name="printPaymentVoucherBtn" title="Print receipt" hidden="true" showIf="id"
+              icon="fa-print" onClick="save,action-method-print-birt"/>
+    </panel>
+
+    <panel sidebar="true" name="paymentVoucherSidePanel" title="Additional Info" colSpan="12"
+           hidden="true" showIf="id">
+      <field name="createdBy" colSpan="6"/>
+      <field name="createdOn" colSpan="6"/>
+    </panel>
+    <panel-mail name="mailPanel">
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <action-group name="action-account-payment-voucher-onnew-group-oimo">
+    <action name="action-record-payment-voucher-default-record-oimo"/>
+    <action name="action-payment-voucher-method-reset-imputation-oimo"/>
+    <action name="action-payment-voucher-getDate-oimo"/>
+    <action name="action-payment-voucher-method-set-receipt-display-oimo"/>
+    <action name="action-attrs-payment-voucher-readonly-status-oimo"/>
+    <action name="action-attrs-payment-voucher-manage-bank-details-oimo"/>
+    <!-- <action name="action-pv-attrs-auto-imputation-oimo"/> -->
+    <action name="action-payment-voucher-from-invoice-oimo" if="_invoice"/>
+    <!-- <action name="action-attrs-payment-voucher-hide-trading-name-oimo"/> -->
+    <action name="action-payment-voucher-record-value-for-collection-account-oimo"/>
+    <action name="action-payment-voucher-record-cheque-owner-oimo"/>
+    <action name="action-payment-voucher-record-cheque-due-date-oimo"/>
+    <action name="save" if="_invoice"/>
+  </action-group>
+
+  <action-record name="action-record-payment-voucher-default-record-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="user" expr="eval:__user__"/>
+    <field name="company" expr="eval:__user__.activeCompany"
+           if="__user__.activeCompany != null"/>
+    <field name="company" expr="eval:__repo__(Company).all().fetchOne()"
+           if="__user__.activeCompany == null &amp;&amp; __repo__(Company).all().count() == 1"/>
+    <field name="operationTypeSelect"
+           expr="eval: _operationTypeSelect == null ? 2 : _operationTypeSelect"/>
+    <field name="currency" expr="eval:__user__.activeCompany?.currency"/>
+    <field name="currency" expr="eval:__repo__(Company).all().fetchOne()?.currency"
+           if="__user__.activeCompany == null &amp;&amp; __repo__(Company).all().count() == 1"/>
+    <field name="statusSelect" expr="eval: 1"/>
+    <field name="paymentEstate"
+           expr="eval:paymentEstate != null ? __repo__(Estate).find(paymentEstate.id) : null"/>
+    <field name="partner"
+           expr="eval: paymentEstate != null ? paymentEstate.estateSubscriber : null"/>
+    <field name="paymentService"
+           expr="eval: paymentEstate?.tariff?.size() == 1 ? paymentEstate.tariff.iterator().next() : null"
+           if="paymentEstate != null"/>
+
+  </action-record>
+
+  <action-method name="action-payment-voucher-method-reset-imputation-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController" method="resetImputation"/>
+  </action-method>
+
+  <action-record name="action-payment-voucher-getDate-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="paymentDate" expr="eval: __config__.date"/>
+  </action-record>
+
+  <action-method name="action-payment-voucher-method-set-receipt-display-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="setReceiptDisplay"/>
+  </action-method>
+
+  <action-attrs name="action-attrs-payment-voucher-readonly-status-oimo">
+    <attribute name="readonly" for="paidGroup"
+               expr="eval: statusSelect > com.axelor.apps.account.db.repo.PaymentVoucherRepository.STATUS_DRAFT"/>
+  </action-attrs>
+
+  <action-attrs name="action-attrs-payment-voucher-manage-bank-details-oimo">
+    <attribute name="hidden"
+               expr="eval: !__config__.app.getApp('base')?.getManageMultiBanks()" for="companyBankDetails"/>
+    <attribute name="required"
+               expr="eval: __config__.app.getApp('base')?.getManageMultiBanks()" for="companyBankDetails"/>
+  </action-attrs>
+
+  <!-- <action-attrs name="action-pv-attrs-auto-imputation-oimo"> -->
+  <!-- <attribute name="hidden" for="hasAutoInput" -->
+  <!-- expr="eval: __repo__(AccountConfig).all().filter('self.company.id = ?1',company?.id).fetchOne()?.autoReconcileOnPayment
+    == false"/> -->
+  <!-- <attribute name="value" for="hasAutoInput" -->
+  <!-- expr="eval: __repo__(AccountConfig).all().filter('self.company.id = ?1',company?.id).fetchOne()?.autoReconcileOnPayment
+    == true"/> -->
+  <!-- </action-attrs> -->
+
+  <action-method name="action-payment-voucher-from-invoice-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController" method="initFromInvoice"/>
+  </action-method>
+
+  <!-- <action-attrs name="action-attrs-payment-voucher-hide-trading-name-oimo" -->
+  <!-- model="com.axelor.apps.account.db.PaymentVoucher"> -->
+  <!-- <attribute name="hidden" for="tradingName" -->
+  <!-- expr="eval: !__config__.app.getApp('base')?.getEnableTradingNamesManagement()"/> -->
+  <!-- </action-attrs> -->
+
+  <action-group name="action-account-payment-voucher-onload-group-oimo">
+    <action name="action-payment-voucher-method-set-receipt-display-oimo"/>
+    <action name="action-attrs-payment-voucher-readonly-status-oimo"/>
+    <action name="action-attrs-payment-voucher-manage-bank-details-oimo"/>
+    <!-- <action name="action-attrs-payment-voucher-hide-trading-name-oimo"/> -->
+  </action-group>
+
+  <action-group name="action-group-payment-voucher-reset-imputation-oimo"
+                model="com.axelor.apps.account.db.PaymentVoucher">
+    <action name="action-payment-voucher-method-reset-imputation-oimo"
+            if="payVoucherElementToPayList"/>
+  </action-group>
+
+  <action-method name="action-payment-voucher-method-fill-bank-details-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="fillCompanyBankDetails"/>
+  </action-method>
+
+  <action-record
+          name="action-payment-voucher-record-value-for-collection-account-oimo"
+          model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="valueForCollectionAccount"
+           expr="eval: __repo__(AccountManagement).find(paymentMode,companyBankDetails,company).globalAccountingCashAccount"
+           if="paymentMode &amp;&amp; companyBankDetails &amp;&amp; company"/>
+    <field name="valueForCollectionAccount" expr="eval: null"
+           if="!paymentMode || !companyBankDetails || !company"/>
+  </action-record>
+
+
+  <action-record name="action-payment-voucher-reset-due-element-list-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="payVoucherDueElementList" expr="eval: null"/>
+  </action-record>
+
+  <action-record name="action-pv-record-default-partner-inf-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="currency" expr="eval: partner ? partner.currency : company?.currency"/>
+  </action-record>
+
+  <action-record name="action-payment-voucher-record-cheque-owner-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="chequeOwner"
+           expr="eval: paymentMode?.typeSelect == 7 &amp;&amp; paymentMode?.inOutSelect == 1? partner?.fullName : null"/>
+  </action-record>
+
+  <action-record name="action-payment-voucher-record-cheque-due-date-oimo"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="chequeDueDate"
+           expr="eval: paymentMode?.typeSelect == 7 &amp;&amp; paymentMode?.inOutSelect == 1? paymentDate : null"/>
+  </action-record>
+
+  <action-attrs name="action-payment-voucher-set-partner-domain-oimo">
+    <attribute name="domain" for="partner"
+               expr="eval:'self.isContact = false AND self.isSupplier = true AND :company member of self.companySet'"
+               if="operationTypeSelect == 1 || operationTypeSelect == 2"/>
+    <attribute name="domain" for="partner"
+               expr="eval:'self.isContact = false AND self.isCustomer = true AND :company member of self.companySet'"
+               if="operationTypeSelect == 3 || operationTypeSelect == 4"/>
+  </action-attrs>
+
+  <action-group name="action-group-account-payment-voucher-paymentmode-onchange-oimo">
+    <action name="action-payment-voucher-method-set-receipt-display-oimo"/>
+    <action name="action-attrs-payment-voucher-readonly-status-oimo"/>
+    <action name="action-payment-voucher-method-fill-bank-details-oimo"/>
+    <action name="action-payment-voucher-record-value-for-collection-account-oimo"
+            if="paymentMode?.typeSelect == 7"/>
+    <action name="action-payment-voucher-record-cheque-owner-oimo"/>
+    <action name="action-payment-voucher-record-cheque-due-date-oimo"/>
+    <!-- <action name="action-payment-voucher-record-amount-paid-oimo"/> -->
+  </action-group>
+
+  <!-- <action-record name="action-payment-voucher-record-amount-paid-oimo" -->
+  <!-- model="com.axelor.apps.account.db.PaymentVoucher"> -->
+  <!-- <field name="paidAmount" -->
+  <!-- expr="call:com.axelor.apps.account.service.payment.paymentvoucher.PaymentVoucherLoadService:getInvoiceToPay(paymentEstate,paymentMode)" -->
+  <!-- if="paymentEstate != null"/> -->
+  <!-- </action-record> -->
+
+  <!-- <action-attrs name="action-set-payment-mode-domain-oimo"> -->
+  <!-- <attribute name="domain" for="paymentMode" -->
+  <!-- expr="eval:'self.inOutSelect = ' + {inTaxTotal ? '1' : '2'}.call()" -->
+  <!-- if="(operationTypeSelect == 1 || operationTypeSelect == 4) &amp;&amp; inTaxTotal &lt; 0"/> -->
+  <!-- <attribute name="domain" for="paymentMode" expr="eval:'self.inOutSelect = 2'" -->
+  <!-- if="(operationTypeSelect == 1 || operationTypeSelect == 4) &amp;&amp; inTaxTotal &gt;= 0"/> -->
+
+  <!-- <attribute name="domain" for="paymentMode" expr="eval:'self.inOutSelect = 1'" -->
+  <!-- if="(operationTypeSelect == 2 || operationTypeSelect == 3) &amp;&amp; inTaxTotal &gt;= 0"/> -->
+  <!-- <attribute name="domain" for="paymentMode" -->
+  <!-- expr="eval:'self.inOutSelect = ' + {inTaxTotal ? '2' : '1'}.call()" -->
+  <!-- if="(operationTypeSelect == 2 || operationTypeSelect == 3) &amp;&amp; inTaxTotal &lt; 0"/> -->
+  <!-- </action-attrs> -->
+
+  <action-group name="action-group-account-payment-voucher-confirm-click-oimo">
+    <action name="save"/>
+    <action name="action-method-account-payment-voucher-ask-oimo"/>
+    <action name="action-method-account-payment-voucher-confirm-oimo"/>
+    <action name="action-attrs-payment-voucher-readonly-status-oimo"/>
+    <!-- <action name="action-method-payment-get-transaction-num-oimo"/> -->
+  </action-group>
+
+  <!-- <action-record name="action-method-payment-get-transaction-num-oimo" -->
+  <!-- model="com.axelor.apps.account.db.PaymentVoucher"> -->
+  <!-- <field name="paymentTransaction" -->
+  <!-- expr="call:com.axelor.apps.account.service.payment.paymentvoucher.PaymentVoucherLoadService:getPaymentTransaction(id).getPaymentTransactionId()"/> -->
+  <!-- </action-record> -->
+
+  <action-method name="action-method-account-payment-voucher-ask-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="askPaymentVoucher"/>
+  </action-method>
+
+  <action-method name="action-method-account-payment-voucher-confirm-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="confirmPaymentVoucher"/>
+  </action-method>
+
+  <action-record name="action-payment-set-estate-onchange"
+                 model="com.axelor.apps.account.db.PaymentVoucher">
+    <field name="partner" expr="eval: paymentEstate.estateSubscriber"/>
+    <field name="paymentService" expr="eval: paymentEstate.tariff" if="paymentEstate != null"/>
+    <!-- <field name="invoiceSumToPay" expr="call:com.axelor.apps.account.service.payment.paymentvoucher.PaymentVoucherLoadService:getInvoiceToPay(estateId)"/> -->
+  </action-record>
+
+  <action-method name="action-payment-voucher-action-view-set">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="paymentVoucherShow"/>
+  </action-method>
+
+  <action-group name="action-account-payment-voucher-on-save-group-oimo">
+    <action name="action-set-number-payment-oimo"/>
+  </action-group>
+
+  <action-method name="action-set-number-payment-oimo">
+    <call class="com.axelor.apps.account.web.PaymentVoucherController"
+          method="paymentVoucherSetNum"/>
+  </action-method>
+
+  <!-- <action-record name="action-set-status" model="com.axelor.apps.account.db.PaymentVoucher"> -->
+  <!-- <field name="statusSelect" expr="eval:1"/> -->
+  <!-- </action-record> -->
+
+</object-views>

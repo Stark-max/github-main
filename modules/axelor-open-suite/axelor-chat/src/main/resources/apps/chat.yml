@@ -1,0 +1,14 @@
+---
+name: Chat
+code: chat
+typeSelect: standard
+installOrder: 2245
+description: |
+  CRM Technologies
+image: chat.png
+modules:
+  axelor-chat
+dependsOn:
+  - base
+  - estate
+sequence: 34

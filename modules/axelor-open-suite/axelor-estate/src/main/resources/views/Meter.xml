@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid title="Meters" name="meter-grid" model="com.axelor.apps.estate.db.Meter" css="toolbar"
+    edit-icon="false">
+    <button name="edit" onClick="action-meter-action-view-set" icon="fa fa-pen" title="Edit"/>
+    <field name="meterName"/>
+    <field name="integrationApi"/>
+    <field name="meterPlacement"/>
+    <field name="createdOn"/>
+    <field name="meterType"/>
+    <field name="meterEstate"/>
+  </grid>
+
+  <form title="Meter" name="meter-form" model="com.axelor.apps.estate.db.Meter"
+    onNew="action-group-meter-on-new">
+    <!-- onLoad="action-group-meter-on-load">&lt;!&ndash;onSave="action-group-meter-on-save">&ndash;&gt; -->
+    <!-- Meter part -->
+    <panel name="meterPanel">
+      <field name="$viewerTags" showTitle="false" readonly="true" colSpan="12">
+        <viewer><![CDATA[
+                    <>
+						<Box as="h4" d="flex" justifyContent="flex-start" gap="4" alignItems="center">
+							<Box as="span" me={2}><span>{_t('Meter')}</span> </Box>
+							</Box>
+					</>
+]]></viewer>
+      </field>
+      <field name="meterEstate" placeholder="Locality, District, Street, Estate num"
+        colSpan="4" requiredIf="!id"/>
+      <field name="meterName" colSpan="2" placeholder="ХХХХХ"
+        requiredIf="!id &amp;&amp; meterType" x-bind="{{meterName|unaccent|uppercase}}"
+        onChange="action-meter-exist-check"/>
+
+      <field name="meterType" placeholder="Water" colSpan="3" canEdit="false" requiredIf="!id"/>
+      <field name="meterDiam" colSpan="3"/>
+      <field name="meterPlacement" placeholder="К1" colSpan="3" canNew="true"
+        form-view="meter-placement-form"/>
+
+    </panel>
+    <!-- Description part -->
+    <panel name="meterDescription" canCollapse="true"
+      collapseIf="true &amp;&amp; meterDescription == null" title="Description" colSpan="12">
+      <field name="meterDescription" colSpan="12" showTitle="false" widget="html" height="200"/>
+    </panel>
+    <!--Addition info part -->
+    <panel sidebar="true" name="additionalSidePanel" title="Additional info" colSpan="12"
+      hidden="true" showIf="id">
+      <field name="createdBy" placeholder="Jack Smith" canEdit="false" canView="false"
+        canNew="false" colSpan="6"/>
+      <field name="createdOn" colSpan="6"/>
+
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <action-group name="action-group-meter-on-new">
+    <action name="action-meter-default-record-new"/>
+  </action-group>
+
+  <action-record name="action-meter-default-record-new"
+    model="com.axelor.apps.estate.db.Meter">
+    <field name="meterEstate" expr="eval:__repo__(Estate).find(_meterEstate.id)"
+      if="_meterEstate != null"/>
+    <field name="integrationApi"
+      expr="eval: __repo__(Integration).all().filter('self.isChosen = true').fetchOne()"/>
+  </action-record>
+
+  <!-- <action-group name="action-group-meter-on-load"> -->
+  <!-- <action name="action-meter-action-view-set"/> -->
+  <!-- </action-group> -->
+
+  <action-method name="action-meter-action-view-set">
+    <call class="com.axelor.apps.estate.web.MeterController" method="meterView"/>
+  </action-method>
+
+  <action-method name="action-meter-exist-check">
+    <call class="com.axelor.apps.estate.web.MeterController" method="meterCheckApi"/>
+  </action-method>
+
+</object-views>

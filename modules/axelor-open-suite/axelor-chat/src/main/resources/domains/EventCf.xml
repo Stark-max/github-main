@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_7.0.xsd">
+
+  <module name="chat" package="com.axelor.apps.chat.db"/>
+
+  <entity name="EventCf">
+    <string name="cf_1209" title="Custom field 1209"/>
+    <string name="cf_1238" default="0" title="Custom field 1238"/>
+    <string name="cf_1240" title="Custom field 1240"/>
+    <string name="cf_1242" default="" title="Custom field 1242"/>
+    <date name="cf_1252"/>
+    <date name="cf_1254"/>
+    <time name="cf_1256"/>
+    <time name="cf_1258"/>
+    <string name="cf_1286"/>
+    <string name="cf_1352"/>
+    <string name="cf_1378"/>
+    <string name="cf_1388"/>
+    <many-to-one name="parentEvent" ref="com.axelor.apps.crm.db.Event"/>
+    <string name="cf_1564"/>
+    <string name="cf_1566"/>
+    <string name="cf_1568"/>
+    <string name="cf_1582"/>
+    <string name="cf_1638"/>
+    <decimal name="cf_1640"/>
+
+    <integer name="cf_1290" title="Custom field 1290"/>
+    <string name="cf_1414" default="" title="Custom field 1414"/>
+    <string name="cf_1536" default="0" title="Custom field 1536"/>
+    <string name="cf_1560" default="0" title="Custom field 1560"/>
+    <string name="cf_1634" default="0" title="Custom field 1634"/>
+  </entity>
+
+</domain-models>

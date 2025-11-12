@@ -1,0 +1,50 @@
+buildscript {
+  repositories {
+    gradlePluginPortal()
+  }
+  dependencies {
+    classpath "com.diffplug.spotless:spotless-plugin-gradle:6.25.0"
+  }
+}
+File spotlessXmlFile = file("${projectDir}/gradle/spotless.xml.prefs")
+allprojects { p ->
+
+  apply plugin: com.diffplug.gradle.spotless.SpotlessPlugin
+
+  spotless {
+    java {
+      target fileTree(projectDir) {
+        include '**/*.java'
+        exclude '**/build/**'
+        exclude '**/bin/**'
+        exclude '**/out/**'
+      }
+      googleJavaFormat()
+    }
+//    xml {
+//      target fileTree(projectDir) {
+//        include '**/*.xml'
+//        exclude '**/build/**'
+//        exclude '**/bin/**'
+//        exclude '**/.project/**'
+//        exclude '**/.classpath/**'
+//        exclude '**/.settings/**'
+//        exclude '**/.metadata/**'
+//        exclude '**/out/**'
+//        exclude '**/.idea/**'
+//      }
+//      eclipseWtp('xml').configFile(spotlessXmlFile)
+//      trimTrailingWhitespace()
+//    }
+  }
+
+  if (p.file('src/main/resources/domains').exists()) {
+    p.afterEvaluate {
+      p.spotlessJava.dependsOn(p.generateCode)
+    }
+  }
+
+  build.dependsOn 'spotlessApply'
+}
+
+task formatCode(dependsOn: ['licenseFormat', 'spotlessApply'])

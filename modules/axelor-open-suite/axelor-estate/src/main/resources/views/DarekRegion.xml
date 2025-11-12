@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="darek-grid" title="Darek regions" model="com.axelor.apps.estate.db.DarekRegion"
+    orderBy="nameRu,type">
+    <menubar>
+      <menu title="Tools" icon="fa-wrench">
+        <item title="Generate" name="darekGeneration" action="action-get-value-from-api"/>
+      </menu>
+    </menubar>
+    <field name="nameRu"/>
+    <field name="typeKgShort"/>
+  </grid>
+
+  <form name="darek-form" title="Darek region" model="com.axelor.apps.estate.db.DarekRegion">
+    <panel>
+      <field name="darekId" requiredIf="!id"/>
+      <field name="nameRu"/>
+      <field name="nameEn"/>
+      <field name="nameKg"/>
+      <field name="ikaoA3"/>
+      <field name="type"/>
+      <field name="typeKg"/>
+      <field name="typeKgShort"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+
+  <action-method name="action-get-value-from-api">
+    <call class="com.axelor.apps.estate.web.DarekController" method="generateDarek"/>
+  </action-method>
+
+</object-views>

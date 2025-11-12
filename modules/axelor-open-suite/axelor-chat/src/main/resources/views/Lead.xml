@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <grid name="lead-chat-grid" title="Leads" model="com.axelor.apps.crm.db.Lead"
+    orderBy="-contactDate">
+    <menubar>
+      <menu name="leadReportsMenu" title="Reports" icon="fa-files-o">
+        <item name="printItem" title="Print" action="action-method-print-birt-list"/>
+      </menu>
+      <menu name="leadToolsMenu" title="Tools" icon="fa-wrench">
+        <item name="assignToMeItem" title="Assign to me"
+          action="action-lead-method-assign-to-me-multiple"/>
+        <item name="checkDuplicateItem" title="Check duplicate"
+          action="action-general-check-duplicate-records"/>
+      </menu>
+    </menubar>
+
+    <hilite color="warning"
+      if="(user == null || contactDate == null) &amp;&amp; $moment(todayDate).diff(createdOn,'days') &gt;= 15"/>
+    <hilite color="danger" if="$moment(todayDate).diff(updatedOn,'days') &gt;= 15"/>
+
+    <field name="createdOn" hidden="true"/>
+    <field name="updatedOn" hidden="true"/>
+    <field name="simpleFullName"/>
+    <field name="enterpriseName"/>
+    <field name="fixedPhone" widget="phone" x-placeholder-number-type="FIXED_LINE"/>
+    <field name="emailAddress.address"/>
+    <field name="contactDate"/>
+    <field name="user" form-view="user-form" grid-view="user-grid"/>
+    <field name="leadStatus" title="Status"/>
+    <field name="leadScoringSelect" widget="ImageSelect" x-labels="false"/>
+    <button name="grabLeadBtn" hideIf="user.id == _internalUserId" icon="fa-suitcase"
+      help="Take charge" onClick="action-lead-method-assign-to-me"/>
+    <button name="scheduleEventBtn" title="Schedule Event" icon="fa-group"
+      onClick="action-lead-view-schedule-event"/>
+    <button name="sendByEmailBtn" title="Send Email" icon="fa-envelope"
+      onClick="action-send-by-email-with-template"/>
+  </grid>
+
+  <form name="lead-chat-form" title="Lead" model="com.axelor.apps.crm.db.Lead"
+    onLoad="action-group-crm-lead-onload" onNew="action-group-crm-lead-onnew"
+    onSave="action-crm-lead-method-check-name,action-lead-method-show-duplicate-records-fullname">
+
+    <panel colSpan="12" name="leadStatusAndName">
+      <panel colSpan="2">
+        <field name="picture" showTitle="false" colSpan="12" widget="Image">
+          <viewer><![CDATA[
+
+        		<>
+ 					{id && <Image src={$image('id', 'content')} style={{ width: "80%" }}></Image>}
+ 					{!id && _parent.partnerTypeSelect != 2 && <Image src="img/company-default.jpg" style={{ width: "80%" }}></Image>}
+ 					{!id && _parent.partnerTypeSelect == 2 && _parent.titleSelect == 1 && <Image src="img/partner-m-default.png" style={{ width: "80%" }}></Image>}
+ 					{!id && _parent.partnerTypeSelect == 2 && _parent.titleSelect == 2 && <Image src="img/partner-w-default.png" style={{ width: "80%" }}></Image>}
+ 					{!id && _parent.partnerTypeSelect == 2 && (_parent.titleSelect > 2 || !_parent.titleSelect) && <Image src="img/partner-default.png" style={{ width: "80%" }}></Image>}
+	</>
+
+      ]]></viewer>
+        </field>
+      </panel>
+      <panel>
+        <field name="leadStatus" showTitle="false" colSpan="3">
+          <viewer><![CDATA[
+              <span style="
+                display: inline-block;
+                padding: 0.25rem 0.6rem;
+                font-size: 75%;
+                font-weight: 600;
+                color: #fff;
+                background-color: #0d6efd;
+                border-radius: 1rem;">
+                {{ record.leadStatus && record.leadStatus.name
+                   ? record.leadStatus.name
+                   : '' }}
+              </span>
+            ]]></viewer>
+        </field>
+        <spacer colSpan="9"/>
+        <field name="simpleFullName" showTitle="false" colSpan="12">
+          <viewer depends="simpleFullName">
+                        <![CDATA[
+                            <>
+                                <h4>
+                                    <span>{simpleFullName}</span>
+                                </h4>
+                            </>
+                        ]]>
+          </viewer>
+          <editor>
+            <field name="simpleFullName" showTitle="true" colSpan="12" height="2px"/>
+          </editor>
+        </field>
+      </panel>
+    </panel>
+
+    <panel name="leadDescriptionPanel" title="Description">
+      <field name="description" colSpan="12" widget="html" x-lite="true"/>
+      <field name="sourceDescription" colSpan="12" widget="html" x-lite="true"/>
+    </panel>
+
+    <panel-tabs>
+      <panel name="leadMainInfoPanel" title="General Info">
+        <panel name="leadContactPanel" colSpan="12">
+          <field name="firstName" colSpan="6"/>
+          <field name="name" colSpan="6"/>
+          <field name="fixedPhone" widget="phone" colSpan="6"
+            x-placeholder-number-type="FIXED_LINE"/>
+          <field name="mobilePhone" widget="phone" colSpan="6"/>
+          <field name="emailAddress" colSpan="6" canSelect="false"
+            form-view="email-address-simple-form" x-show-icons="false">
+            <editor x-show-titles="false" x-viewer="true">
+              <field name="address" widget="email" colSpan="12"
+                placeholder="whatever@example.com"/>
+            </editor>
+          </field>
+          <field name="jobTitleFunction" colSpan="6"/>
+          <field name="source" colSpan="6" canNew="true"/>
+          <field name="webSite" colSpan="6" widget="url" placeholder="http://www.url.com"/>
+          <field name="user" colSpan="6" form-view="user-form" grid-view="user-grid"/>
+          <field name="enterpriseName" colSpan="6" placeholder="Enterprise name"/>
+          <field name="type" colSpan="6" grid-view="partner-category-grid"
+            form-view="partner-category-form"/>
+          <field name="industrySector" colSpan="6" form-view="industry-sector-form"
+            grid-view="industry-sector-grid" canNew="true"/>
+          <field name="contactDate" colSpan="6" widget="Date"/>
+        </panel>
+      </panel>
+      <panel name="leadAddressPanel" title="Address">
+        <panel colSpan="12">
+          <field name="primaryAddress" colSpan="12"/>
+          <field name="primaryCity" colSpan="6" form-view="city-form" grid-view="city-grid"
+            onChange="action-attrs-lead-set-primary-state-country-postal-code" canNew="true"/>
+          <field name="primaryPostalCode" colSpan="6"/>
+          <field name="primaryState" colSpan="6" form-view="region-form"
+            grid-view="region-grid" canNew="true"/>
+          <field name="primaryCountry" colSpan="6" form-view="country-form"
+            grid-view="country-grid"/>
+        </panel>
+      </panel>
+    </panel-tabs>
+
+    <panel name="sidebarInfoPanel" sidebar="true">
+      <field name="createdOn" colSpan="6"/>
+      <field name="createdBy" colSpan="6"/>
+      <field name="updatedOn" colSpan="6"/>
+      <field name="updatedBy" colSpan="6"/>
+    </panel>
+
+    <panel-mail name="mailPanel">
+      <mail-messages/>
+    </panel-mail>
+
+  </form>
+
+  <action-attrs name="action-attrs-lead-set-primary-state-country-postal-code">
+    <attribute if="eval: primaryCity?.department?.region" name="value"
+      expr="eval: primaryCity.department.region" for="primaryState"/>
+    <attribute if="eval: primaryCity?.country" name="value"
+      expr="eval: primaryCity.country" for="primaryCountry"/>
+    <attribute name="value" for="primaryPostalCode" expr="eval: primaryCity?.zip"/>
+    <attribute name="readonly" expr="eval: primaryCity?.department?.region ? true: false"
+      for="primaryState"/>
+    <attribute name="readonly" expr="eval: primaryCity?.country ? true: false"
+      for="primaryCountry"/>
+    <attribute name="readonly" expr="eval: primaryCity?.zip ? true: false"
+      for="primaryPostalCode"/>
+  </action-attrs>
+
+  <action-method name="action-lead-method-set-social-network-url">
+    <call class="com.axelor.apps.crm.web.LeadController" method="setSocialNetworkUrl"/>
+  </action-method>
+
+  <action-group name="action-group-crm-lead-onload">
+    <action name="action-lead-method-set-social-network-url"/>
+    <action name="action-crm-lead-method-check-name"/>
+    <action name="action-lead-method-compute-is-lost"/>
+    <action name="action-lead-attrs-display-lost-reason"/>
+  </action-group>
+
+  <action-method name="action-lead-method-compute-is-lost">
+    <call class="com.axelor.apps.crm.web.LeadController" method="computeIsLost"/>
+  </action-method>
+
+  <action-attrs name="action-lead-attrs-display-lost-reason">
+    <attribute name="hidden" for="lostReason"
+      expr="eval: __this__?.leadStatus?.id != __config__.app.getApp('crm')?.lostLeadStatus?.id"/>
+  </action-attrs>
+
+  <action-group name="action-group-crm-lead-onnew">
+    <action name="action-lead-validate-default-status"/>
+    <action name="action-lead-default-record-new"/>
+  </action-group>
+
+  <action-validate name="action-lead-validate-default-status">
+    <error message="Please fill default lead status in App CRM configuration."
+      if="!__config__.app.getApp('crm')?.leadDefaultStatus"/>
+  </action-validate>
+
+  <action-record name="action-lead-default-record-new"
+    model="com.axelor.apps.crm.db.Lead">
+    <field name="statusSelect" expr="1"/>
+    <field name="contactDate" expr="eval:__config__.date" if="contactDate == null"/>
+    <field name="user" expr="eval:__user__"/>
+    <field name="team"
+      expr="call:com.axelor.apps.base.service.user.UserService:getUserActiveTeam()"/>
+    <field name="leadStatus" expr="eval: __config__.app.getApp('crm')?.leadDefaultStatus"/>
+    <field name="agency" expr="eval:__user__.activeAgency"/>
+    <field name="company" expr="eval:__user__.activeCompany"
+      if="__user__.activeCompany != null"/>
+    <field name="company" expr="eval:__repo__(Company).all().fetchOne()"
+      if="__user__.activeCompany == null &amp;&amp; __repo__(Company).all().count() == 1"/>
+  </action-record>
+
+  <action-method name="action-crm-lead-method-check-name">
+    <call class="com.axelor.apps.crm.web.LeadController" method="checkLeadName"/>
+  </action-method>
+
+  <action-method name="action-lead-method-show-duplicate-records-fullname">
+    <call class="com.axelor.apps.crm.web.LeadController" method="showDuplicateRecordsFullName"/>
+  </action-method>
+
+  <action-group name="action-lead-group-lead-status-onchange">
+    <action name="action-lead-validate-lead-convert-error"
+      if="eval: __this__?.leadStatus?.id == __config__.app.getApp('crm')?.convertedLeadStatus?.id"/>
+    <action name="action-lead-validate-lead-lose-error"
+      if="eval: __this__?.leadStatus?.id == __config__.app.getApp('crm')?.lostLeadStatus?.id"/>
+    <action name="action-lead-record-clear-lost-reason"
+      if="eval: __this__?.leadStatus?.id != __config__.app.getApp('crm')?.lostLeadStatus?.id"/>
+    <action name="save"/>
+  </action-group>
+
+
+</object-views>

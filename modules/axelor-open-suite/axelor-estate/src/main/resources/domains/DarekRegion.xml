@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+
+  <sequence name="darek.id.region.seq" initial="1" increment="1" padding="4"/>
+
+  <entity name="DarekRegion">
+    <string name="darekId" unique="true" sequence="darek.id.region.seq"/>
+    <string name="nameRu" namecolumn="true"/>
+    <string name="nameEn"/>
+    <string name="nameKg"/>
+    <string name="ikaoA3"/>
+    <string name="type"/>
+    <string name="typeKg"/>
+    <string name="typeKgShort"/>
+
+    <track>
+      <field name="darekId"/>
+      <field name="nameRu"/>
+      <field name="nameEn"/>
+      <field name="nameKg"/>
+      <field name="ikaoA3"/>
+      <field name="type"/>
+      <field name="typeKg"/>
+      <field name="typeKgShort"/>
+    </track>
+  </entity>
+</domain-models>

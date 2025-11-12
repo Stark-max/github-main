@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="base" package="com.axelor.apps.base.db"/>
+
+  <entity name="TariffsHistory" repository="default">
+
+    <!-- <many-to-one name="tariff" ref="com.axelor.apps.base.db.Product" title="Tariff"/> -->
+    <long name="tariffId" title="Tariff ID"/>
+    <string name="title" title="Title" namecolumn="true" required="true"/>
+    <string name="tariffStatus" title="Status"/>
+    <decimal name="salePrice" title="Price"/>
+    <datetime name="applicationBeginDateTime" title="Tariff launch Date"/>
+    <datetime name="applicationEndDateTime" title="Tariff pulled off market Date"/>
+    <datetime name="changedOn" title="Changed On"/>
+
+  </entity>
+
+</domain-models>

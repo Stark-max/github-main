@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <grid name="passport-grid" title="Passport" model="com.axelor.apps.base.db.Passport"
+    orderBy="-passportId">
+    <field name="passportId"/>
+    <field name="passportNumber"/>
+    <field name="registrationCode"/>
+    <field name="issueDate"/>
+    <field name="issuePlace"/>
+    <field name="issueBy"/>
+  </grid>
+
+  <form name="passport-form" title="Passport" model="com.axelor.apps.base.db.Passport">
+    <panel name="mainPanel" readonly="true">
+      <field name="passportId"/>
+      <field name="passportNumber"/>
+      <field name="registrationCode"/>
+      <field name="registrationCode"/>
+      <field name="issueDate"/>
+      <field name="issuePlace"/>
+      <field name="issueBy"/>
+    </panel>
+  </form>
+
+</object-views>

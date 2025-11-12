@@ -1,0 +1,51 @@
+<div class="supplier-block">
+    <div class="supplier-header">
+        <h3>{{SUPPLIER_NAME}}</h3>
+    </div>
+
+    <table class="supplier-info-table">
+        <tr>
+            <td class="supplier-client-info">
+                <p>Бөлүмчө эсеп / Сублицевой счет: <strong>{{BLOCK_ACCOUNT}}</strong></p>
+                <p>Аты жөнү / ФИО: <strong>{{BLOCK_CLIENT_NAME}}</strong></p>
+                <p>Дареги / Адрес: <strong>{{BLOCK_ADDRESS}}</strong></p>
+                <span>Эсеп түзүлдү / Счет создан: </span><strong>{{BLOCK_DATE}}</strong>
+            </td>
+
+            <td class="supplier-address-info">
+                <p>ИНН: {{SUPPLIER_INN}}</p>
+                <p>{{SUPPLIER_ADDRESS}}</p>
+                <p>{{SUPPLIER_PHONE}}</p>
+            </td>
+        </tr>
+    </table>
+
+    {{SERVICE_TABLE}}
+
+    <div class="supplier-totals">
+        <table class="supplier-totals-table">
+            <tbody>
+            <tr>
+                <td>Эсептелди / Начислено:</td>
+                <td class="amount">{{BLOCK_PERIOD_AMOUNT}}</td>
+            </tr>
+            <tr>
+                <td>Карыз / Задолженность:</td>
+                <td class="amount">{{BLOCK_DEBT_AMOUNT}}</td>
+            </tr>
+            <tr>
+                <td>Ашыкча төлөм / Переплата:</td>
+                <td class="amount">{{BLOCK_OVERPAYMENT}}</td>
+            </tr>
+            <tr>
+                <td>Төлөнгөн / Оплачено:</td>
+                <td class="amount">{{BLOCK_PAID}}</td>
+            </tr>
+            <tr class="final-total-row">
+                <td>Жалпы төлөм / Итого к оплате:</td>
+                <td class="amount">{{BLOCK_TOTAL_AMOUNT}}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

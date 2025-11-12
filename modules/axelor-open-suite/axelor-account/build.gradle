@@ -1,0 +1,35 @@
+plugins {
+	id 'com.axelor.app'
+}
+
+apply from: "../libs.gradle"
+apply from: "../version.gradle"
+
+apply {
+	version = openSuiteVersion
+}
+
+axelor {
+	title "Axelor Account"
+	description "Axelor Account Module"
+}
+
+dependencies {
+	api project(":modules:axelor-base")
+	api project(":modules:axelor-estate")
+
+	implementation libs.jdom
+	implementation libs.xalan
+	implementation libs.xmlbeans
+
+	implementation libs.bcprov_jdk15on
+	implementation libs.bcpkix_jdk15on
+
+	implementation libs.ical4j
+	implementation libs.iban4j
+	implementation 'org.jetbrains:annotations:24.0.0'
+	testImplementation libs.mockito
+
+	implementation libs.jaxb_bind_api
+	implementation 'io.swagger.core.v3:swagger-jaxrs2:2.2.8'
+}

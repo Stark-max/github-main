@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="tariffs-history-grid" title="Tariffs History"
+    model="com.axelor.apps.base.db.TariffsHistory"
+    orderBy="tariffStatus,-applicationEndDateTime,-changedOn">
+    <field name="title"/>
+    <field name="tariffStatus" width="100"/>
+    <field name="salePrice" width="100"/>
+    <field name="applicationBeginDateTime"/>
+    <field name="applicationEndDateTime"/>
+    <field name="changedOn"/>
+  </grid>
+
+  <form name="tariffs-history-form" title="Tariffs History"
+    model="com.axelor.apps.base.db.TariffsHistory" width="large" canEdit="false">
+    <panel name="mainPanel">
+      <field name="title"/>
+      <field name="tariffStatus"/>
+      <field name="salePrice"/>
+      <field name="applicationBeginDateTime"/>
+      <field name="applicationEndDateTime"/>
+      <field name="changedOn"/>
+    </panel>
+  </form>
+
+</object-views>

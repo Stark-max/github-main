@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+    <grid title="Unified receipt block" name="unified-receipt-block-grid" model="com.axelor.apps.estate.db.UnifiedReceiptBlock" canEdit="false" canDelete="false" canNew="false">
+        <field name="receipt" title="Единая квитанция"/>
+        <field name="supplier" title="Поставщик"/>
+        <field name="totalAmount" title="Итоговая сумма"/>
+    </grid>
+
+    <form title="Unified receipt block" name="unified-receipt-block-form" model="com.axelor.apps.estate.db.UnifiedReceiptBlock" width="large">
+        <panel name="mainPanel" title="Unified receipt block">
+            <field name="receipt" requiredIf="!id" colSpan="4" readonly="true" form-view="unified-receipt-form" grid-view="unified-receipt-grid"/>
+            <field name="supplier" requiredIf="!id" colSpan="4" readonly="true"/>
+            <field name="totalAmount" colSpan="4" readonly="true"/>
+            <field name="blockHtml" large="true" colSpan="12" readonly="true" widget="html"/>
+        </panel>
+
+        <panel-mail>
+            <mail-messages/>
+        </panel-mail>
+    </form>
+
+</object-views>

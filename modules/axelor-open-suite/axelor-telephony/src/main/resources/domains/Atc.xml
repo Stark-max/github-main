@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+    <module name="telephony" package="com.axelor.apps.telephony.db"/>
+
+    <entity name="Atc" sequential="true" logUpdates="true">
+        <string name="domainName" required="true"/>
+        <string name="login" required="true"/>
+        <string name="password" password="true" encrypted="true"/>
+        <string name="ipAddress" required="true"/>
+        <string name="url"/>
+        <integer name="numberOfUsers" required="true"/>
+
+        <integer name="port"/>
+        <string name="rtp"/>
+
+        <string name="passwordView" transient="true" readonly="true"/>
+
+        <index columns="domainName" name="idx_ats_domain_name"/>
+        <index columns="ipAddress" name="idx_ats_ip_address"/>
+        <index unique="true" columns="domainName,login" name="uniq_ats_domain_login"/>
+
+        <finder-method name="findByDomainName" using="domainName" all="false"/>
+        <finder-method name="findByIpAddress" using="ipAddress" all="true"/>
+        <finder-method name="findByLogin" using="login" all="true"/>
+
+        <track on="UPDATE">
+            <field name="domainName" on="UPDATE"/>
+            <field name="ipAddress" on="UPDATE"/>
+            <field name="numberOfUsers" on="UPDATE"/>
+        </track>
+    </entity>
+
+</domain-models>

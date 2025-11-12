@@ -1,0 +1,14 @@
+---
+name: Telephony
+code: telephony
+typeSelect: standard
+installOrder: 2235
+description: |
+  CRM Technologies
+image: telephony.jpg
+modules:
+  axelor-telephony
+dependsOn:
+  - base
+  - estate
+sequence: 33

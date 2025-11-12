@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views
+              http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid title="Telephony Calls" name="telephony-grid"
+    model="com.axelor.apps.telephony.db.TelephonyCall">
+    <field name="status" width="100"/>
+    <field name="callType" width="100"/>
+    <field name="clientType" width="100"/>
+    <field name="clientPhone" width="150"/>
+    <field name="clientName" width="150"/>
+    <field name="telephoneUser" width="150"/>
+    <field name="responsibleUser" width="150"/>
+    <field name="callStartTime" width="150"/>
+    <field name="callEndTime" width="150"/>
+    <field name="callDuration" width="100"/>
+    <field name="callLength" width="100"/>
+    <field name="verified" width="80"/>
+    <field name="recordSaved" width="100"/>
+    <field name="callSource" width="150"/>
+    <field name="dialedNumber" width="150"/>
+    <field name="externalLine" width="150"/>
+    <field name="sourceIdentifier" width="150"/>
+    <field name="recordIdentifier" width="150"/>
+    <field name="internalStatus" width="150"/>
+    <field name="gatewayName" width="150"/>
+    <field name="pbx" width="150"/>
+    <field name="caller" width="150"/>
+    <field name="callChain" width="150"/>
+    <field name="recordingPath" width="150"/>
+    <field name="user" width="150"/>
+  </grid>
+
+  <form title="Telephony Call" name="telephony-form"
+    model="com.axelor.apps.telephony.db.TelephonyCall" onLoad="action-telephony-group-on-load"
+    onNew="action-telephony-group-on-new" onSave="action-telephony-group-on-save" width="large">
+
+    <panel colSpan="12" name="mainPanel" title="Call Details">
+      <field name="status" colSpan="12" readonly="true" showTitle="false" widget="NavSelect"/>
+      <field name="clientPhone" showTitle="false" colSpan="12">
+        <viewer depends="clientPhone,clientName">
+          <![CDATA[
+            <>
+              <h3>
+                <span>{clientName} {_t('N°')} {clientPhone}</span>
+              </h3>
+            </>
+          ]]>
+        </viewer>
+      </field>
+      <field name="callType" colSpan="6"/>
+      <field name="clientType" colSpan="6"/>
+      <field name="clientName" invisible="true"/>
+      <field name="telephoneUser" colSpan="6" widget="ManyToOne"/>
+      <field name="responsibleUser" colSpan="6" widget="ManyToOne"/>
+      <field name="callStartTime" colSpan="6"/>
+      <field name="callEndTime" colSpan="6"/>
+      <field name="callDuration" colSpan="6"/>
+      <field name="callLength" colSpan="6"/>
+      <field name="verified" colSpan="6"/>
+      <field name="recordSaved" colSpan="6"/>
+      <field name="callSource" colSpan="6"/>
+      <field name="dialedNumber" colSpan="6"/>
+      <field name="externalLine" colSpan="6"/>
+      <field name="sourceIdentifier" colSpan="6"/>
+      <field name="recordIdentifier" colSpan="6"/>
+      <field name="internalStatus" colSpan="6"/>
+      <field name="gatewayName" colSpan="6"/>
+      <field name="pbx" colSpan="6"/>
+      <field name="caller" colSpan="6"/>
+      <field name="callChain" colSpan="6"/>
+      <field name="user" colSpan="6" readonly="true"/>
+    </panel>
+
+    <panel name="recordPanel" title="Call Recording">
+      <button name="$player" title="Player" colSpan="4" icon="fa-play"
+        onClick="audio-player-to-play" widget="info-button" showIf="recordingPath != null"/>
+      <field name="$recordingPath" hidden="true"/>
+    </panel>
+
+    <panel name="additionalDetailsPanel" colSpan="12" title="Additional Call Details">
+      <field name="recordingPath" colSpan="6"/>
+    </panel>
+
+    <panel name="sideDetailsPanel" title="Additional Info" colSpan="12" sidebar="true">
+      <field name="createdBy" colSpan="6" canNew="false" canEdit="false" canView="false"/>
+      <field name="createdOn" colSpan="6"/>
+      <field name="UpdatedBy" colSpan="6" canNew="false" canEdit="false" canView="false"/>
+      <field name="updatedOn" colSpan="6" widget="RelativeTime"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <action-group name="action-telephony-group-on-load">
+    <action name="action-set-recording-path-button"/>
+    <action name="action-attrs-set-recording-path-button"/>
+  </action-group>
+
+  <action-group name="action-telephony-group-on-new">
+    <action name=""/>
+  </action-group>
+
+  <action-group name="action-telephony-group-on-save">
+    <action name=""/>
+  </action-group>
+
+  <action-method name="audio-player-to-play">
+    <call class="com.axelor.apps.telephony.web.TelephoneController" method="playerView"/>
+  </action-method>
+
+  <action-attrs name="action-attrs-set-recording-path-button">
+    <attribute for="$player" name="title" expr="eval: recordingPath.fileName"
+      if="recordingPath != null"/>
+  </action-attrs>
+
+</object-views>

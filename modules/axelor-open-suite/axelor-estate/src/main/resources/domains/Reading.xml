@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+  <module name="estate" package="com.axelor.apps.estate.db"/>
+
+  <entity name="Reading">
+    <many-to-one name="readingEstate" ref="Estate"/>
+    <many-to-one name="readingMeter" column="reading_meter" ref="Meter" title="Meter"/>
+    <decimal name="reading" column="reading" title="Reading"/>
+    <many-to-one ref="ReadingSource" name="readingSource" title="Source"
+      column="reading_source" massUpdate="true" />
+
+    <datetime name="readingDate" column="reading_date" title="Reading date"/> <!--readonly="true"/> -->
+    <many-to-one name="readingCreatedBy" column="user_id" readonly="true"
+      ref="com.axelor.auth.db.User" title="Created by" massUpdate="true"/>
+    <datetime name="readingCreatedtime" column="reading_createdtime" title="Created date"
+      readonly="true"/>
+
+    <track>
+      <field name="readingMeter"/>
+      <field name="reading"/>
+      <field name="readingSource"/>
+      <field name="readingCreatedBy" on="CREATE"/>
+      <field name="readingCreatedtime" on="CREATE"/>
+      <field name="readingDate" on="UPDATE"/>
+      <message if="true" on="CREATE">Reading created</message>
+      <message if="true" on="UPDATE">Reading updated</message>
+    </track>
+  </entity>
+
+
+
+</domain-models>

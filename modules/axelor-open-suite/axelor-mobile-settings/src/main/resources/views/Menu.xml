@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <menuitem name="mobile-root" title="Mobile" order="-300"
+    if="__config__.app.isApp('mobile-settings')" icon="fa-life-ring" icon-background="#b6473f"
+    hidden="false"/>
+
+  <menuitem title="Menu" name="mobile-menu" action="mobile.menu" order="100"
+    parent="mobile-root"/>
+
+  <action-view name="mobile.menu" title="MobileSettings"
+    model="com.axelor.studio.db.AppMobileSettings">
+    <view type="form" name="app-mobile-settings-config-form"/>
+  </action-view>
+
+  <menuitem title="Mobile Json Field" name="mobile-json-field" action="mobile.json.field"
+    order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.json.field" title="Mobile Json Field"
+    model="com.axelor.meta.db.MetaJsonField">
+    <view type="form" name="json-field-form-base"/>
+  </action-view>
+
+  <menuitem title="Mobile chart" name="mobile-chart" action="mobile.chart" order="100"
+    parent="mobile-root"/>
+
+  <action-view name="mobile.chart" title="Mobile chart"
+    model="com.axelor.apps.mobilesettings.db.MobileChart">
+    <view type="form" name="mobile-chart-form"/>
+    <view type="grid" name="mobile-chart-grid"/>
+  </action-view>
+
+  <menuitem title="Mobile config" name="mobile-config" action="mobile.config" order="100"
+    parent="mobile-root"/>
+
+  <action-view name="mobile.config" title="Mobile config"
+    model="com.axelor.apps.mobilesettings.db.MobileConfig">
+    <view type="grid" name="mobile-config-grid"/>
+    <view type="form" name="mobile-config-form"/>
+  </action-view>
+
+  <menuitem title="Mobile dashboard" name="mobile-dashboard" action="mobile.dashboard"
+    order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.dashboard" title="Mobile dashboard"
+    model="com.axelor.apps.mobilesettings.db.MobileDashboard">
+    <view type="grid" name="mobile-dashboard-grid"/>
+    <view type="form" name="mobile-dashboard-form"/>
+  </action-view>
+
+  <menuitem title="Mobile dashboard line" name="mobile-dashboard-line"
+    action="mobile.dashboard.line" order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.dashboard.line" title="Mobile dashboard line"
+    model="com.axelor.apps.mobilesettings.db.MobileDashboardLine">
+    <view type="grid" name="mobile-dashboard-line-grid"/>
+    <view type="form" name="mobile-dashboard-line-form"/>
+  </action-view>
+
+  <menuitem title="Mobile menu" name="mobile-menu-menu" action="mobile.menu.menu"
+    order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.menu.menu" title="Mobile menu"
+    model="com.axelor.apps.mobilesettings.db.MobileMenu">
+    <view type="grid" name="mobile-menu-grid"/>
+    <view type="form" name="mobile-menu-form"/>
+  </action-view>
+
+  <menuitem title="Mobile user settings" name="mobile-user-setting"
+    action="mobile.user.setting" order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.user.setting" title="Mobile user setting"
+    model="com.axelor.auth.db.User">
+    <view type="form" name="user-form"/>
+  </action-view>
+
+  <menuitem title="Mobile preferences user settings" name="mobile-preferences-user-setting"
+    action="mobile.preferences.user.setting" order="100" parent="mobile-root"/>
+
+  <action-view name="mobile.preferences.user.setting"
+    title="Mobile preferences user setting" model="com.axelor.auth.db.User">
+    <view type="form" name="user-preferences-form"/>
+  </action-view>
+
+</object-views>

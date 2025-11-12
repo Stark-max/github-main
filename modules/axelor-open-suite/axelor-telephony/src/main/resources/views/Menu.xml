@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+  <menuitem name="telephony-root" title="Telephony" order="-300"
+            if="__config__.app.isApp('telephony')" icon="fa-phone" icon-background="#0f0f0f"/>
+
+  <menuitem title="Calls" name="telephony-call-current" action="telephony.call.current"
+            order="100" parent="telephony-root"/>
+
+  <action-view name="telephony.call.current" title="Calls"
+               model="com.axelor.apps.telephony.db.TelephonyCall">
+    <view type="grid" name="telephony-grid"/>
+    <view type="form" name="telephony-form"/>
+  </action-view>
+
+  <menuitem title="ATC" name="telephony-atc" action="telephony.atc"
+            order="100" parent="telephony-root"/>
+
+  <action-view name="telephony.atc" title="Calls"
+               model="com.axelor.apps.telephony.db.Atc">
+    <view type="grid" name="atc-grid"/>
+    <view type="form" name="atc-form"/>
+  </action-view>
+
+</object-views>

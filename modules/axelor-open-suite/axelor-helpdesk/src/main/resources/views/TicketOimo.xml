@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_7.0.xsd">
+
+
+  <grid name="ticket-estate-grid" title="Tickets" model="com.axelor.apps.helpdesk.db.Ticket"
+    edit-icon="false">
+    <toolbar>
+      <button name="takeChargeBtn" title="Assign to me" icon="fa-suitcase"
+        onClick="com.axelor.apps.helpdesk.web.TicketController:assignToMeTicket"/>
+    </toolbar>
+    <button name="edit" onClick="action-ticket-action-view-set" icon="fa fa-pen" title="Edit"/>
+    <field name="ticketSeq" width="120"/>
+    <field name="subject"/>
+    <field name="ticketEstate.viewTitleEstate"/>
+    <field name="ticketType"/>
+    <field name="ticketSource"/>
+    <field name="startDateT"/>
+    <field name="assignedToUser"/>
+    <field name="prioritySelect" widget="single-select"/>
+    <field name="ticketStatus"/>
+    <button name="takeChargeBtn" icon="fa-suitcase" hideIf="assignedToUser.id == _user.id"
+      help="Take charge" onClick="com.axelor.apps.helpdesk.web.TicketController:assignToMeTicket"
+      readonlyIf="$isClosed"/>
+    <button name="validateTicketBtn" icon="fa-check"
+      onClick="action-ticket-group-on-validate-oimo" readonlyIf="$isClosed"/>
+    <button name="finishTicketBtn" icon="fa-power-off"
+      onClick="action-ticket-group-on-close-oimo" readonlyIf="$isClosed"/>
+  </grid>
+
+  <form name="ticket-estate-form" title="Ticket" model="com.axelor.apps.helpdesk.db.Ticket"
+    onNew="action-group-ticket-extend-on-new" onLoad="action-group-ticket-extend-on-load"
+    onSave="action-group-ticket-extend-on-save">
+
+    <panel colSpan="12" name="mainPanel">
+      <field name="ticketStatus" colSpan="12" readonly="true" showTitle="false"
+        widget="NavSelect" x-order="priority"/>
+      <field name="ticketSeq" showTitle="false">
+        <viewer depends="ticketSeq">
+                    <![CDATA[
+						<>
+							<h3>
+								<span>{_t('Ticket N°')} {ticketSeq}</span>
+							</h3>
+						</>
+					]]>
+        </viewer>
+      </field>
+      <field name="subject" requiredIf="subject == null" colSpan="12"/>
+    </panel>
+    <panel name="otherDetailsPanel" colSpan="12">
+      <field name="ticketEstate" form-view="estate-form" onChange="action-set-customer-estate"/>
+      <field name="project" if-module="axelor-project"
+        onChange="action-ticket-record-value-on-customer-and-contact-oimo"
+        form-view="helpdesk-project-form" grid-view="helpdesk-project-grid" canNew="true"/>
+      <field name="customerPartner" form-view="partner-form" grid-view="partner-grid"/>
+    </panel>
+    <panel name="ticketDescription" title="Description" colSpan="12" canCollapse="false">
+      <field name="ticketDescription" colSpan="12" showTitle="false" widget="html"
+        height="200"/>
+    </panel>
+    <!--Addition info part -->
+    <panel name="actionsPanel" sidebar="true">
+      <button name="startTicketBtn" title="Start" icon="fa-play"
+        hideIf="$isClosed || $isInProgress || $isResolved"
+        onClick="save,action-ticket-group-on-start-oimo"/>
+      <button name="validateTicketBtn" title="Resolve" icon="fa-check"
+        hideIf="$isResolved || $isClosed" onClick="save,action-ticket-group-on-validate-oimo"/>
+      <button name="finishTicketBtn" title="Close" icon="fa-power-off" css="btn-danger"
+        hideIf="$isClosed" onClick="save,action-ticket-group-on-close-oimo"/>
+    </panel>
+
+    <panel sidebar="true" name="additionalSidePanel" title="Additional info" colSpan="12"
+      hidden="true" showIf="id">
+      <field name="createdBy" canNew="false" canEdit="false" canView="false" colSpan="6"/>
+      <field name="createdOn" colSpan="6"/>
+    </panel>
+
+    <panel name="characteristicsPanel" title="Characteristics" sidebar="true"
+      canCollapse="true">
+      <field name="ticketType" colSpan="12"
+        onChange="action-ticket-group-compute-sla-deadline-oimo"/>
+      <field name="prioritySelect" colSpan="6" widget="single-select"
+        onChange="action-ticket-group-compute-sla-deadline-oimo"/>
+      <field name="deadlineDateT" colSpan="6"/>
+    </panel>
+    <panel name="followupPanel" title="Follow-up" sidebar="true" canCollapse="true">
+      <field name="assignedToUser" colSpan="6" form-view="user-form" grid-view="user-grid"
+        onChange="action-ticket-group-compute-sla-deadline-oimo"/>
+      <field name="responsibleUser" colSpan="6" form-view="user-form" grid-view="user-grid"/>
+    </panel>
+    <panel name="datesPanel" title="Dates" sidebar="true" canCollapse="true">
+      <field name="startDateT" colSpan="6"
+        onChange="action-ticket-method-compute-from-start-date-time-oimo"/>
+      <field name="endDateT" colSpan="6"
+        onChange="action-ticket-method-compute-from-end-date-time-oimo"/>
+      <field name="duration" colSpan="6" widget="duration" x-big="true"
+        onChange="action-ticket-method-compute-from-duration-oimo"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <calendar name="ticket-estate-calendar" model="com.axelor.apps.helpdesk.db.Ticket"
+    eventStart="startDateT" eventStop="endDateT" title="All tickets" colorBy="assignedToUser">
+    <field name="subject"/>
+    <field name="ticketStatus"/>
+  </calendar>
+
+  <action-group name="action-group-ticket-extend-on-new">
+    <action name="action-ticket-extend-default-record-new"/>
+    <action name="action-ticket-method-open-ticket-oimo"/>
+    <action name="action-ticket-method-update-dummy-status-oimo"/>
+    <action name="action-ticket-record-to-fill-startDate-oimo"/>
+  </action-group>
+
+  <action-group name="action-group-ticket-extend-on-load">
+    <action name="action-ticket-method-update-dummy-status-oimo"/>
+  </action-group>
+
+  <action-record name="action-ticket-extend-default-record-new"
+    model="com.axelor.apps.helpdesk.db.Ticket">
+    <field name="ticketDateStart" expr="eval:__date__" if="ticketDateStart == null"/>
+    <field name="ticketEstate" expr="eval:__parent__"
+      if="__parent__?._model == 'com.axelor.apps.estate.db.Estate'"/>
+    <field name="ticketEstate" expr="eval:_ticketEstate" if="_ticketEstate != null"/>
+    <field name="customerPartner" expr="eval:_customerPartner"/>
+  </action-record>
+
+  <action-record name="action-set-customer-estate"
+    model="com.axelor.apps.helpdesk.db.Ticket">
+    <field name="customerPartner" expr="eval:ticketEstate.estateSubscriber"/>
+  </action-record>
+
+  <action-method name="action-ticket-action-view-set">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="ticketView"/>
+  </action-method>
+
+
+  <action-method name="action-ticket-method-compute-from-start-date-time-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController"
+      method="computeFromStartDateTime"/>
+  </action-method>
+
+
+  <action-method name="action-ticket-method-compute-from-end-date-time-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="computeFromEndDateTime"/>
+  </action-method>
+
+  <action-record name="action-ticket-record-to-fill-startDate-oimo"
+    model="com.axelor.apps.helpdesk.db.Ticket">
+    <field name="startDateT"
+      expr="eval: __config__.app.getTodayDateTime(__user__.activeCompany)"
+      if="__user__.activeCompany != null"/>
+    <field name="startDateT" expr="eval: __config__.app.getTodayDateTime(null)"/>
+  </action-record>
+
+  <action-method name="action-ticket-method-update-dummy-status-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="updateDummyStatus"/>
+  </action-method>
+
+  <action-group name="action-ticket-group-on-start-oimo">
+    <action name="save"/>
+    <action name="action-ticket-record-to-fill-startDate-oimo"/>
+    <action name="action-ticket-method-compute-from-start-date-time-oimo"/>
+    <action name="action-ticket-method-start-ticket-oimo"/>
+  </action-group>
+
+  <!-- <action-record name="action-ticket-record-to-fill-startDate-oimo" -->
+  <!-- model="com.axelor.apps.helpdesk.db.Ticket"> -->
+  <!-- <field name="startDateT" -->
+  <!-- expr="eval: __config__.app.getTodayDateTime(__user__.activeCompany)" -->
+  <!-- if="__user__.activeCompany != null"/> -->
+  <!-- <field name="startDateT" expr="eval: __config__.app.getTodayDateTime(null)"/> -->
+  <!-- </action-record> -->
+
+  <action-method name="action-ticket-method-start-ticket-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="startTicket"/>
+  </action-method>
+
+  <action-method name="action-ticket-method-open-ticket-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="openTicket"/>
+  </action-method>
+
+  <action-group name="action-ticket-group-on-validate-oimo">
+    <action name="save"/>
+    <action name="action-ticket-method-compute-real-total-duration-oimo"/>
+    <action name="action-ticket-record-to-fill-endDate-oimo"/>
+    <action name="action-ticket-method-compute-from-end-date-time-oimo"/>
+    <action name="action-ticket-method-resolve-ticket-oimo"/>
+  </action-group>
+
+  <action-method name="action-ticket-method-resolve-ticket-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="resolveTicket"/>
+  </action-method>
+
+  <action-record name="action-ticket-record-to-fill-endDate-oimo"
+    model="com.axelor.apps.helpdesk.db.Ticket">
+    <field name="endDateT"
+      expr="eval:eval: __config__.app.getTodayDateTime(__user__.activeCompany)"
+      if="__user__.activeCompany != null"/>
+    <field name="endDateT" expr="eval:eval: __config__.app.getTodayDateTime(null)"/>
+  </action-record>
+
+  <action-method name="action-ticket-method-compute-real-total-duration-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="computeRealDuration"/>
+  </action-method>
+
+  <action-group name="action-ticket-group-on-close-oimo">
+    <action name="save"/>
+    <action name="action-ticket-method-stop-timer-oimo"
+      if="__config__.app.getApp('helpdesk')?.getManageTimer()"/>
+    <action name="action-ticket-method-pause-oimo"
+      if="__config__.app.getApp('helpdesk')?.getManageTimer()"/>
+    <action name="action-ticket-method-compute-real-total-duration-oimo"/>
+    <action name="action-ticket-method-close-ticket-oimo"/>
+  </action-group>
+
+  <action-method name="action-ticket-method-close-ticket-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="closeTicket"/>
+  </action-method>
+
+  <action-method name="action-ticket-method-pause-oimo"
+    model="com.axelor.apps.helpdesk.db.Ticket">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="timerStateOff"/>
+  </action-method>
+
+  <action-method name="action-ticket-method-stop-timer-oimo">
+    <call class="com.axelor.apps.helpdesk.web.TicketController" method="stopTimer"/>
+  </action-method>
+
+</object-views>

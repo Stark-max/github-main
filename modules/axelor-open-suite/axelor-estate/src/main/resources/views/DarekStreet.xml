@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="darek-street-grid" title="Darek streets"
+    model="com.axelor.apps.estate.db.DarekStreet"
+    orderBy="darekLocalityStreetId.nameRu,darekDistrictStreetId.nameRu,nameRu,typeId">
+    <menubar>
+      <menu title="Tools" icon="fa-wrench">
+        <item title="Custom generation" name="darekGenerationCustom"
+          action="action-popup-street-from-api-custom"/>
+        <item title="Massive generation" name="darekGenerationMassive"
+          action="action-get-street-value-from-api"/>
+      </menu>
+    </menubar>
+    <field name="darekLocalityStreetId" requiredIf="!id"/>
+    <field name="darekDistrictStreetId"
+      requiredIf="!id &amp;&amp; darekLocalityStreetId == null"/>
+    <field name="fullStreet" title="Name ru"/>
+  </grid>
+
+  <form name="darek-street-form" title="Darek street"
+    model="com.axelor.apps.estate.db.DarekStreet">
+    <panel>
+      <field name="darekLocalityStreetId"
+        onChange="action-attrs-set-darek-locality,set-value-on-change-darek-locality"/>
+      <field name="darekDistrictStreetId"/>
+      <field name="darekId"/>
+      <field name="nameRu"/>
+      <field name="nameKg"/>
+      <field name="typeId"/>
+      <field name="typeRu"/>
+      <field name="typeKg"/>
+      <field name="typeShortRu"/>
+      <field name="typeShortKg"/>
+    </panel>
+
+    <panel-mail>
+      <mail-messages/>
+    </panel-mail>
+  </form>
+
+  <form title="Custom district" name="darek-custom-street-from"
+    model="com.axelor.apps.estate.db.DarekStreet">
+    <panel>
+      <field name="darekLocalityStreetId"
+        onChange="action-attrs-set-darek-locality,set-value-on-change-darek-locality"/>
+      <field name="darekDistrictStreetId"/>
+    </panel>
+    <panel sidebar="true" hidden="true" showIf="generate">
+      <button name="generate" title="Generate" onClick="action-get-street-value-from-api"/>
+    </panel>
+  </form>
+
+  <action-method name="action-get-street-value-from-api">
+    <call class="com.axelor.apps.estate.web.DarekController" method="generateDarekStreet"/>
+  </action-method>
+
+  <action-method name="action-popup-street-from-api-custom">
+    <call class="com.axelor.apps.estate.web.DarekController" method="popupForStreet"/>
+  </action-method>
+
+  <action-attrs name="action-attrs-set-darek-locality">
+    <attribute name="domain"
+      expr="eval:&quot;self.darekLocalityDistrictId.darekId = '${darekLocalityStreetId.darekId}'&quot;"
+      for="darekDistrictStreetId" if="darekLocalityStreetId != null"/>
+  </action-attrs>
+
+  <action-attrs name="set-value-on-change-darek-locality">
+    <attribute for="darekDistrictId" name="value" expr="eval: null"/>
+  </action-attrs>
+
+</object-views>

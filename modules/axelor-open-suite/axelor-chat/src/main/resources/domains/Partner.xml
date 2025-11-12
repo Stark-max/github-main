@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+  <module name="base" package="com.axelor.apps.base.db"/>
+
+  <entity name="Partner">
+    <string name="contactNo"/>
+    <string name="tickerSymbol"/>
+    <string name="ownership"/>
+    <string name="fax"/>
+    <string name="email2"/>
+    <string name="otherPhone"/>
+    <string name="otherEmail"/>
+    <string name="secondaryEmail"/>
+    <string name="rating"/>
+    <integer name="employeesCount"/>
+    <boolean name="emailOptOut"/>
+    <boolean name="notifyOwner"/>
+    <datetime name="lastSmsDate"/>
+    <string name="oneCId"/>
+    <string name="tags"/>
+    <decimal name="debt"/>
+    <string name="isConvertedFromLead"/>
+    <string name="sicCode"/>
+  </entity>
+
+</domain-models>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:schemaLocation="http://axelor.com/xml/ns/domain-models http://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+
+    <module name="estate" package="com.axelor.apps.estate.db"/>
+
+    <entity name="DataImportWizard">
+        <many-to-one name="importFile" title="Файл для импорта" transient="true" ref="com.axelor.meta.db.MetaFile"/>
+        <many-to-one name="supplier" ref="com.axelor.apps.base.db.Partner" title="Поставщик" transient="true"/>
+        <integer name="month" title="Месяц" transient="true"/>
+        <integer name="year" title="Год" transient="true"/>
+        <string name="importStatusInfo" title="Информация о статусе" large="true" transient="true"/>
+    </entity>
+
+</domain-models>

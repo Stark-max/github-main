@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models
+  https://axelor.com/xml/ns/domain-models/domain-models_6.1.xsd">
+  <module name="telephony" package="com.axelor.apps.telephony.db"/>
+
+  <enum name="CallType">
+    <item name="OUTBOUND" value="outbound"/>
+    <item name="INBOUND" value="inbound"/>
+    <item name="MISSED" value="missed"/>
+  </enum>
+
+  <enum name="CallStatus">
+    <item name="ANSWERED" value="1"/>
+    <item name="BUSY" value="2"/>
+    <item name="FAILED" value="3"/>
+    <item name="NO_ANSWER" value="4"/>
+  </enum>
+
+  <entity name="TelephonyCall">
+    <integer name="status" selection="telephony.call.status" title="Status"/>
+    <many-to-one name="telephoneUser" ref="com.axelor.apps.base.db.Partner" title="User"/>
+    <string name="clientType" title="Client Type"/>
+    <boolean name="verified" title="Verified" default="false"/>
+    <datetime name="callStartTime" title="Call Start Time"/>
+    <string name="callChain" title="Call Chain"/>
+    <integer name="callDuration" title="Call Duration (sec)" min="0"/>
+    <string name="gatewayName" title="Gateway Name"/>
+    <boolean name="recordSaved" title="Call Record Saved" default="false"/>
+    <string name="pbx" title="PBX"/>
+    <string name="caller" title="Caller"/>
+    <enum name="callType" ref="CallType" title="Call Type"/>
+    <string name="clientName" title="Client Name"/>
+    <string name="clientPhone" title="Client Phone"/>
+    <string name="externalLine" title="External Line"/>
+    <datetime name="callEndTime" title="Call End Time"/>
+    <integer name="callLength" title="Call Length (sec)" min="0"/>
+    <string name="sourceIdentifier" title="Source Identifier"/>
+    <many-to-one name="responsibleUser" ref="com.axelor.apps.base.db.Partner"
+      title="Responsible"/>
+    <string name="callSource" title="Call Source"/>
+    <string name="recordIdentifier" title="Record Identifier"/>
+    <string name="internalStatus" title="Internal Status"/>
+    <string name="dialedNumber" title="Dialed Number"/>
+    <many-to-one ref="com.axelor.meta.db.MetaFile" name="recordingPath"
+      title="Recording Path"/>
+    <many-to-one name="user" column="user_id" ref="com.axelor.auth.db.User" title="User"
+      readonly="true"/>
+    <track>
+      <field name="id" on="UPDATE"/>
+      <field name="status" on="UPDATE"/>
+      <field name="telephoneUser" on="UPDATE"/>
+      <field name="clientType" on="UPDATE"/>
+      <field name="callStartTime" on="UPDATE"/>
+      <field name="callEndTime" on="UPDATE"/>
+      <field name="callDuration" on="UPDATE"/>
+      <field name="callLength" on="UPDATE"/>
+      <field name="verified" on="UPDATE"/>
+      <field name="recordSaved" on="UPDATE"/>
+      <field name="gatewayName" on="UPDATE"/>
+      <field name="pbx" on="UPDATE"/>
+      <field name="caller" on="UPDATE"/>
+      <field name="callType" on="UPDATE"/>
+      <field name="clientName" on="UPDATE"/>
+      <field name="clientPhone" on="UPDATE"/>
+      <field name="externalLine" on="UPDATE"/>
+      <field name="sourceIdentifier" on="UPDATE"/>
+      <field name="responsibleUser" on="UPDATE"/>
+      <field name="callSource" on="UPDATE"/>
+      <field name="recordIdentifier" on="UPDATE"/>
+      <field name="internalStatus" on="UPDATE"/>
+      <field name="dialedNumber" on="UPDATE"/>
+      <field name="recordingPath" on="UPDATE"/>
+      <field name="callChain" on="UPDATE"/>
+      <field name="attrs" on="UPDATE"/>
+      <field name="recordSaved" on="UPDATE"/>
+      <field name="user" on="UPDATE"/>
+
+      <message if="true" on="CREATE">Telephony Call created.</message>
+      <message if="true" on="UPDATE" tag="info">Telephony Call updated.</message>
+    </track>
+
+  </entity>
+
+</domain-models>

@@ -1,0 +1,38 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+.player {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.controls button {
+    background-color: #6200ea;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    width: 50px;
+    height: 50px;
+    margin: 0 10px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+.controls button:hover {
+    transform: scale(1.1);
+}
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+#recording-id-text {
+    margin-top: 15px;
+    font-weight: bold;
+}

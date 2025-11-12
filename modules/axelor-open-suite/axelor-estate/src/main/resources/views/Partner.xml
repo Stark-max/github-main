@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views http://axelor.com/xml/ns/object-views/object-views_6.1.xsd">
+
+  <grid name="estate-partner-customer-grid" title="Customers"
+    model="com.axelor.apps.base.db.Partner" orderBy="updatedOn,createdOn">
+    <menubar>
+      <menu name="partnerReportsMenu" title="Reports" icon="fa-files-o" showTitle="true">
+        <item name="contactPhoneBookItem" title="Contact PhoneBook"
+          action="action-print-phonebook"/>
+      </menu>
+      <menu name="partnerToolsMenu" title="Tools" icon="fa-wrench" showTitle="true">
+        <item name="checkDuplicateItem" title="Check Duplicate"
+          action="action-general-check-duplicate-records"/>
+        <item name="mergeDuplicatedItem" title="Merge duplicated"
+          action="action-validate-select-object-message,action-duplicate-object-wizard-open"/>
+      </menu>
+    </menubar>
+<!--    <field name="partnerSeq" width="120"/>-->
+    <field name="simpleFullName" width="300"/>
+    <field name="fixedPhone" widget="phone" x-placeholder-number-type="FIXED_LINE"/>
+    <field name="emailAddress.address" placeholder="whatever@example.com" title="Email" width="200"/>
+    <field name="subscriberPassport.passportNumber" form-view="passport-form" title="Passport"/>
+<!--    <field name="partnerCategory" grid-view="partner-category-grid"-->
+<!--      form-view="partner-category-form"/>-->
+<!--    <field name="user"/>-->
+<!--    <field name="companyStr" if="__config__.app.getApp('base')?.getEnableMultiCompany()"/>-->
+<!--    <button name="scheduleEventBtn" title="Schedule Event" icon="fa-group"-->
+<!--      onClick="action-partner-view-schedule-event-oimo" if-module="axelor-crm"-->
+<!--      if="__config__.app.isApp('crm')"/>-->
+    <button name="sendByEmailBtn" title="Send Email" icon="fa-envelope"
+      onClick="action-send-by-email-with-template" if-module="axelor-crm"
+      if="__config__.app.isApp('crm')"/>
+  </grid>
+
+  <form name="estate-partner-customer-form" title="Customer"
+    model="com.axelor.apps.base.db.Partner" extension="false" width="large"
+    onNew="estate-action-group-partner-onnew"
+    onLoad="estate-action-group-partner-onload, action-partner-attrs-hide-customer-recovery"
+    onSave="estate-action-partner-group-onsave">
+    <panel-include view="incl-event-actions-partner-form"/>
+    <panel name="mainPanel">
+      <panel name="imagePanel" colSpan="2">
+        <field name="picture" showTitle="false" widget="Image" colSpan="12">
+          <viewer>
+            <![CDATA[
+            		<>
+     					{id && <Image src={$image('id', 'content')} style={{ width: "80%" }}></Image>}
+     					{!id && _parent.partnerTypeSelect != 2 && <Image src="img/company-default.jpg" style={{ width: "80%" }}></Image>}
+     					{!id && _parent.partnerTypeSelect == 2 && _parent.titleSelect == 1 && <Image src="img/partner-m-default.png" style={{ width: "80%" }}></Image>}
+     					{!id && _parent.partnerTypeSelect == 2 && _parent.titleSelect == 2 && <Image src="img/partner-w-default.png" style={{ width: "80%" }}></Image>}
+     					{!id && _parent.partnerTypeSelect == 2 && (_parent.titleSelect > 2 || !_parent.titleSelect) && <Image src="img/partner-default.png" style={{ width: "80%" }}></Image>}
+					</>
+					]]>
+          </viewer>
+        </field>
+      </panel>
+      <panel name="generalInfoPanel" colSpan="10">
+        <panel name="partnerInfoPanel" colSpan="12">
+          <field name="simpleFullName" colSpan="7" showTitle="false"
+            css="label-bold bold large">
+            <hilite strong="true" if="true" color="primary"/>
+            <editor x-show-titles="false" x-viewer="true">
+              <field name="partnerTypeSelect" showTitle="false"
+                onChange="action-partner-group-type-select-onchange" colSpan="6"
+                placeholder="Partner Type"/>
+              <spacer colSpan="6"/>
+              <panel name="companyPartnerNamePanel" showIf="partnerTypeSelect == 1"
+                colSpan="12">
+                <field name="name" showTitle="false" css="highlight" placeholder="Name"
+                  onChange="action-group-base-partner-contact-name-onchange" colSpan="12"/>
+              </panel>
+              <panel name="individualPartnerNamePanel" showIf="partnerTypeSelect == 2"
+                colSpan="12">
+                <field name="firstName" showTitle="false" css="highlight"
+                  placeholder="Second name"
+                  onChange="action-group-base-partner-contact-name-onchange" colSpan="6"/>
+                <field name="name" showTitle="false" css="highlight" placeholder="Name"
+                  onChange="action-group-base-partner-contact-name-onchange" colSpan="6"/>
+              </panel>
+            </editor>
+          </field>
+          <field name="partnerSeq" showTitle="false" colSpan="3" css="label-bold bold large"/>
+          <field name="fullName" hidden="true"/>
+        </panel>
+
+        <field name="$viewerPartnerType" showTitle="false" hideIf="isContact || !$readonly()"
+          colSpan="12">
+          <viewer
+            depends="isProspect,isEmployee,isCustomer,isSupplier,isSubcontractor,isFactor,isCarrier">
+            <![CDATA[
+						<>
+							<Box d="flex" justifyContent="flex-end" gap="4">
+								{isProspect && <Badge style={{ backgroundColor: "#FC6355" }}>{_t('Prospect')}</Badge>}
+								{isEmployee && <Badge style={{ backgroundColor: "#5680FC" }}>{_t('Employee')}</Badge>}
+								{isCustomer && <Badge style={{ backgroundColor: "#EF9D3F" }}>{_t('Customer')}</Badge>}
+								{isSupplier && <Badge style={{ backgroundColor: "#7D54FC" }}>{_t('Supplier')}</Badge>}
+								{isSubcontractor && <Badge style={{ backgroundColor: "#000080" }}>{_t('Subcontractor')}</Badge>}
+								{isFactor && <Badge style={{ backgroundColor: "#54FC62" }}>{_t('Factor')}</Badge>}
+								{isCarrier && <Badge style={{ backgroundColor: "#FF0000" }}>{_t('Carrier')}</Badge>}
+							</Box>
+						</>
+                        ]]>
+          </viewer>
+        </field>
+      </panel>
+    </panel>
+
+    <panel name="propertiesPanel" title="Properties" canCollapse="true" collapseIf="id"
+      hidden="true" itemSpan="4"><!--showIf="!$readonly()" -->
+      <panel name="leftPanel" itemSpan="12">
+        <field name="isEmployee" widget="InlineCheckbox"
+          hideIf="!_showIsEmployee || partnerTypeSelect != 2 || isCustomer || isSupplier || isCarrier || isFactor || isProspect || isCompensation || isContact || isInternal || isPartner || isSubcontractor"
+          onChange="action-partner-account-attrs-hide-employee-account,action-partner-record-unset-factor"/>
+        <field name="isProspect" widget="InlineCheckbox"
+          hideIf="isContact || isCustomer || isEmployee || isSubcontractor || isInternal || isCarrier || isFactor"
+          onChange="action-partner-group-unset-customer,action-partner-record-unset-factor"/>
+        <field name="isCustomer" widget="InlineCheckbox" hideIf="isContact ||  isEmployee"
+          onChange="action-partner-group-check-can-change-customer,action-partner-record-invoices-copy-default-value,action-partner-account-attrs-hide-customer-account,action-partner-attrs-unset-prospect,action-partner-record-unset-factor"/>
+        <field name="isSupplier" widget="InlineCheckbox" hideIf="isContact ||  isEmployee"
+          onChange="action-partner-group-check-can-change-supplier,action-partner-account-attrs-hide-supplier-account,action-partner-record-unset-factor"/>
+      </panel>
+      <panel name="middlePanel" itemSpan="12">
+        <field name="isInternal" widget="InlineCheckbox"/>
+        <field name="isFactor" widget="InlineCheckbox" hideIf="isContact ||  isEmployee"
+          if="__config__.app.isApp('account') &amp;&amp; __config__.app.getApp('account')?.manageFactors"
+          if-module="axelor-account"
+          onChange="action-partner-group-check-can-change-factor,action-partner-record-set-factor"/>
+      </panel>
+      <panel name="rightPanel" itemSpan="12">
+        <field name="isCarrier" widget="InlineCheckbox" hideIf="isContact ||  isEmployee"
+          if="__config__.app.isApp('stock')" onChange="action-partner-record-unset-factor"/>
+        <field name="isSubcontractor" widget="InlineCheckbox" if-module="axelor-production"
+          if="__config__.app.getApp('production')?.getManageOutsourcing()"/>
+      </panel>
+      <field name="isContact" hidden="true"/>
+    </panel>
+
+
+
+    <panel-related name="contactPartnerSetPanel" field="contactPartnerSet"
+      hideIf="!id || isContact || partnerTypeSelect == 2"
+      domain="self.isContact = 'true' AND self in (SELECT p FROM Partner p join p.companySet c where c in :companySet)"
+      form-view="partner-contact-form" grid-view="partner-contact-grid"/>
+
+    <panel-tabs name="mainPanelTab">
+      <panel name="informationPanel" title="Information">
+        <panel name="partnerDetailsPanel" title="Details" colSpan="12" hidden="true"><!--hideIf="isEmployee" -->
+          <field name="industrySector" colSpan="6" widget="SuggestBox"
+            hideIf="partnerTypeSelect== 2"/>
+          <field name="registrationCode" hideIf="partnerTypeSelect== 2" colSpan="4"
+            onChange="action-method-partner-registration-code-onChange"/>
+          <field name="sizeSelect" colSpan="4"/>
+        </panel>
+        <panel name="partnerDetailsPanel" title="Partner Details" showTitle="false"
+          colSpan="12">
+          <panel name="companyDetailsPanel" title="Company Details" colSpan="12" hidden="true"><!--showIf="isCompany
+              == true" -->
+            <field name="industrySector" colSpan="4" widget="SuggestBox"/>
+            <field name="registrationCode" colSpan="4"
+              onChange="action-method-partner-registration-code-onChange"/>
+            <field name="sizeSelect" colSpan="4"/>
+          </panel>
+
+          <panel name="subscriberPassportPanel" title="Subscriber Passport" colSpan="12">
+            <static name="passportWarningText" hidden="true" colSpan="12">
+              <![CDATA[<span class='label label-warning'>Please ensure all passport details are filled correctly.</span>]]>
+            </static>
+            <field name="subscriberPassport" hideIf="$readonly()" colSpan="12"
+              form-view="passport-form" grid-view="passport-grid" showTitle="false" hidden="true">
+              <editor x-show-titles="false" onNew="action-passport-attrs-set-canselect"
+                hidden="true" showIf="$readonly()">
+                <panel colSpan="12">
+                  <field name="$canSelect" hidden="true" colSpan="12"/>
+                  <label name="passportHelperLabel" colSpan="12"
+                    title="The following passport details are invalid. Please fill correctly:"
+                    showIf="passportId == null || passportNumber == null" hidden="true"
+                    css="label-bold"/>
+                  <panel colSpan="6" stacked="true">
+                    <field name="passportId" x-bind="{{passportId|unaccent|uppercase}}"
+                      colSpan="4" placeholder="Passport ID"/>
+                    <field name="passportNumber" colSpan="4" placeholder="Passport Number"/>
+                    <field name="registrationCode" colSpan="4" placeholder="Registration Code"/>
+                  </panel>
+                  <panel colSpan="6" stacked="true">
+                    <field name="issueDate" colSpan="4" placeholder="Issue Date"/>
+                    <field name="issuePlace" colSpan="4" placeholder="Issue Place"/>
+                    <field name="issueBy" x-bind="{{issueBy|unaccent|uppercase}}" colSpan="4"
+                      placeholder="Issued By"/>
+                  </panel>
+                </panel>
+              </editor>
+            </field>
+            <spacer/>
+            <field name="additionalPassportInfo" title="Passport" showIf="$readonly()"
+              hidden="true" showTitle="true" colSpan="12">
+              <viewer depends="subscriberPassport">
+                <![CDATA[
+                  {{record.subscriberPassport.passportId}}
+                  {{record.subscriberPassport.passportNumber}}
+                  {{record.subscriberPassport.registrationCode}}
+                  {{record.subscriberPassport.issueDate}}
+                  {{record.subscriberPassport.issuePlace}}
+                  {{record.subscriberPassport.issueBy}}
+                ]]>
+              </viewer>
+            </field>
+          </panel>
+        </panel>
+
+
+
+        <panel name="postalAddressesPanel" title="Postal addresses" colSpan="12"
+          hideIf="isEmployee">
+          <static name="invoiceAndDeliveryAddressText" hidden="true" colSpan="12">
+            <![CDATA[<span class='label label-warning'>Please add an invoice address and a delivery address by default.</span>]]></static>
+          <field name="partnerAddressList" colSpan="12" form-view="partner-address-form"
+            grid-view="partner-address-grid" showTitle="false">
+            <editor x-show-titles="false" onNew="action-partner-address-attrs-set-canselect">
+              <panel colSpan="12" css="field-append">
+                <field name="$canSelect" hidden="true" colSpan="12"/>
+                <label colSpan="12"
+                  title="The following address is invalid. Please use '+' button to create a new one :"
+                  showIf="address == null || address.addressL4 == null" hidden="true"
+                  css="label-bold" name="addressHelperLabel"/>
+                <panel colSpan="12" stacked="true" css="field-append">
+                  <field name="address" canEdit="!$canSelect" canNew="true"
+                    form-view="address-form" grid-view="address-grid" canSelect="$canSelect"
+                    required="true"/>
+                  <field name="isInvoicingAddr" widget="toggle" hideIf="$readonly()"
+                    x-icon="fa-list-alt"/>
+                  <field name="isDeliveryAddr" widget="toggle" hideIf="$readonly()"
+                    x-icon="fa-shopping-cart"/>
+                  <field name="isDefaultAddr" widget="toggle" hideIf="$readonly()"
+                    x-icon="fa-star-o"/>
+                  <field name="address.addressL4" hidden="true"/>
+                </panel>
+              </panel>
+            </editor>
+          </field>
+          <spacer/>
+          <field name="headOfficeAddress"
+            if="__user__.activeCompany?.accountConfig?.displayHeadOfficeAddrOnInvoicePrinting"
+            colSpan="12"/>
+        </panel>
+
+        <panel name="generalContactDetailsPanel" title="General contact details" colSpan="12">
+          <panel name="individualGeneralContactDetailsPanel" colSpan="12"
+            hideIf="isCompany == true">
+            <field name="fixedPhone" colSpan="3" widget="phone"
+              x-placeholder-number-type="FIXED_LINE"/>
+            <field name="emailAddress" canSelect="false" colSpan="4"
+              form-view="email-address-simple-form" x-show-icons="false">
+              <editor x-show-titles="false">
+                <field name="address" colSpan="12" placeholder="whatever@example.com"
+                  pattern="^[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:[a-z]{2,})$"/>
+              </editor>
+            </field>
+          </panel>
+
+          <panel name="companyGeneralContactDetailsPanel" colSpan="12" hidden="true"
+            showIf="isCompany == true">
+            <panel name="ceoContactInfoPanel" title="CEO" colSpan="12">
+              <field name="ceoFullName" title="Full name" colSpan="4"/>
+              <field name="ceoPhoneNumber" colSpan="4" widget="phone"
+                x-placeholder-number-type="FIXED_LINE"/>
+              <field name="ceoEmail" canSelect="false" colSpan="4"
+                form-view="email-address-simple-form" x-show-icons="false">
+                <editor x-show-titles="false">
+                  <field name="address" colSpan="12" placeholder="whatever@example.com"
+                    pattern="^[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:[a-z]{2,})$"/>
+                </editor>
+              </field>
+            </panel>
+
+            <panel name="accountantContactInfoPanel" title="Accountant" colSpan="12">
+              <field name="accountantFullName" title="Full name" colSpan="4"/>
+              <field name="accountantPhoneNumber" title="Phone number" widget="phone"
+                colSpan="4"/>
+              <field name="accountantEmail" title="Email" canSelect="false" colSpan="4"
+                form-view="email-address-simple-form" x-show-icons="false">
+                <editor x-show-titles="false">
+                  <field name="address" colSpan="12" placeholder="whatever@example.com"
+                    pattern="^[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9A-ZáàâäãåçéèêëíìîïñóòôöõúùûüýÿæœÁÀÂÄÃÅÇÉÈÊËÍÌÎÏÑÓÒÔÖÕÚÙÛÜÝŸÆŒ!#$%&amp;'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:[a-z]{2,})$"/>
+                </editor>
+              </field>
+            </panel>
+          </panel>
+        </panel>
+
+        <panel name="bankDetailsPanel" title="Bank details" colSpan="12">
+          <field name="bankDetailsList" colSpan="12" showTitle="false">
+            <viewer depends="isDefault,fullName,bankCode,sortCode,accountNbr,bbanKey"><![CDATA[
+                    <dl>
+                      <dd ng-if="!record.isDefault" ng-style="!record.active && {'color':'orange'}"> {{record.fullName}} </dd>
+                      <dd ng-if="record.isDefault" ng-style="!record.active && {'color':'orange'}"> <b>{{record.fullName}}</b> </dd>
+                    </dl>
+                ]]></viewer>
+            <editor onNew="action-set-default-partner" x-show-on-new="false">
+              <field name="ownerName"/>
+              <field name="bankName" widget="SuggestBox"/>
+              <field name="iban"/>
+
+              <field name="ibanBic" title="BIC (Bank Identifier)"
+                x-bind="{{code|unaccent|uppercase}}" colSpan="6"
+                pattern="^[A-Z]{4}[A-Z]{2}[0-9A-Z]{2}([0-9A-Z]{3})?$" placeholder="AAAABB1C22D"/>
+
+
+              <field name="active" widget="boolean-switch" default="true"/>
+
+            </editor>
+          </field>
+        </panel>
+
+        <panel name="notesPanel" title="Notes" colSpan="12">
+          <field name="description" colSpan="12" height="12" showTitle="false" widget="Html"/>
+        </panel>
+      </panel>
+
+      <panel title="Estates" colSpan="12" name="customerEstatePanel">
+        <panel-dashlet name="estatePanel" colSpan="12"
+          action="action-crm-partner-subscriber-estates-oimo" title="Estates"/>
+      </panel>
+
+      <panel title="Calls" name="customerCallPanel">
+        <panel-dashlet name="callPanel" colSpan="12"
+          action="action-partner-subscriber-call-oimo" title="Calls"/>
+      </panel>
+    </panel-tabs>
+  </form>
+
+
+
+
+  <!-- CREATE CRM OBJECT FROM PARTNER -->
+
+  <action-view name="action-partner-view-schedule-event-oimo"
+    title="Schedule Event (${ fullName })" model="com.axelor.apps.crm.db.Event">
+    <view type="form" name="event-form"/>
+    <context name="_partner" expr="eval: __this__"/>
+  </action-view>
+
+  <!-- PORTLET -->
+
+  <action-method name="action-partner-method-get-subsidiary-partners-count-oimo">
+    <call class="com.axelor.apps.crm.web.PartnerCrmController"
+      method="getSubsidiaryPartnersCount"/>
+  </action-method>
+
+
+  <action-group name="estate-action-group-partner-onload">
+    <action name="action-group-partner-onload" if="__config__.app.isApp('base')"/>
+    <action name="action-partner-method-get-subsidiary-partners-count-oimo"/>
+    <action name="action-partner-record-set-is-in-conversion-from-lead-oimo"/>
+    <action name="action-partner-record-set-from-estate"/>
+  </action-group>
+
+
+  <action-record name="action-partner-record-set-is-prospect-oimo"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="isProspect" expr="true"
+      if="_isProspect || (__user__?.activeCompany?.defaultPartnerCategorySelect == 1 &amp;&amp; !_isSupplier &amp;&amp; !_isCarrier &amp;&amp; !_isSubcontractor)"/>
+  </action-record>
+
+  <action-record name="action-partner-record-set-partner-status-oimo"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="partnerStatus"
+      expr="eval: __config__.app.getApp('crm')?.partnerDefaultStatus"/>
+  </action-record>
+
+  <action-record name="action-partner-record-set-from-estate"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="$isFromCrm" expr="eval: _isFromCrm"/>
+    <field name="partnerStatus" expr="eval: _partnerStatus"
+      if="_partnerStatus != null &amp;&amp; partnerStatus == null"/>
+  </action-record>
+
+  <action-record name="action-partner-record-set-is-in-conversion-from-lead-oimo"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="isAlreadyConvertFromLead" expr="eval: false"
+      if="!isAlreadyConvertFromLead &amp;&amp; _isInConversionFromLead"/>
+  </action-record>
+
+
+  <action-group name="estate-action-group-partner-onnew">
+    <action name="action-partner-validate-default-status-oimo"/>
+    <action name="action-group-base-partner-onnew"/>
+    <action name="action-partner-record-set-is-prospect-oimo"/>
+    <action name="action-partner-method-set-fields-for-conversion-from-lead-oimo"
+      if="_isInConversionFromLead"/>
+    <action name="action-partner-record-set-is-in-conversion-from-lead-oimo"/>
+    <action name="action-partner-record-set-partner-status-oimo"/>
+    <action name="action-partner-record-set-from-estate"/>
+    <action name="action-partner-record-set-factor-value"/>
+  </action-group>
+
+  <action-group name="estate-action-partner-group-onsave">
+    <action name="action-partner-validate-default-status-oimo"/>
+    <action name="action-partner-group-onsave"/>
+    <action name="action-partner-validate-alert-convert-lead-oimo"
+      if="!isAlreadyConvertFromLead &amp;&amp; _isInConversionFromLead"/>
+    <action name="action-partner-method-convert-from-lead-oimo"
+      if="!isAlreadyConvertFromLead &amp;&amp; _isInConversionFromLead"/>
+    <action name="action-partner-view-generate-opporunity-popup-oimo"
+      if="!isAlreadyConvertFromLead &amp;&amp; _isInConversionFromLead"/>
+    <action name="action-partner-record-remove-is-in-conversion-from-lead-oimo"
+      if="!isAlreadyConvertFromLead &amp;&amp; _isInConversionFromLead"/>
+  </action-group>
+
+  <action-record name="action-partner-record-remove-is-in-conversion-from-lead-oimo"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="isAlreadyConvertFromLead" expr="eval: true"/>
+  </action-record>
+
+  <action-method name="action-partner-method-set-fields-for-conversion-from-lead-oimo">
+    <call class="com.axelor.apps.crm.web.ConvertLeadWizardController"
+      method="setFieldsForConversionFromLeads"/>
+  </action-method>
+
+  <action-method name="action-partner-method-convert-from-lead-oimo">
+    <call class="com.axelor.apps.crm.web.ConvertLeadWizardController"
+      method="convertLeadFromPartner"/>
+  </action-method>
+
+  <action-validate name="action-partner-validate-alert-convert-lead-oimo">
+    <alert message="Saving this partner will convert the lead!"/>
+  </action-validate>
+
+  <action-view name="action-partner-view-generate-opporunity-popup-oimo"
+    title="Generate opportunity ?" model="com.axelor.apps.base.db.Partner">
+    <view type="form" name="partner-form-generate-opporunity-popup"/>
+    <view-param name="popup" value="true"/>
+    <view-param name="show-toolbar" value="false"/>
+    <view-param name="show-confirm" value="false"/>
+    <view-param name="popup-save" value="false"/>
+    <view-param name="forceEdit" value="false"/>
+    <context name="_showRecord" expr="eval: id"/>
+    <context name="_lead" expr="eval: _lead"/>
+  </action-view>
+
+  <!-- add on 27.02.2024 -->
+  <action-view name="action-crm-partner-subscriber-estates-oimo" title="Estates"
+    model="com.axelor.apps.estate.db.Estate">
+    <view type="grid" name="estate-grid"/>
+    <view type="form" name="estate-form"/>
+    <domain>self.estateSubscriber.id = :_id</domain>
+    <context name="_id" expr="eval: id"/>
+  </action-view>
+
+  <action-view name="action-partner-subscriber-call-oimo" title="Calls"
+    model="com.axelor.apps.telephony.db.TelephonyCall">
+    <view type="grid" name="telephony-grid"/>
+    <view type="form" name="telephony-form"/>
+    <domain>self.telephoneUser.id =:_id</domain>
+    <context name="_id" expr="eval: id"/>
+  </action-view>
+
+  <action-validate name="action-partner-validate-default-status-oimo">
+    <error message="Please fill default partner status in App CRM configuration."
+      if="__config__.app.getApp('crm')?.crmProcessOnPartner &amp;&amp; !__config__.app.getApp('crm')?.partnerDefaultStatus"/>
+  </action-validate>
+
+  <action-record name="action-partner-record-set-factor-value"
+    model="com.axelor.apps.base.db.Partner">
+    <field name="isProspect" expr="eval: false"/>
+    <field name="isEmployee" expr="eval: false"/>
+    <field name="isCustomer" expr="eval: false"/>
+    <field name="isSupplier" expr="eval: false"/>
+    <field name="isCarrier" expr="eval: false"/>
+    <field name="isThirdPartyPayer" expr="eval: false" if="__config__.app.isApp('account')"/>
+  </action-record>
+</object-views>
